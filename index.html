@@ -2009,8 +2009,9 @@ ${D(R`g'(x)=\frac{1}{1+\frac{${k * k}}{(${xc})^2}}\cdot\frac{-${k}}{(${xc})^2}=\
 });
 
 /* --- Průběh funkce --- */
+let plotN = 0;
 function plotSVG(f, o) {
-  const W = 420, H = 280, P = 8;
+  const W = 420, H = 280, P = 8, cid = 'cp' + (++plotN);
   const X = x => P + (x - o.x0) / (o.x1 - o.x0) * (W - 2 * P), Y = y => H - P - (y - o.y0) / (o.y1 - o.y0) * (H - 2 * P);
   let d = '', pen = false, prev = null;
   for (let i = 0; i <= 800; i++) {
@@ -2025,7 +2026,7 @@ function plotSVG(f, o) {
   if (o.x0 < 0 && o.x1 > 0) ax.push(`<line class="ax" x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}"/>`);
   const as = (o.vert || []).map(v => `<line class="as" x1="${X(v)}" y1="0" x2="${X(v)}" y2="${H}"/>`).concat((o.lines || []).map(([k, q]) => `<line class="as" x1="${X(o.x0)}" y1="${Y(k * o.x0 + q)}" x2="${X(o.x1)}" y2="${Y(k * o.x1 + q)}"/>`));
   const pts = (o.pts || []).map(([x, y, t]) => `<circle class="${t || 'pt'}" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4"/>`);
-  return `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf funkce"><defs><clipPath id="cp"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#cp)">${ax.join('')}${as.join('')}<path class="cv" d="${d}"/>${pts.join('')}</g></svg>`;
+  return `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf funkce"><defs><clipPath id="${cid}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cid})">${ax.join('')}${as.join('')}<path class="cv" d="${d}"/>${pts.join('')}</g></svg>`;
 }
 const summary = rows => '<dl class="sum">' + rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('') + '</dl>';
 function prubehOk(f, fp, fpp, xs, crit, infl) {
@@ -3518,6 +3519,506 @@ ${D(R`\frac{t}{\sqrt{1-\cos t}}=\frac{1}{\sqrt{\frac{1-\cos t}{t^2}}}\ \longrigh
    1. podíl odmocnin či polynomů, 2. a 3. známé limity a složená funkce). Písemek je 20. */
 TESTDEF.p3.n = 20;
 TESTDEF.p3.lists = [['L14', 'C4', 'HL4', 'C7', 'C2', 'HL5', 'C6', 'C3'], ['C13', 'L15', 'C10', 'HL2', 'C12', 'X1', 'C14', 'C11'], ['C16', 'X4', 'C18', 'HL6', 'C17', 'C19', 'L16', 'C9']];
+
+/* ---------- Těžší typy (listopad 2026): podle 7. a 8. cvičení J. Hlahulka a písemek T. Bárty 2022/23 ----------
+   Zadání jsou vlastní a parametrizovaná, jen typově odpovídají listům ze cvičení a skutečným písemkám.
+   Každý typ má řešení krok za krokem a numerickou kontrolu (selfTest). */
+const lnFr = (a, b) => { const g = gcd(a, b); return (b / g === 1 ? R`\ln ${a / g}` : R`\ln${fr(a, b)}`); };
+const eExp = (p, q) => { const s = fr(p, q); return s === '1' ? 'e' : s === '0' ? '1' : R`e^{${s}}`; };
+
+/* ===== Posloupnosti (zkouška, 10 b.) ===== */
+fam('E8', 'zk', r => {
+  const q = pick(r, [2, 3]), Q = q * q, a = ri(r, 1, 9), k = ri(r, 2, 4), c = ri(r, 1, 7);
+  const an = one(a, np(k)), n0 = q === 2 ? 18 : 12;
+  const f = n => (q ** n * Math.sqrt(Q ** n + a * n ** k) - Q ** n) / (n ** k + c);
+  return {
+    task: D(R`\lim_{n\to\infty}\frac{${q}^n\sqrt{${Q}^n+${an}}-${Q}^n}{${np(k)}+${c}}`), ans: fr(a, 2),
+    sol: R`<p>V čitateli je typ ${I(R`\infty-\infty`)}: oba členy rostou jako ${I(`${Q}^n`)}. Pod odmocninou vytkneme ${I(`${Q}^n`)} a označíme ${I(R`\varepsilon_n=\frac{${an}}{${Q}^n}`)}:</p>
+${D(R`${q}^n\sqrt{${Q}^n+${an}}=${q}^n\cdot ${q}^n\sqrt{1+\varepsilon_n}=${Q}^n\sqrt{1+\varepsilon_n}`)}
+<p>Rozdíl rozšíříme podle ${I(R`\sqrt{1+\varepsilon}-1=\frac{\varepsilon}{\sqrt{1+\varepsilon}+1}`)}:</p>
+${D(R`${Q}^n\left(\sqrt{1+\varepsilon_n}-1\right)=\frac{${Q}^n\varepsilon_n}{\sqrt{1+\varepsilon_n}+1}=\frac{${an}}{\sqrt{1+\varepsilon_n}+1}`)}
+<p>Celý výraz je tedy</p>
+${D(R`\frac{${an}}{${np(k)}+${c}}\cdot\frac{1}{\sqrt{1+\varepsilon_n}+1}`)}
+<p>Podle škály ${I(R`\frac{${np(k)}}{${Q}^n}\to0`)}, takže ${I(R`\varepsilon_n\to0`)} a ze ZOAL ${I(R`\sqrt{1+\varepsilon_n}\to1`)}. První zlomek po vydělení ${I(np(k))} jde k ${I(a)}. Podle AL je limita ${I(R`${a}\cdot\frac12=${fr(a, 2)}`)}.</p>
+<p><b>Pozor:</b> u zkoušky musíš napsat, proč ${I(R`\varepsilon_n\to0`)} (škála, mocnina proti exponenciále). Samotné „zanedbám malý člen“ se nepočítá.</p>`,
+    ok: () => near(f(n0), a / 2 * n0 ** k / (n0 ** k + c), 1e-3)
+  };
+});
+fam('E9', 'zk', r => {
+  const [p, q] = pick(r, [[3, 2], [5, 2], [4, 3], [5, 3], [7, 2], [7, 4]]);
+  return {
+    task: D(R`\lim_{n\to\infty}\sqrt[n]{\frac{\frac{${p}^{n+1}}{${q}^{n+1}}-1}{\frac{${q}^{n-1}}{${p}^{n-1}}+1}}`), ans: fr(p, q),
+    sol: R`<p>Protože ${I(R`\frac{${p}}{${q}}>1`)}, je ${I(R`\left(\frac{${p}}{${q}}\right)^{n+1}\to+\infty`)} a ${I(R`\left(\frac{${q}}{${p}}\right)^{n-1}\to0`)}. Vytkneme rostoucí člen:</p>
+${D(R`\frac{\left(\frac{${p}}{${q}}\right)^{n+1}-1}{\left(\frac{${q}}{${p}}\right)^{n-1}+1}=\left(\frac{${p}}{${q}}\right)^{n+1}\cdot b_n,\qquad b_n=\frac{1-\left(\frac{${q}}{${p}}\right)^{n+1}}{1+\left(\frac{${q}}{${p}}\right)^{n-1}}`)}
+<p>Odmocnina součinu je součin odmocnin:</p>
+${D(R`\sqrt[n]{\left(\frac{${p}}{${q}}\right)^{n+1}b_n}=\frac{${p}}{${q}}\cdot\sqrt[n]{\frac{${p}}{${q}}}\cdot\sqrt[n]{b_n}`)}
+<p>${I(R`\sqrt[n]{c}\to1`)} pro každé ${I(R`c>0`)}. Pro ${I(R`b_n`)} použijeme dva policajty: čitatel je v ${I(R`\left\langle 1-\frac{${q * q}}{${p * p}},1\right)`)}, jmenovatel v ${I(R`(1,2\rangle`)}, takže ${I(R`\frac{${p * p - q * q}}{${2 * p * p}}\le b_n\le1`)} a ${I(R`\sqrt[n]{\frac{${p * p - q * q}}{${2 * p * p}}}\le\sqrt[n]{b_n}\le1`)}. Obě meze jdou k 1.</p>
+<p>Podle AL je limita ${I(fr(p, q))}.</p>`,
+    lr: n => ((n + 1) * Math.log(p / q) + Math.log1p(-((q / p) ** (n + 1))) - Math.log1p((q / p) ** (n - 1))) / n, val: p / q
+  };
+});
+fam('E10', 'zk', r => {
+  const a = pick(r, [2, 3, 5, 6, 7, 10]); let b = pick(r, [2, 3, 5, 7]); if (b === a) b = a === 2 ? 3 : 2;
+  return {
+    task: D(R`\lim_{n\to\infty}n\left(\sqrt[n]{${a}}-\sqrt[n]{${b}}\right)`), ans: lnFr(a, b),
+    sol: R`<p>Typ ${I(R`\infty\cdot0`)}. Vytkneme ${I(R`\sqrt[n]{${b}}`)} a odmocninu zapíšeme jako exponenciálu: ${I(R`\sqrt[n]{\frac{${a}}{${b}}}=e^{y_n}`)}, kde ${I(R`y_n=\frac{1}{n}\ln\frac{${a}}{${b}}\to0`)} a ${I(R`y_n\neq0`)}.</p>
+${D(R`n\left(\sqrt[n]{${a}}-\sqrt[n]{${b}}\right)=\sqrt[n]{${b}}\cdot n\left(e^{y_n}-1\right)=\sqrt[n]{${b}}\cdot\ln\frac{${a}}{${b}}\cdot\frac{e^{y_n}-1}{y_n}`)}
+<p>Podle Heineho věty a známé limity ${I(R`\lim_{y\to0}\frac{e^y-1}{y}=1`)} jde poslední zlomek k 1 (předpoklad ${I(R`y_n\to0`)}, ${I(R`y_n\neq0`)} je splněný). Dále ${I(R`\sqrt[n]{${b}}\to1`)}. Podle AL je limita ${I(lnFr(a, b))}.</p>`,
+    f: n => n * (a ** (1 / n) - b ** (1 / n)), val: Math.log(a / b)
+  };
+});
+fam('E11', 'zk', r => {
+  const a = ri(r, 1, 5), m = ri(r, 1, 3);
+  return {
+    task: D(R`\lim_{n\to\infty}\left(1+\ln\left(1+\frac{${a}}{n}\right)\right)^{n\sqrt{1+\frac{${m}}{n}}}`), ans: eExp(a, 1),
+    sol: R`<p>Základ jde k 1, exponent k ${I(R`+\infty`)}: typ ${I(R`1^\infty`)}. Označíme ${I(R`w_n=\ln\left(1+\frac{${a}}{n}\right)`)}; ${I(R`w_n\to0`)} a ${I(R`w_n>0`)}. Přepíšeme přes exponenciálu:</p>
+${D(R`\left(1+w_n\right)^{n\sqrt{1+\frac{${m}}{n}}}=\exp\left(\sqrt{1+\tfrac{${m}}{n}}\cdot n\,w_n\cdot\frac{\ln(1+w_n)}{w_n}\right)`)}
+<p>Heineho věta se známými limitami ${I(R`\frac{\ln(1+y)}{y}\to1`)} (pro ${I(R`y=w_n\to0`)}, ${I(R`w_n\neq0`)}):</p>
+<ul><li>${I(R`\frac{\ln(1+w_n)}{w_n}\to1`)},</li><li>${I(R`n\,w_n=${a}\cdot\frac{\ln\left(1+\frac{${a}}{n}\right)}{\frac{${a}}{n}}\to${a}`)},</li><li>${I(R`\sqrt{1+\frac{${m}}{n}}\to1`)} (ZOAL).</li></ul>
+<p>Exponent jde k ${I(a)}. Ze spojitosti exponenciály je limita ${I(eExp(a, 1))}.</p>`,
+    f: n => Math.exp(n * Math.sqrt(1 + m / n) * Math.log1p(Math.log1p(a / n))), val: Math.exp(a)
+  };
+});
+fam('E12', 'zk', r => {
+  const k = ri(r, 3, 6), a = ri(r, 1, 3), C2 = k * (k - 1) / 2, val = C2 * a * a;
+  const an = a === 1 ? R`\frac1n` : R`\frac{${a}}{n}`;
+  return {
+    task: D(R`\lim_{n\to\infty}n^2\left(\left(1+${an}\right)^{${k}}-1-\frac{${k * a}}{n}\right)`), ans: '' + val,
+    sol: R`<p>Typ ${I(R`\infty\cdot0`)}. Mocninu rozepíšeme binomickou větou:</p>
+${D(R`\left(1+${an}\right)^{${k}}=1+\binom{${k}}{1}${an}+\binom{${k}}{2}\frac{${a * a}}{n^2}+\sum_{j=3}^{${k}}\binom{${k}}{j}\frac{${a}^j}{n^j}`)}
+<p>První dva členy se odečtou (${I(R`\binom{${k}}{1}\cdot ${a}=${k * a}`)}). Po vynásobení ${I('n^2')}:</p>
+${D(R`n^2\left(\left(1+${an}\right)^{${k}}-1-\frac{${k * a}}{n}\right)=\binom{${k}}{2}\cdot ${a * a}+\sum_{j=3}^{${k}}\binom{${k}}{j}\frac{${a}^j}{n^{j-2}}`)}
+<p>Součet má konečně mnoho členů a každý jde k 0 (${I(R`j-2\ge1`)}). Podle AL je limita ${I(R`\binom{${k}}{2}\cdot ${a * a}=${C2}\cdot ${a * a}=${val}`)}.</p>
+<p>Jiná cesta: Heine s ${I(R`x_n=\frac1n`)} a limita ${I(R`\lim_{x\to0}\frac{(1+${a}x)^{${k}}-1-${k * a}x}{x^2}`)} (polynom, krácení ${I('x^2')}).</p>`,
+    f: n => n * n * ((1 + a / n) ** k - 1 - k * a / n), val
+  };
+});
+fam('E13', 'zk', r => {
+  const a = ri(r, 2, 6), A = a * a;
+  return {
+    task: D(R`\lim_{n\to\infty}\frac{\sqrt{\ln\left(1+\frac{${A}}{n^2}\right)}}{\mathrm{arccotg}\,n}`), ans: '' + a,
+    sol: R`<p>Typ ${I(R`\frac00`)}. Pro ${I(R`y>0`)} platí ${I(R`\mathrm{arccotg}\,y=\mathrm{arctg}\,\frac1y`)}, takže jmenovatel je ${I(R`\mathrm{arctg}\,\frac1n`)}. Upravíme na známé limity:</p>
+${D(R`\frac{\sqrt{\ln\left(1+\frac{${A}}{n^2}\right)}}{\mathrm{arctg}\,\frac1n}=\sqrt{\frac{\ln\left(1+\frac{${A}}{n^2}\right)}{\frac{${A}}{n^2}}}\cdot\frac{\frac{${a}}{n}}{\mathrm{arctg}\,\frac1n}=${a}\sqrt{\frac{\ln(1+y_n)}{y_n}}\cdot\frac{z_n}{\mathrm{arctg}\,z_n}`)}
+<p>kde ${I(R`y_n=\frac{${A}}{n^2}\to0`)}, ${I(R`z_n=\frac1n\to0`)}, obě nenulové. Podle Heineho věty: ${I(R`\frac{\ln(1+y_n)}{y_n}\to1`)} a ${I(R`\frac{z_n}{\mathrm{arctg}\,z_n}\to1`)}. Odmocnina je spojitá, podle AL je limita ${I(a)}.</p>`,
+    f: n => Math.sqrt(Math.log1p(A / (n * n))) / Math.atan(1 / n), val: a
+  };
+});
+
+/* ===== Rozdíl odmocnin přes Heineho větu (2. zápočet, těžší) ===== */
+fam('R11', 'odm', r => {
+  const a = ri(r, 1, 6), b = ri(r, 1, 5), val = (a + b) / 2;
+  const fa = a === 1 ? R`\frac1n` : R`\frac{${a}}{n}`, fb = b === 1 ? R`\frac1n` : R`\frac{${b}}{n}`;
+  return {
+    task: D(R`\lim_{n\to\infty}n\left(\sqrt{1+${fa}}-\sqrt{1-${fb}}\right)`), ans: fr(a + b, 2),
+    sol: R`<p>Typ ${I(R`\infty\cdot0`)}. Rozšíříme podle ${I(R`A-B=\frac{A^2-B^2}{A+B}`)}:</p>
+${D(R`n\left(\sqrt{1+${fa}}-\sqrt{1-${fb}}\right)=n\cdot\frac{${fa}+${fb}}{\sqrt{1+${fa}}+\sqrt{1-${fb}}}=\frac{${a + b}}{\sqrt{1+${fa}}+\sqrt{1-${fb}}}`)}
+<p>Podle ZOAL jde jmenovatel k ${I('1+1=2')}. Limita je ${I(fr(a + b, 2))}.</p>
+<p>Totéž přes Heineho větu: s ${I(R`x_n=\frac1n\to0`)}, ${I(R`x_n\neq0`)} jde o limitu funkce ${I(R`\frac{\sqrt{1+${a === 1 ? '' : a}x}-\sqrt{1-${b === 1 ? '' : b}x}}{x}`)} v nule.</p>`,
+    f: n => n * (Math.sqrt(1 + a / n) - Math.sqrt(1 - b / n)), val
+  };
+});
+fam('R12', 'odm', r => {
+  const a = ri(r, 1, 6), fa = a === 1 ? R`\frac1n` : R`\frac{${a}}{n}`;
+  return {
+    task: D(R`\lim_{n\to\infty}n\left(\sqrt[3]{1+${fa}}-\sqrt[3]{1-${fa}}\right)`), ans: fr(2 * a, 3),
+    sol: R`<p>Typ ${I(R`\infty\cdot0`)}. Označíme ${I(R`A=\sqrt[3]{1+${fa}}`)}, ${I(R`B=\sqrt[3]{1-${fa}}`)} a použijeme ${I(R`A-B=\frac{A^3-B^3}{A^2+AB+B^2}`)}:</p>
+${D(R`n(A-B)=n\cdot\frac{\left(1+${fa}\right)-\left(1-${fa}\right)}{A^2+AB+B^2}=\frac{${2 * a}}{A^2+AB+B^2}`)}
+<p>${I(R`A\to1`)}, ${I(R`B\to1`)} (ZOAL), jmenovatel jde k 3. Limita je ${I(fr(2 * a, 3))}.</p>`,
+    f: n => n * (Math.cbrt(1 + a / n) - Math.cbrt(1 - a / n)), val: 2 * a / 3
+  };
+});
+fam('R13', 'odm', r => {
+  const a = ri(r, 1, 6), b = ri(r, 1, 5), fa = a === 1 ? R`\frac1n` : R`\frac{${a}}{n}`;
+  return {
+    task: D(R`\lim_{n\to\infty}n\left(\sqrt[3]{1+${fa}+\frac{${b}}{n^3}}-1\right)`), ans: fr(a, 3),
+    sol: R`<p>Typ ${I(R`\infty\cdot0`)}. Označíme ${I(R`A=\sqrt[3]{1+${fa}+\frac{${b}}{n^3}}`)} a použijeme ${I(R`A-1=\frac{A^3-1}{A^2+A+1}`)}:</p>
+${D(R`n(A-1)=\frac{n\left(${fa}+\frac{${b}}{n^3}\right)}{A^2+A+1}=\frac{${a}+\frac{${b}}{n^2}}{A^2+A+1}`)}
+<p>${I(R`A\to1`)} (ZOAL), jmenovatel jde k 3, čitatel k ${I(a)}. Limita je ${I(fr(a, 3))}.</p>`,
+    f: n => n * (Math.cbrt(1 + a / n + b / n ** 3) - 1), val: a / 3
+  };
+});
+
+/* ===== Limity funkcí (3. zápočet a zkouška) ===== */
+fam('Z1', 'zfl', r => {
+  const k = ri(r, 1, 4), K = k === 1 ? '' : k;
+  return {
+    task: D(R`\lim_{x\to\frac\pi2}\left(\sin x\right)^{${K}\,\mathrm{tg}^2x}`), ans: eExp(-k, 2),
+    sol: R`<p>Základ jde k 1, exponent k ${I(R`+\infty`)}: typ ${I(R`1^\infty`)}. Substituce ${I(R`t=x-\frac\pi2\to0`)}: ${I(R`\sin x=\cos t`)} a ${I(R`\mathrm{tg}\,x=-\mathrm{cotg}\,t`)}, tedy ${I(R`\mathrm{tg}^2x=\frac{\cos^2t}{\sin^2t}`)}.</p>
+${D(R`(\sin x)^{${K}\mathrm{tg}^2x}=\exp\Big(${K}\,\frac{\cos^2t}{\sin^2t}\,\ln(\cos t)\Big)`)}
+<p>Logaritmus upravíme na známou limitu s ${I(R`w=\cos t-1\to0`)} (pro malé ${I(R`t\neq0`)} je ${I(R`w\neq0`)}, podmínka P):</p>
+${D(R`\frac{\ln(\cos t)}{\sin^2t}=\frac{\ln(1+w)}{w}\cdot\frac{\cos t-1}{t^2}\cdot\frac{t^2}{\sin^2t}\;\to\;1\cdot\left(-\frac12\right)\cdot1`)}
+<p>a ${I(R`\cos^2t\to1`)}. Exponent jde k ${I(fr(-k, 2))}. Ze spojitosti exponenciály (podmínka S) je limita ${I(eExp(-k, 2))}.</p>`,
+    f0: x => Math.pow(Math.sin(x), k * Math.tan(x) ** 2), at: Math.PI / 2, val: Math.exp(-k / 2), h: 1e-4
+  };
+});
+fam('Z2', 'zfl', r => {
+  const q = pick(r, [2, 3]), ex = pick(r, [[1, 2, 3], [1, 3, 5], [2, 3, 4], [1, 2, 6], [2, 4, 6]]), s = ex[0] + ex[1] + ex[2];
+  const B = ex.map(e => q ** e), val = q ** (s / 3), sum = B.map(b => `${b}^x`).join('+');
+  return {
+    task: D(R`\lim_{x\to0}\left(\frac{${sum}}{3}\right)^{\frac1x}`), ans: '' + val,
+    sol: R`<p>Základ jde k ${I(R`\frac{1+1+1}{3}=1`)}, exponent k ${I(R`\pm\infty`)}: typ ${I(R`1^\infty`)}. Označíme ${I(R`w(x)=\frac{${sum}}{3}-1`)}; ${I(R`w\to0`)} a pro ${I(R`x\neq0`)} je ${I(R`w\neq0`)} (všechny základy jsou větší než 1, takže ${I('w')} má znaménko ${I('x')}).</p>
+${D(R`\left(1+w\right)^{\frac1x}=\exp\Big(\frac{\ln(1+w)}{w}\cdot\frac{w}{x}\Big)`)}
+<p>${I(R`\frac{\ln(1+w)}{w}\to1`)} (${VLSF}, podmínka P). Dále</p>
+${D(R`\frac{w}{x}=\frac13\left(${B.map(b => R`\frac{${b}^x-1}{x}`).join('+')}\right)\to\frac13\left(${B.map(b => R`\ln ${b}`).join('+')}\right)=\frac13\ln ${B[0] * B[1] * B[2]}`)}
+<p>podle známé limity ${I(R`\frac{a^x-1}{x}=\ln a\cdot\frac{e^{x\ln a}-1}{x\ln a}\to\ln a`)}. Exponent jde k ${I(R`\ln\sqrt[3]{${B[0] * B[1] * B[2]}}`)}, ze spojitosti exponenciály je limita ${I(R`\sqrt[3]{${B[0] * B[1] * B[2]}}=${val}`)}.</p>`,
+    f0: x => ((B[0] ** x + B[1] ** x + B[2] ** x) / 3) ** (1 / x), at: 0, val, h: 1e-6
+  };
+});
+fam('Z4', 'zfl', r => {
+  const a = ri(r, 1, 4), b = ri(r, 1, 3), A = a === 1 ? '' : a, val = 2 / (a + b * b);
+  return {
+    task: D(R`\lim_{x\to0}\frac{x^2}{\sqrt{1+${A}x\sin x}-\cos(${cx(b)})}`), ans: fr(2, a + b * b),
+    sol: R`<p>Typ ${I(R`\frac00`)}. Ve jmenovateli přičteme a odečteme 1 a celý zlomek „převrátíme“: spočteme limitu jmenovatele děleného ${I('x^2')}.</p>
+${D(R`\frac{\sqrt{1+${A}x\sin x}-\cos(${cx(b)})}{x^2}=\frac{\sqrt{1+${A}x\sin x}-1}{x^2}+\frac{1-\cos(${cx(b)})}{x^2}`)}
+<p><b>První zlomek</b> rozšíříme (${I(R`\sqrt{1+u}-1=\frac{u}{\sqrt{1+u}+1}`)}):</p>
+${D(R`\frac{${A}x\sin x}{x^2\left(\sqrt{1+${A}x\sin x}+1\right)}=${a === 1 ? '' : a + R`\cdot`}\frac{\sin x}{x}\cdot\frac{1}{\sqrt{1+${A}x\sin x}+1}\to\frac{${a}}{2}`)}
+<p><b>Druhý zlomek:</b> ${I(R`\frac{1-\cos(${cx(b)})}{x^2}=${b * b === 1 ? '' : b * b + R`\cdot`}\frac{1-\cos(${cx(b)})}{(${cx(b)})^2}\to\frac{${b * b}}{2}`)} (${VLSF}).</p>
+<p>Jmenovatel dělený ${I('x^2')} jde k ${I(R`\frac{${a}+${b * b}}{2}=${fr(a + b * b, 2)}`)}, je to nenulové číslo. Podle AL je limita ${I(R`\frac{2}{${a + b * b}}${fr(2, a + b * b) === R`\frac{2}{${a + b * b}}` ? '' : '=' + fr(2, a + b * b)}`)}.</p>`,
+    f0: x => x * x / (Math.sqrt(1 + a * x * Math.sin(x)) - Math.cos(b * x)), at: 0, val, h: 1e-4
+  };
+});
+fam('Z8', 'zfl', r => {
+  const k = pick(r, [2, 3, 4, 6]);
+  return {
+    task: D(R`\lim_{x\to${k}}\left(${k + 1}-x\right)^{\frac{1}{\sin\frac{\pi x}{${k}}}}`), ans: R`e^{\frac{${k}}{\pi}}`,
+    sol: R`<p>Základ jde k 1, ${I(R`\sin\pi=0`)}: typ ${I(R`1^\infty`)}. Substituce ${I(R`t=x-${k}\to0`)}, ${I(R`t\neq0`)}: základ je ${I('1-t')} a</p>
+${D(R`\sin\frac{\pi x}{${k}}=\sin\Big(\pi+\frac{\pi t}{${k}}\Big)=-\sin\frac{\pi t}{${k}}`)}
+<p>Přepíšeme přes exponenciálu a doplníme známé limity:</p>
+${D(R`\frac{\ln(1-t)}{-\sin\frac{\pi t}{${k}}}=\frac{\ln(1-t)}{-t}\cdot\frac{\frac{\pi t}{${k}}}{\sin\frac{\pi t}{${k}}}\cdot\frac{${k}}{\pi}\;\to\;1\cdot1\cdot\frac{${k}}{\pi}`)}
+<p>Obě známé limity přes ${VLSF} (vnitřní funkce ${I('-t')} a ${I(R`\frac{\pi t}{${k}}`)} jsou pro ${I(R`t\neq0`)} nenulové, podmínka P). Exponent jde k ${I(R`\frac{${k}}{\pi}`)}, ze spojitosti exponenciály je limita ${I(R`e^{\frac{${k}}{\pi}}`)}.</p>
+<p>Limita je oboustranná: zleva i zprava jde exponent ${I(R`\frac1{\sin}`)} k nekonečnu s opačným znaménkem, ale ${I(R`\ln(${k + 1}-x)`)} mění znaménko také.</p>`,
+    f0: x => (k + 1 - x) ** (1 / Math.sin(Math.PI * x / k)), at: k, val: Math.exp(k / Math.PI), h: 1e-6
+  };
+});
+fam('Z13', 'zfl', r => {
+  const a = ri(r, 1, 4), b = ri(r, 1, 3), val = Math.exp(2 * a / b);
+  return {
+    task: D(R`\lim_{x\to0}\left(2e^{\frac{${a === 1 ? '' : a}x}{x+1}}-1\right)^{\frac{x^2+1}{${b === 1 ? '' : b}x}}`), ans: eExp(2 * a, b),
+    sol: R`<p>Základ jde k ${I('2-1=1')}, exponent k ${I(R`\pm\infty`)}: typ ${I(R`1^\infty`)}. Označíme ${I(R`y=\frac{${a === 1 ? '' : a}x}{x+1}\to0`)} a ${I(R`w=2\left(e^{y}-1\right)\to0`)}; pro ${I(R`x\neq0`)} blízko nuly je ${I(R`y\neq0`)} i ${I(R`w\neq0`)}.</p>
+${D(R`\left(1+w\right)^{\frac{x^2+1}{${b === 1 ? '' : b}x}}=\exp\Big(\frac{\ln(1+w)}{w}\cdot\frac{w}{x}\cdot\frac{x^2+1}{${b}}\Big)`)}
+<p>Klíčový je prostřední zlomek:</p>
+${D(R`\frac{w}{x}=2\cdot\frac{e^y-1}{y}\cdot\frac{y}{x}=2\cdot\frac{e^y-1}{y}\cdot\frac{${a}}{x+1}\;\to\;2\cdot1\cdot ${a}=${2 * a}`)}
+<p>${I(R`\frac{\ln(1+w)}{w}\to1`)} a ${I(R`\frac{e^y-1}{y}\to1`)} (${VLSF}, podmínka P), ${I(R`\frac{x^2+1}{${b}}\to\frac1{${b}}`)}. Exponent jde k ${I(fr(2 * a, b))}, ze spojitosti exponenciály je limita ${I(eExp(2 * a, b))}.</p>`,
+    f0: x => (2 * Math.exp(a * x / (x + 1)) - 1) ** ((x * x + 1) / (b * x)), at: 0, val, h: 1e-6
+  };
+});
+fam('Z16', 'zfl', r => {
+  const k = pick(r, [2, 4, 8]), val = Math.exp(k / 2) * Math.sqrt(k / 2), ans = { 2: 'e', 4: R`\sqrt2\,e^2`, 8: '2e^4' }[k];
+  const g = x => Math.sqrt(Math.exp(k) - Math.exp(k * x)) / Math.acos(x);
+  return {
+    task: D(R`\lim_{x\to1^-}\frac{\sqrt{e^{${k}}-e^{${k}x}}}{\arccos x}`), ans,
+    sol: R`<p>Typ ${I(R`\frac00`)} (${I(R`\arccos1=0`)}). Arkuskosinus odstraníme substitucí ${I(R`t=\arccos x`)}: pro ${I(R`x\to1^-`)} je ${I(R`t\to0^+`)}, ${I(R`t\neq0`)} a ${I(R`x=\cos t`)}. Ve výrazu pod odmocninou vytkneme ${I(`e^{${k}}`)}:</p>
+${D(R`e^{${k}}-e^{${k}x}=e^{${k}}\left(1-e^{${k}(x-1)}\right)=${k}e^{${k}}(1-x)\cdot\frac{e^{y}-1}{y},\qquad y=${k}(x-1)\to0^-`)}
+<p>Protože ${I(R`1-x=1-\cos t`)}, je celý výraz</p>
+${D(R`\frac{\sqrt{${k}e^{${k}}\,\frac{e^{y}-1}{y}\,(1-\cos t)}}{t}=\sqrt{${k}e^{${k}}\cdot\frac{e^{y}-1}{y}\cdot\frac{1-\cos t}{t^2}}`)}
+<p>(${I(R`t>0`)}, takže ${I(R`t=\sqrt{t^2}`)}). Známé limity: ${I(R`\frac{e^y-1}{y}\to1`)}, ${I(R`\frac{1-\cos t}{t^2}\to\frac12`)} (${VLSF}; ${I(R`t=\arccos x`)} je spojitá a pro ${I(R`x\lt1`)} nenulová). Odmocnina je spojitá:</p>
+${D(R`\lim=\sqrt{\frac{${k}e^{${k}}}{2}}=\sqrt{${k / 2}}\,e^{${k / 2}}${k === 2 ? '=e' : k === 8 ? '=2e^4' : ''}`)}`,
+    ok: () => near(g(1 - 1e-8), val, 1e-3) && near(g(1 - 1e-6), val, 1e-2)
+  };
+});
+
+fam('Z5', 'fl', r => {
+  const a = ri(r, 1, 5); let b = ri(r, 1, 5); if (b === a) b = a === 5 ? 1 : a + 1;
+  return {
+    task: D(R`\lim_{x\to0}\frac{\ln\left(x^2+e^{${cx(a)}}\right)}{\ln\left(x^4+e^{${cx(b)}}\right)}`), ans: fr(a, b),
+    sol: R`<p>Dosazením ${I(R`\frac{\ln1}{\ln1}=\frac00`)}. V logaritmu vytkneme exponenciálu, která je „hlavní“ (v nule je rovna 1):</p>
+${D(R`\ln\left(x^2+e^{${cx(a)}}\right)=${cx(a)}+\ln\left(1+x^2e^{-${cx(a)}}\right)`)}
+<p>Po vydělení ${I('x')}: ${I(R`\frac{\ln(1+u)}{u}\cdot x\,e^{-${cx(a)}}`)} s ${I(R`u=x^2e^{-${cx(a)}}\to0`)}, ${I(R`u\neq0`)}, jde k ${I(R`1\cdot0=0`)} (${VLSF}). Čitatel dělený ${I('x')} jde tedy k ${I(a)}. Stejně jmenovatel dělený ${I('x')} jde k ${I(b)}.</p>
+${D(R`\frac{\ln\left(x^2+e^{${cx(a)}}\right)}{\ln\left(x^4+e^{${cx(b)}}\right)}=\frac{\frac1x\ln\left(x^2+e^{${cx(a)}}\right)}{\frac1x\ln\left(x^4+e^{${cx(b)}}\right)}\to\frac{${a}}{${b}}`)}
+<p>Podle AL (limita jmenovatele ${I(R`${b}\neq0`)}) je výsledek ${I(fr(a, b))}.</p>`,
+    f0: x => Math.log(x * x + Math.exp(a * x)) / Math.log(x ** 4 + Math.exp(b * x)), at: 0, val: a / b, h: 1e-6
+  };
+});
+fam('Z11', 'fl', r => {
+  const a = ri(r, 1, 5); let b = ri(r, 1, 5); if (b === a) b = a === 5 ? 2 : a + 1;
+  return {
+    task: D(R`\lim_{x\to0}\frac{\cos(${cx(a)})-\cos(${cx(b)})}{x^2}`), ans: fr(b * b - a * a, 2),
+    sol: R`<p>Typ ${I(R`\frac00`)}. Přičteme a odečteme 1 a rozdělíme na dvě známé limity:</p>
+${D(R`\frac{\cos(${cx(a)})-\cos(${cx(b)})}{x^2}=${b * b === 1 ? '' : b * b}\cdot\frac{1-\cos(${cx(b)})}{(${cx(b)})^2}-${a * a === 1 ? '' : a * a}\cdot\frac{1-\cos(${cx(a)})}{(${cx(a)})^2}`)}
+<p>Obě limity existují: ${I(R`\frac{1-\cos u}{u^2}\to\frac12`)} (${VLSF}). Podle AL: ${I(R`\frac{${b * b}}{2}-\frac{${a * a}}{2}=${fr(b * b - a * a, 2)}`)}.</p>
+<p>Rozdělit smíme jen proto, že obě části mají vlastní limitu. Kdyby některá byla nekonečná, vznikl by neurčitý výraz.</p>`,
+    f0: x => (Math.cos(a * x) - Math.cos(b * x)) / (x * x), at: 0, val: (b * b - a * a) / 2, h: 1e-4
+  };
+});
+fam('Z18', 'fl', r => {
+  const a = ri(r, 1, 5); let b = ri(r, 1, 5); if (b === a) b = a === 5 ? 2 : a + 1;
+  return {
+    task: D(R`\lim_{x\to0}\frac{\sin\big(\mathrm{tg}(${cx(a)})\big)}{\mathrm{arctg}\big(\arcsin(${cx(b)})\big)}`), ans: fr(a, b),
+    sol: R`<p>Typ ${I(R`\frac00`)}. Rozšíříme tak, aby vznikly samé známé limity:</p>
+${D(R`\frac{\sin(\mathrm{tg}\,${cx(a)})}{\mathrm{tg}\,${cx(a)}}\cdot\frac{\mathrm{tg}\,${cx(a)}}{${cx(a)}}\cdot\frac{${cx(b)}}{\arcsin ${cx(b)}}\cdot\frac{\arcsin ${cx(b)}}{\mathrm{arctg}(\arcsin ${cx(b)})}\cdot\frac{${a}}{${b}}`)}
+<p>Každý zlomek jde k 1 podle ${VLSF}: vnitřní funkce ${I(R`\mathrm{tg}\,${cx(a)}`)}, ${I(cx(a))}, ${I(cx(b))} a ${I(R`\arcsin ${cx(b)}`)} jdou k 0 a na prstencovém okolí nuly jsou nenulové (podmínka P). Používáme ${I(R`\frac{\sin y}{y}`)}, ${I(R`\frac{\mathrm{tg}\,y}{y}`)}, ${I(R`\frac{y}{\arcsin y}`)} a ${I(R`\frac{y}{\mathrm{arctg}\,y}`)}.</p>
+<p>Podle AL je limita ${I(fr(a, b))}.</p>`,
+    f0: x => Math.sin(Math.tan(a * x)) / Math.atan(Math.asin(b * x)), at: 0, val: a / b, h: 1e-6
+  };
+});
+
+/* ===== Spojitost a derivace (zkouška, 10 b.): jednostranné derivace, absolutní hodnota, celá část, max/min ===== */
+const lin = c => poly([[1, 'x'], [-c, '']]);
+const oneSided = (g, x0, h = 1e-7) => [(g(x0 + h) - g(x0)) / h, (g(x0 - h) - g(x0)) / -h];
+fam('K1', 'der', r => {
+  const c = pick(r, [1, 2, 3, -1, -2]), gp_ = 2 * c - c * c, gm_ = 2 * c + c * c, xc = lin(c), cx_ = poly([[1, 'x'], [-c, '']]);
+  const g = x => x * x * Math.exp(-Math.abs(x - c));
+  const em = R`e^{${poly([[-1, 'x'], [c, '']])}}`, ep = R`e^{${cx_}}`;
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci (příp. jednostranné derivace) funkce</p>${D(R`g(x)=x^2e^{-|${xc}|}.`)}`,
+    ansHtml: `spojitá na ℝ; g′(x) = (2x − x²)·e^{${c}−x} pro x > ${c}, (2x + x²)·e^{x−${c}} pro x < ${c}; g′₊(${c}) = ${gp_}, g′₋(${c}) = ${gm_}, g′(${c}) neexistuje`.replace(/−-/g, '+').replace(/e\^\{(-?\d)−x\}/, 'e^{$1−x}'),
+    sol: R`<p>${I('g')} je součin a složení spojitých funkcí, je <b>spojitá na ${I(R`\mathbb R`)}</b>. Absolutní hodnotu rozepíšeme:</p>
+${D(R`g(x)=${cases(R`x^2${em}`, R`x^2${ep}`, `x\\ge ${c}`, `x\\lt ${c}`)}`)}
+<p><b>Mimo bod ${I(c)}</b> derivujeme jako součin:</p>
+${D(R`g'(x)=(2x-x^2)\,${em}\ \text{pro } x>${c},\qquad g'(x)=(2x+x^2)\,${ep}\ \text{pro } x\lt ${c}.`)}
+<p><b>V bodě ${I(c)}</b> je ${I('g')} spojitá, použijeme větu o limitě derivace (Věta 44) zvlášť zprava a zleva:</p>
+${D(R`g'_+(${c})=\lim_{x\to ${c}+}(2x-x^2)${em}=${2 * c}-${c * c}=${gp_},\qquad g'_-(${c})=\lim_{x\to ${c}-}(2x+x^2)${ep}=${2 * c}+${c * c}=${gm_}.`)}
+<p>Jednostranné derivace se liší (${I(R`${gp_}\neq ${gm_}`)}), takže ${I(R`g'(${c})`)} <b>neexistuje</b>. Graf má v bodě ${I(c)} zlom.</p>`.replace(/--/g, '+').replace(/\+-/g, '-'),
+    ok: () => { const [p, m] = oneSided(g, c); return near(p, gp_, 1e-4) && near(m, gm_, 1e-4) && near(ND(g, c + 1.3), (2 * (c + 1.3) - (c + 1.3) ** 2) * Math.exp(-1.3)); }
+  };
+});
+fam('K2', 'der', r => {
+  const a = pick(r, [1, 2, 8]), s2a = { 1: R`\sqrt2`, 2: '2', 8: '4' }[a], Rr = Math.sqrt(2 / a), RT = { 1: R`\sqrt2`, 2: '1', 8: R`\frac12` }[a], A = a === 1 ? '' : a;
+  const g = x => Math.acos(1 - a * x * x);
+  return {
+    task: R`<p>Určete definiční obor a vyšetřete spojitost a derivaci (příp. jednostranné derivace) funkce</p>${D(R`g(x)=\arccos\left(1-${A}x^2\right).`)}`,
+    ansHtml: `D = ⟨−R, R⟩, R = ${{ 1: '√2', 2: '1', 8: '1/2' }[a]}; spojitá na D; g′(x) = ${{ 1: '2', 2: '2√2', 8: '4√2' }[a]}·sgn x / √(2 − ${A}x²) pro 0 < |x| < R; g′₊(0) = ${{ 1: '√2', 2: '2', 8: '4' }[a]}, g′₋(0) = −${{ 1: '√2', 2: '2', 8: '4' }[a]}, g′(0) neexistuje; g′₋(R) = +∞, g′₊(−R) = −∞`,
+    sol: R`<p><b>Definiční obor:</b> ${I(R`-1\le 1-${A}x^2\le1`)}, tedy ${I(R`0\le ${A}x^2\le2`)}, ${I(R`|x|\le ${RT}`)}. ${I(R`D_g=\left\langle-${RT},${RT}\right\rangle`)}; ${I('g')} je tam spojitá (složení spojitých funkcí, v krajních bodech jednostranně).</p>
+<p><b>Derivace</b> pro ${I(R`|x|\lt ${RT}`)}, ${I(R`x\neq0`)} (tam je argument v ${I('(-1,1)')}):</p>
+${D(R`g'(x)=-\frac{1}{\sqrt{1-(1-${A}x^2)^2}}\cdot(-${2 * a}x)=\frac{${2 * a}x}{\sqrt{${2 * a}x^2-${a * a === 1 ? '' : a * a}x^4}}=\frac{${2 * a}x}{|x|\sqrt{${a === 1 ? '' : a}}\sqrt{2-${A}x^2}}`)}
+<p>Pozor na ${I(R`\sqrt{x^2}=|x|`)}! Tedy ${I(R`g'(x)=\frac{2\sqrt{${a}}\,\mathrm{sgn}\,x}{\sqrt{2-${A}x^2}}`)}.</p>
+<p><b>V nule</b> (${I('g')} je spojitá, Věta 44): ${I(R`g'_+(0)=\lim_{x\to0+}\frac{2\sqrt{${a}}}{\sqrt{2-${A}x^2}}=\sqrt{${2 * a}}=${s2a}`)} a ${I(R`g'_-(0)=-${s2a}`)}. Liší se, ${I(R`g'(0)`)} <b>neexistuje</b>.</p>
+<p><b>V krajních bodech</b>: pro ${I(R`x\to ${RT}^-`)} jde jmenovatel k ${I('0^+')}, takže ${I(R`g'_-(${RT})=+\infty`)}; symetricky ${I(R`g'_+(-${RT})=-\infty`)}.</p>`,
+    ok: () => { const [p, m] = oneSided(g, 0, 1e-5); return near(p, Math.sqrt(2 * a), 1e-3) && near(m, -Math.sqrt(2 * a), 1e-3) && near(ND(g, Rr / 2, 1e-7), 2 * Math.sqrt(a) / Math.sqrt(2 - a * Rr * Rr / 4), 1e-4); }
+  };
+});
+fam('K3', 'der', r => {
+  const a = pick(r, [1, 4, 9]), sa = Math.sqrt(a), A = a === 1 ? '' : a;
+  const g = x => Math.sqrt(-Math.expm1(-a * x * x));
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci (příp. jednostranné derivace) funkce</p>${D(R`g(x)=\sqrt{1-e^{-${A}x^2}}.`)}`,
+    ansHtml: `spojitá na ℝ; g′(x) = ${A}x·e^{−${A}x²}/√(1 − e^{−${A}x²}) pro x ≠ 0; g′₊(0) = ${sa}, g′₋(0) = −${sa}, g′(0) neexistuje`,
+    sol: R`<p>Výraz pod odmocninou je ${I(R`\ge0`)}, ${I(R`D_g=\mathbb R`)} a ${I('g')} je spojitá (složení spojitých funkcí).</p>
+<p><b>Pro ${I(R`x\neq0`)}</b> je výraz pod odmocninou kladný a</p>
+${D(R`g'(x)=\frac{1}{2\sqrt{1-e^{-${A}x^2}}}\cdot ${2 * a}x\,e^{-${A}x^2}=\frac{${A}x\,e^{-${A}x^2}}{\sqrt{1-e^{-${A}x^2}}}.`)}
+<p><b>V nule</b> v tomto vzorci vyjde ${I(R`\frac00`)}, počítáme z definice:</p>
+${D(R`\frac{g(x)-g(0)}{x}=\frac{\sqrt{1-e^{-${A}x^2}}}{x}=\frac{|x|}{x}\cdot\sqrt{${A}\cdot\frac{e^{-${A}x^2}-1}{-${A}x^2}}`)}
+<p>(${I(R`\sqrt{x^2}=|x|`)}). Známá limita ${I(R`\frac{e^y-1}{y}\to1`)} pro ${I(R`y=-${A}x^2\to0`)}, ${I(R`y\neq0`)}. Zprava je ${I(R`\frac{|x|}{x}=1`)}: ${I(R`g'_+(0)=\sqrt{${a}}=${sa}`)}; zleva ${I(R`g'_-(0)=-${sa}`)}. Derivace v nule <b>neexistuje</b> (hrot).</p>`,
+    ok: () => { const [p, m] = oneSided(g, 0, 1e-8); return near(p, sa, 1e-3) && near(m, -sa, 1e-3) && near(ND(g, .6, 1e-6), a * .6 * Math.exp(-a * .36) / Math.sqrt(1 - Math.exp(-a * .36)), 1e-4); }
+  };
+});
+fam('K5', 'der', r => {
+  const m = ri(r, 1, 3), c = m * (m + 1), M1 = m + 1;
+  const g = x => Math.max(x * x, c - x);
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci (příp. jednostranné derivace) funkce</p>${D(R`g(x)=\max\left\{x^2,\ ${c}-x\right\}.`)}`,
+    ansHtml: `spojitá na ℝ; g = x² pro x ≤ −${M1} a x ≥ ${m}, jinak ${c} − x; g′(x) = 2x, resp. −1; v ${m}: g′₋ = −1, g′₊ = ${2 * m}; v −${M1}: g′₋ = −${2 * M1}, g′₊ = −1; v obou bodech derivace neexistuje`,
+    sol: R`<p>Maximum dvou spojitých funkcí je spojité, ${I('g')} je <b>spojitá na ${I(R`\mathbb R`)}</b>. Zjistíme, kde je která funkce větší:</p>
+${D(R`x^2\ge ${c}-x\iff x^2+x-${c}\ge0\iff (x-${m})(x+${M1})\ge0\iff x\le-${M1}\ \text{nebo}\ x\ge ${m}.`)}
+${D(R`g(x)=${cases('x^2', `${c}-x`, R`x\in(-\infty,-${M1}\rangle\cup\langle${m},\infty)`, R`x\in(-${M1},${m})`)}`)}
+<p><b>Mimo body ${I(R`-${M1}`)} a ${I(m)}</b>: ${I(R`g'(x)=2x`)} na vnějších intervalech, ${I(R`g'(x)=-1`)} uvnitř.</p>
+<p><b>V bodech napojení</b> (${I('g')} spojitá, Věta 44 jednostranně):</p>
+<ul><li>${I(R`g'_-(${m})=-1`)}, ${I(R`g'_+(${m})=2\cdot ${m}=${2 * m}`)}, liší se,</li><li>${I(R`g'_-(-${M1})=2\cdot(-${M1})=-${2 * M1}`)}, ${I(R`g'_+(-${M1})=-1`)}, liší se.</li></ul>
+<p>V obou bodech derivace <b>neexistuje</b> (zlom grafu). Nakresli si parabolu a přímku: maximum je „horní obálka“.</p>`,
+    ok: () => { const [p1, m1] = oneSided(g, m), [p2, m2] = oneSided(g, -M1); return near(p1, 2 * m, 1e-4) && near(m1, -1, 1e-4) && near(p2, -1, 1e-4) && near(m2, -2 * M1, 1e-4); }
+  };
+});
+fam('K6', 'der', r => {
+  const a = ri(r, 1, 3), ax = cx(a);
+  const g = x => Math.cbrt(Math.sin(a * x)), pt = a === 1 ? R`k\pi` : R`\frac{k\pi}{${a}}`;
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci funkce</p>${D(R`g(x)=\sqrt[3]{\sin(${ax})}.`)}`,
+    ansHtml: `spojitá na ℝ; g′(x) = ${a === 1 ? '' : a}cos(${a === 1 ? '' : a}x) / (3·∛(sin²(${a === 1 ? '' : a}x))) pro sin(${a === 1 ? '' : a}x) ≠ 0; v bodech kπ${a === 1 ? '' : '/' + a}: g′ = +∞ pro k sudé, −∞ pro k liché (vlastní derivace neexistuje)`,
+    sol: R`<p>Třetí odmocnina je definovaná a spojitá na celém ${I(R`\mathbb R`)}, ${I('g')} je <b>spojitá na ${I(R`\mathbb R`)}</b>.</p>
+<p><b>Kde ${I(R`\sin(${ax})\neq0`)}</b>, je ${I(R`\sqrt[3]{y}`)} diferencovatelná (${I(R`y\neq0`)}) a</p>
+${D(R`g'(x)=\frac{1}{3\sqrt[3]{\sin^2(${ax})}}\cdot ${a === 1 ? '' : a}\cos(${ax})=\frac{${a === 1 ? '' : a}\cos(${ax})}{3\sqrt[3]{\sin^2(${ax})}}.`)}
+<p><b>V bodech ${I(R`x_k=${pt}`)}</b> (${I(R`\sin(${ax})=0`)}) vzorec neplatí, protože ${I(R`\sqrt[3]{y}`)} nemá v nule vlastní derivaci. ${I('g')} je spojitá, použijeme Větu 44: čitatel jde k ${I(R`${a === 1 ? '' : a}\cos(k\pi)=${a === 1 ? '' : a}(-1)^k`)}, jmenovatel k ${I('0^+')} z obou stran. Proto</p>
+${D(R`g'(x_k)=\lim_{x\to x_k}g'(x)=${cases(R`+\infty`, R`-\infty`, R`k\ \text{sudé}`, R`k\ \text{liché}`)}`)}
+<p>Derivace v ${I('x_k')} existuje, ale je <b>nevlastní</b> (svislá tečna). Vlastní derivace tam není.</p>`,
+    ok: () => { const h = 1e-9, x1 = Math.PI / a; return (g(h) - g(0)) / h > 1e4 && (g(x1 + h) - g(x1)) / h < -1e4 && near(ND(g, .3 / a, 1e-7), a * Math.cos(.3) / (3 * Math.cbrt(Math.sin(.3) ** 2)), 1e-4); }
+  };
+});
+fam('K7', 'der', r => {
+  const b = pick(r, [1, 2]), cl = y => Math.max(-1, Math.min(1, y)), g = b === 1 ? (x => Math.asin(cl(2 * x * Math.sqrt(1 - x * x)))) : (x => Math.asin(cl(x * Math.sqrt(4 - x * x) / 2)));
+  const T = b === 1 ? R`\arcsin\left(2x\sqrt{1-x^2}\right)` : R`\arcsin\frac{x\sqrt{4-x^2}}{2}`, pt = b === 1 ? R`\frac{1}{\sqrt2}` : R`\sqrt2`, val = b === 1 ? R`2\sqrt2` : R`\sqrt2`, B2 = b * b;
+  const x0 = b / Math.SQRT2, v = 2 * Math.SQRT2 / b;
+  return {
+    task: R`<p>Určete definiční obor a vyšetřete spojitost a derivaci (příp. jednostranné derivace) funkce</p>${D(R`g(x)=${T}.`)}`,
+    ansHtml: `D = ⟨−${b}, ${b}⟩, spojitá; g′(x) = 2·sgn(${B2} − 2x²)/√(${B2} − x²) pro |x| < ${b}, |x| ≠ ${b === 1 ? '1/√2' : '√2'}; v ±${b === 1 ? '1/√2' : '√2'} jednostranné derivace ±${b === 1 ? '2√2' : '√2'}, derivace neexistuje; g′₊(−${b}) = g′₋(${b}) = −∞`,
+    sol: R`<p><b>Definiční obor:</b> potřebujeme ${I(R`|x|\le ${b}`)} (odmocnina). Argument arkussinu je pak v ${I(R`\langle-1,1\rangle`)}: ${I(R`|2xy|\le x^2+y^2`)} s ${I(R`y=\sqrt{${B2}-x^2}`)} dává ${I(R`\left|${b === 1 ? '2x\\sqrt{1-x^2}' : 'x\\sqrt{4-x^2}'}\right|\le ${b === 1 ? '1' : '2'}`)}. Tedy ${I(R`D_g=\langle-${b},${b}\rangle`)} a ${I('g')} je tam spojitá.</p>
+<p><b>Derivace</b> pro ${I(R`|x|\lt ${b}`)}: vnitřní funkce ${I(R`u(x)=${b === 1 ? '2x\\sqrt{1-x^2}' : '\\frac{x\\sqrt{4-x^2}}{2}'}`)} má ${I(R`u'(x)=\frac{${b === 1 ? '2(1-2x^2)' : '2-x^2'}}{\sqrt{${B2}-x^2}}`)} a ${I(R`1-u^2=\frac{(${B2}-2x^2)^2}{${b === 1 ? '1' : '16'}}`)}. Proto</p>
+${D(R`g'(x)=\frac{u'(x)}{\sqrt{1-u^2}}=\frac{2(${B2}-2x^2)}{|${B2}-2x^2|\sqrt{${B2}-x^2}}=\frac{2\,\mathrm{sgn}(${B2}-2x^2)}{\sqrt{${B2}-x^2}},`)}
+<p>pokud ${I(R`${B2}-2x^2\neq0`)}, tj. ${I(R`x\neq\pm ${pt}`)} (tam je ${I(R`|u|=1`)} a arkussinus nemá derivaci).</p>
+<p><b>V bodech ${I(R`\pm ${pt}`)}</b> (Věta 44 jednostranně): uvnitř intervalu je ${I(R`g'=\frac{2}{\sqrt{${B2}-x^2}}\to ${val}`)}, vně ${I(R`-${val}`)}. Tedy ${I(R`g'_-(${pt})=${val}`)}, ${I(R`g'_+(${pt})=-${val}`)} a symetricky v ${I(R`-${pt}`)}. Derivace tam <b>neexistuje</b>.</p>
+<p><b>V krajních bodech</b> ${I(R`\pm ${b}`)}: ${I(R`|x|>${pt}`)}, tedy ${I(R`g'=\frac{-2}{\sqrt{${B2}-x^2}}\to-\infty`)}: ${I(R`g'_-(${b})=g'_+(-${b})=-\infty`)}.</p>`,
+    ok: () => { const [p, m] = oneSided(g, x0, 1e-6); return near(m, v, 1e-3) && near(p, -v, 1e-3) && near(ND(g, .2 * b, 1e-7), 2 / Math.sqrt(B2 - .04 * B2), 1e-4); }
+  };
+});
+fam('K8', 'der', r => {
+  const a = ri(r, 1, 3), arg = poly([[1, 'x^2'], [a, 'x']]);
+  const g = x => Math.floor(x / (1 + x * x)) * Math.sin(x * x + a * x);
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci funkce</p>${D(R`g(x)=\left[\frac{x}{1+x^2}\right]\sin\left(${arg}\right),`)}<p>kde ${I('[z]')} značí celou část čísla ${I('z')}.</p>`,
+    ansHtml: `g(x) = 0 pro x ≥ 0, g(x) = −sin(x² + ${a === 1 ? '' : a}x) pro x < 0; spojitá na ℝ; g′(x) = −(2x + ${a})cos(x² + ${a === 1 ? '' : a}x) pro x < 0, 0 pro x > 0; g′₋(0) = −${a}, g′₊(0) = 0, g′(0) neexistuje`,
+    sol: R`<p><b>Celá část:</b> z ${I(R`(|x|-1)^2\ge0`)} plyne ${I(R`1+x^2\ge2|x|`)}, tedy ${I(R`\left|\frac{x}{1+x^2}\right|\le\frac12`)}. Pro ${I(R`x\ge0`)} je zlomek v ${I(R`\left\langle0,\frac12\right\rangle`)}, celá část je 0; pro ${I(R`x\lt0`)} je v ${I(R`\left\langle-\frac12,0\right)`)}, celá část je ${I(-1)}. Proto</p>
+${D(R`g(x)=${cases('0', R`-\sin(${arg})`, 'x\\ge0', 'x\\lt0')}`)}
+<p><b>Spojitost:</b> mimo nulu jasná. V nule: ${I(R`\lim_{x\to0-}\left(-\sin(${arg})\right)=-\sin0=0=g(0)`)}, ${I('g')} je <b>spojitá na ${I(R`\mathbb R`)}</b>.</p>
+<p><b>Derivace:</b> ${I(R`g'(x)=0`)} pro ${I(R`x>0`)} a ${I(R`g'(x)=-(2x+${a})\cos(${arg})`)} pro ${I(R`x\lt0`)}.</p>
+<p><b>V nule</b> (spojitost + Věta 44): ${I(R`g'_+(0)=0`)} a ${I(R`g'_-(0)=\lim_{x\to0-}\left(-(2x+${a})\cos(${arg})\right)=-${a}`)}. Liší se, ${I(R`g'(0)`)} <b>neexistuje</b>.</p>`,
+    ok: () => { const [p, m] = oneSided(g, 0, 1e-8); return near(p, 0, 1e-6) && near(m, -a, 1e-4) && g(.5) === 0 && near(g(-.5), -Math.sin(.25 - a / 2), 1e-9); }
+  };
+});
+fam('K9', 'der', r => {
+  const k = ri(r, 1, 3), a = ri(r, 1, 2), xk = k === 1 ? 'x' : `x^{${k}}`, arg = poly([[1, 'x^2'], [a, 'x']]), v = a ** (k + 1);
+  const h = x => x ** k * Math.atan(x * x + a * x), g = x => Math.abs(h(x));
+  const hp = x => k * x ** (k - 1) * Math.atan(x * x + a * x) + x ** k * (2 * x + a) / (1 + (x * x + a * x) ** 2);
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci funkce</p>${D(R`g(x)=\left|${xk}\,\mathrm{arctg}\left(${arg}\right)\right|.`)}`,
+    ansHtml: `spojitá na ℝ; g′(x) = sgn(h(x))·h′(x) mimo nulové body h (h = ${['x', 'x²', 'x³'][k - 1]}·arctg(x² + ${a === 1 ? '' : a}x)); g′(0) = 0; v −${a}: g′₊ = ${v}, g′₋ = −${v}, derivace neexistuje`,
+    sol: R`<p>Označíme ${I(R`h(x)=${xk}\,\mathrm{arctg}(${arg})`)}; ${I(R`g=|h|`)} je složení spojitých funkcí, <b>spojitá na ${I(R`\mathbb R`)}</b>. Problém může být jen v nulových bodech ${I('h')}: ${I('x=0')} a ${I(R`${arg}=0`)}, tj. ${I(R`x=-${a}`)}.</p>
+<p><b>Mimo nulové body</b> je ${I(R`|h|=\pm h`)} lokálně, takže ${I(R`g'(x)=\mathrm{sgn}(h(x))\,h'(x)`)}, kde</p>
+${D(R`h'(x)=${k === 1 ? '' : k + (k === 2 ? 'x' : 'x^2')}\,\mathrm{arctg}(${arg})${k === 1 ? '' : ''}+${xk}\,\frac{2x+${a}}{1+(${arg})^2}.`)}
+<p><b>V nule</b> z definice: ${I(R`\left|\frac{g(x)-g(0)}{x}\right|=|x|^{${k - 1}}\cdot|\mathrm{arctg}(${arg})|`)} ${k === 1 ? R`a ${I(R`|\mathrm{arctg}(${arg})|\to0`)}` : R`jde k 0`}, takže ${I(R`g'(0)=0`)}.</p>
+<p><b>V bodě ${I(R`-${a}`)}:</b> ${I(R`h(-${a})=0`)} a ${I(R`h'(-${a})=(-${a})^{${k}}\cdot\frac{-${a}}{1}=${(-a) ** (k + 1)}\neq0`)}. Pro rozdílový podíl ${I('g')}:</p>
+${D(R`\frac{g(x)-g(-${a})}{x+${a}}=\frac{|h(x)-h(-${a})|}{x+${a}}=\frac{|x+${a}|}{x+${a}}\cdot\left|\frac{h(x)-h(-${a})}{x+${a}}\right|\to\pm|h'(-${a})|`)}
+<p>Zprava ${I(R`g'_+(-${a})=${v}`)}, zleva ${I(R`g'_-(-${a})=-${v}`)}. Derivace v ${I(R`-${a}`)} <b>neexistuje</b>.</p>`,
+    ok: () => { const [p, m] = oneSided(g, -a, 1e-8), [p0, m0] = oneSided(g, 0, 1e-6); return near(p, v, 1e-3) && near(m, -v, 1e-3) && Math.abs(p0) < 1e-3 && Math.abs(m0) < 1e-3 && near(ND(g, .7, 1e-7), hp(.7), 1e-4); }
+  };
+});
+fam('K10', 'der', r => {
+  const b = ri(r, 1, 2), c = ri(r, 1, 2), B = b === 1 ? '' : b, C = c === 1 ? '' : c;
+  const g = x => x < 1 ? (x * x - x) * Math.cos(Math.exp(b * x)) : Math.atan(x + c * Math.sin(x));
+  const g1 = Math.atan(1 + c * Math.sin(1)), dp = (1 + c * Math.cos(1)) / (1 + (1 + c * Math.sin(1)) ** 2);
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci (příp. jednostranné derivace) funkce</p>${D(R`g(x)=${cases(R`(x^2-x)\cos\left(e^{${B}x}\right)`, R`\mathrm{arctg}\left(x+${C}\sin x\right)`, 'x\\lt1', 'x\\ge1')}`)}`,
+    ansHtml: `spojitá na ℝ∖{1}, v 1 jen zprava; g′(1) neexistuje, g′₊(1) = (1 + ${C}cos 1)/(1 + (1 + ${C}sin 1)²), g′₋(1) = +∞`,
+    sol: R`<p><b>Mimo bod 1</b> je ${I('g')} dána elementárními funkcemi: spojitá a</p>
+${D(R`g'(x)=(2x-1)\cos\left(e^{${B}x}\right)-(x^2-x)\,${b === 1 ? '' : b}e^{${B}x}\sin\left(e^{${B}x}\right)\ (x\lt1),\qquad g'(x)=\frac{1+${C}\cos x}{1+(x+${C}\sin x)^2}\ (x>1).`)}
+<p><b>Spojitost v 1:</b> zleva ${I(R`\lim_{x\to1-}(x^2-x)\cos(e^{${B}x})=0\cdot\cos(e^{${b}})=0`)}, ale ${I(R`g(1)=\mathrm{arctg}(1+${C}\sin1)>0`)} (argument je kladný). ${I('g')} je v 1 <b>spojitá jen zprava</b>.</p>
+<p><b>Derivace v 1:</b> funkce není spojitá, proto ${I(R`g'(1)`)} <b>neexistuje</b> (Věta 36). Jednostranně:</p>
+<ul><li>zprava je ${I('g')} spojitá, Věta 44: ${I(R`g'_+(1)=\frac{1+${C}\cos1}{1+(1+${C}\sin1)^2}`)};</li>
+<li>zleva: v rozdílovém podílu ${I(R`\frac{g(x)-g(1)}{x-1}`)} jde čitatel k ${I(R`-g(1)\lt0`)} a jmenovatel k ${I('0^-')}, takže ${I(R`g'_-(1)=+\infty`)}.</li></ul>
+<p><b>Častá chyba:</b> spočítat limity derivací z obou stran a z nich usuzovat. Věta 44 potřebuje spojitost, a ta zleva chybí.</p>`,
+    ok: () => { const h = 1e-7; return near((g(1 + h) - g(1)) / h, dp, 1e-4) && (g(1 - h) - g(1)) / -h > 1e5 && Math.abs(g(1 - 1e-9)) < 1e-6 && g1 > 0; }
+  };
+});
+
+/* ===== Průběh funkce (zkouška, 15 b.) ve stylu písemek 2022/23 ===== */
+fam('Q1', 'pr', r => {
+  const [b, k, d] = pick(r, [[1, 2, 1], [2, 4, 2], [1, 5, 2], [3, 6, 3], [4, 5, 2]]), c = ri(r, 0, 3);
+  const f = x => x / k + Math.atan(b / (x - c)), fp = x => 1 / k - b / ((x - c) ** 2 + b * b), fpp = x => 2 * b * (x - c) / (((x - c) ** 2 + b * b) ** 2);
+  const at = b === d ? R`\frac\pi4` : R`\mathrm{arctg}\,${fr(b, d)}`, atT = b === d ? 'π/4' : `arctg ${frT(b, d)}`;
+  const xs = (c === 0 ? 'x' : R`x-${c}`), sq = c === 0 ? 'x^2' : R`(x-${c})^2`, um = v => String(v).replace(/-/g, '−'), lo = c - d, hi = c + d;
+  const fv = (n, sg) => (n === 0 ? (sg < 0 ? '-' : '') : fr(n, k) + (sg < 0 ? '-' : '+')) + at, fvT = (n, sg) => (n === 0 ? (sg < 0 ? '−' : '') : frT(n, k) + (sg < 0 ? ' − ' : ' + ')) + atT;
+  const ck = c === 0 ? '0' : fr(c, k), ckT = c === 0 ? '0' : frT(c, k);
+  return {
+    task: R`<p>Vyšetřete průběh funkce</p>${D(R`f(x)=\frac{x}{${k}}+\mathrm{arctg}\,\frac{${b}}{${xs}}.`)}`,
+    ansHtml: summary([['D', `ℝ∖{${c}}`], ['roste', `(−∞, ${um(lo)}⟩ a ⟨${hi}, ∞)`], ['klesá', `⟨${um(lo)}, ${c}) a (${c}, ${hi}⟩`], ['extrémy', `lok. max f(${um(lo)}) = ${um(fvT(lo, -1))}, lok. min f(${hi}) = ${fvT(hi, 1)}`], ['konvexita', `konkávní (−∞, ${c}), konvexní (${c}, ∞), inflexe není`], ['limity v ' + c, c === 0 ? '−π/2 zleva, π/2 zprava (svislá asymptota není)' : `${ckT} − π/2 zleva, ${ckT} + π/2 zprava (svislá asymptota není)`], ['asymptoty', `y = x/${k} v ±∞`], ['H', `(−∞, f(${um(lo)})⟩ ∪ ⟨f(${hi}), ∞)`]])
+      + plotSVG(f, { x0: c - 4 * d - 3, x1: c + 4 * d + 3, y0: (c - 4 * d - 3) / k - 2, y1: (c + 4 * d + 3) / k + 2, breaks: [c], lines: [[1 / k, 0]], pts: [[lo, f(lo)], [hi, f(hi)]] }),
+    sol: R`<ol class="steps">
+<li><b>Definiční obor.</b> ${I(R`D_f=\mathbb R\setminus\{${c}\}`)}, ${I('f')} je spojitá na ${I(R`(-\infty,${c})`)} a ${I(R`(${c},\infty)`)}. Není sudá ani lichá.</li>
+<li><b>Limity.</b> ${I(R`\lim_{x\to\pm\infty}f(x)=\pm\infty`)} (arkustangens je omezený). V bodě ${I(c)}: ${I(R`\frac{${b}}{${xs}}\to\pm\infty`)} pro ${I(R`x\to ${c}\pm`)}, takže</li></ol>
+${D(R`\lim_{x\to ${c}-}f(x)=${c === 0 ? '' : ck}-\frac\pi2,\qquad \lim_{x\to ${c}+}f(x)=${c === 0 ? '' : ck + '+'}\frac\pi2.`)}
+<p>Limity jsou vlastní, <b>svislá asymptota není</b> (graf má v ${I(c)} „skok“ o ${I(R`\pi`)}).</p>
+<ol class="steps" start="3">
+<li><b>První derivace.</b> ${I(R`\left(\mathrm{arctg}\,\frac{${b}}{${xs}}\right)'=\frac{1}{1+\frac{${b * b}}{${sq}}}\cdot\frac{-${b}}{${sq}}=\frac{-${b}}{${sq}+${b * b}}`)}, tedy</li></ol>
+${D(R`f'(x)=\frac1{${k}}-\frac{${b}}{${sq}+${b * b}}=\frac{${sq}-${d * d}}{${k}\left(${sq}+${b * b}\right)}.`)}
+<p>(Na společném jmenovateli je v čitateli ${I(R`${sq}+${b * b}-${b * k}=${sq}-${d * d}`)}.) ${I(R`f'>0\iff |${xs}|>${d}`)}. Rostoucí na ${I(R`(-\infty,${lo}\rangle`)} a ${I(R`\langle${hi},\infty)`)}, klesající na ${I(R`\langle${lo},${c})`)} a ${I(R`(${c},${hi}\rangle`)}.</p>
+<ol class="steps" start="4">
+<li><b>Extrémy.</b> Lokální maximum ${I(R`f(${lo})=${fv(lo, -1)}`)}, lokální minimum ${I(R`f(${hi})=${fv(hi, 1)}`)}. Globální extrémy nejsou (limity ${I(R`\pm\infty`)}).</li>
+<li><b>Druhá derivace.</b> ${I(R`f''(x)=\frac{${2 * b}(${xs})}{\left(${sq}+${b * b}\right)^2}`)}. Konkávní na ${I(R`(-\infty,${c})`)}, konvexní na ${I(R`(${c},\infty)`)}. Inflexní bod není (${I(c)} nepatří do ${I('D_f')}).</li>
+<li><b>Asymptoty.</b> ${I(R`k=\lim\frac{f(x)}{x}=\frac1{${k}}`)}, ${I(R`q=\lim\left(f(x)-\frac{x}{${k}}\right)=\lim\mathrm{arctg}\,\frac{${b}}{${xs}}=0`)}. Asymptota ${I(R`y=\frac{x}{${k}}`)} v ${I(R`+\infty`)} i ${I(R`-\infty`)}.</li>
+<li><b>Obor hodnot.</b> Levá větev roste z ${I(R`-\infty`)} do ${I(R`f(${lo})`)} a pak klesá k ${I(R`${ck}-\frac\pi2`)} (to je méně). Pravá větev klesá z ${I(R`${ck}+\frac\pi2`)} do ${I(R`f(${hi})`)} a pak roste do ${I(R`+\infty`)}. ${I(R`H_f=\left(-\infty,f(${lo})\right\rangle\cup\left\langle f(${hi}),\infty\right)`)}.</li></ol>`,
+    ok: () => prubehOk(f, fp, fpp, [lo - 2, lo + d / 2, hi - d / 2, hi + 2], [lo, hi], []) && near(f(c + 1e-9), c / k + Math.PI / 2, 1e-6)
+  };
+});
+fam('Q2', 'pr', r => {
+  const a = pick(r, [2, 2, 3]), p = ri(r, -2, 1), gap = a === 3 ? 2 : ri(r, 1, 3), q = p + gap, s = p + q, P = p * q;
+  const u = x => x * x - s * x + P, f = x => a * Math.sqrt(u(x)) + x;
+  const fp = x => a * (2 * x - s) / (2 * Math.sqrt(u(x))) + 1, fpp = x => -a * gap * gap / (4 * u(x) ** 1.5);
+  const U = poly([[1, 'x^2'], [-s, 'x'], [P, '']]), kp = a + 1, km = 1 - a, qp = -a * s / 2, qm = a * s / 2;
+  const asy = (k, q0) => poly([[k, 'x'], [q0, '']]) || '0';
+  const fP = p === 0 ? '0' : '' + p;
+  return {
+    task: R`<p>Vyšetřete průběh funkce</p>${D(R`f(x)=${a}\sqrt{${U}}+x.`)}`,
+    ansHtml: summary([].concat([['D', `(−∞, ${p}⟩ ∪ ⟨${q}, ∞)`], ['klesá', `(−∞, ${p}⟩`], ['roste', `⟨${q}, ∞)`], ['extrémy', `lok. minima f(${p}) = ${p}, f(${q}) = ${q} (v krajních bodech), globální min f(${p}) = ${p}`], ['derivace v krajních bodech', `f′₋(${p}) = −∞, f′₊(${q}) = +∞`], ['konvexita', 'konkávní na obou intervalech'], ['asymptoty', `y = ${asy(kp, qp).replace(/\\/g, '')} v +∞, y = ${asy(km, qm)} v −∞`], ['H', `⟨${p}, ∞)`]]).map(([k, v]) => [k, v.replace(/-(?=\d)/g, '−')]))
+      + plotSVG(x => u(x) >= 0 ? f(x) : NaN, { x0: p - 6, x1: q + 6, y0: p - 3, y1: Math.max(f(p - 6), f(q + 6)) + 1, lines: [[kp, qp], [km, qm]], pts: [[p, p], [q, q]] }),
+    sol: R`<ol class="steps">
+<li><b>Definiční obor.</b> ${I(R`${U}=(x${p === 0 ? '' : p > 0 ? '-' + p : '+' + -p})(x${q === 0 ? '' : q > 0 ? '-' + q : '+' + -q})\ge0`)}, tedy ${I(R`D_f=(-\infty,${p}\rangle\cup\langle${q},\infty)`)}. Spojitá na ${I('D_f')}. Hodnoty v krajních bodech: ${I(R`f(${p})=${fP}`)}, ${I(R`f(${q})=${q}`)}.</li>
+<li><b>Limity.</b> ${I(R`\lim_{x\to+\infty}f(x)=+\infty`)}. V ${I(R`-\infty`)}: ${I(R`${a}\sqrt{${U}}=${a}|x|\sqrt{1-\frac{${s}}{x}+\frac{${P}}{x^2}}`)} a ${I(R`|x|=-x`)}, takže ${I(R`f(x)=-x\left(${a}\sqrt{\ldots}-1\right)\to+\infty`)}.</li>
+<li><b>První derivace</b> (pro ${I(R`x\lt ${p}`)} a ${I(R`x>${q}`)}): ${I(R`f'(x)=\frac{${a}(2x-${s})}{2\sqrt{${U}}}+1`)}. Klíčová identita: ${I(R`4(${U})=(2x-${s})^2-${gap * gap}`)}, tedy ${I(R`2\sqrt{${U}}\lt|2x-${s}|`)}.
+<br>Pro ${I(R`x>${q}`)} je ${I(R`2x-${s}>0`)} a ${I(R`f'>0`)}. Pro ${I(R`x\lt ${p}`)} je ${I(R`\frac{2x-${s}}{2\sqrt{${U}}}\lt-1`)}, takže ${I(R`f'(x)\lt-${a}+1\lt0`)}. Stacionární body nejsou. Klesající na ${I(R`(-\infty,${p}\rangle`)}, rostoucí na ${I(R`\langle${q},\infty)`)}.</li>
+<li><b>Krajní body.</b> Podle Věty 44 (jednostranně): ${I(R`f'_-(${p})=-\infty`)}, ${I(R`f'_+(${q})=+\infty`)} (jmenovatel jde k ${I('0^+')}). Graf tam má svislou tečnu.</li>
+<li><b>Extrémy.</b> Lokální minima v krajních bodech: ${I(R`f(${p})=${fP}`)} a ${I(R`f(${q})=${q}`)}. Globální minimum ${I(R`f(${p})=${fP}`)}. Maximum není.</li>
+<li><b>Druhá derivace.</b> Zderivováním a dosazením identity: ${I(R`f''(x)=\frac{${a}\left(4(${U})-(2x-${s})^2\right)}{4(${U})^{3/2}}=\frac{-${a * gap * gap}}{4(${U})^{3/2}}\lt0`)}. Konkávní na obou intervalech, inflexe není.</li>
+<li><b>Asymptoty.</b> V ${I(R`+\infty`)}: ${I(R`\frac{f(x)}{x}\to ${kp}`)}, ${I(R`f(x)-${kp}x=${a}\left(\sqrt{${U}}-x\right)=\frac{${a}(${poly([[-s, 'x'], [P, '']])})}{\sqrt{${U}}+x}\to ${fr(-a * s, 2)}`)}: ${I(R`y=${asy(kp, qp)}`)}. V ${I(R`-\infty`)}: ${I(R`\frac{f(x)}{x}\to ${km}`)}, ${I(R`f(x)-(${km})x=${a}\left(\sqrt{${U}}+x\right)=\frac{${a}(${poly([[-s, 'x'], [P, '']])})}{\sqrt{${U}}-x}\to ${fr(a * s, 2)}`)}: ${I(R`y=${asy(km, qm)}`)}.</li>
+<li><b>Obor hodnot.</b> Levá větev klesá z ${I(R`+\infty`)} do ${I(p)}, pravá roste z ${I(q)} do ${I(R`+\infty`)}. ${I(R`H_f=\langle${p},\infty)`)}.</li></ol>`,
+    ok: () => prubehOk(f, fp, fpp, [p - 3, p - 1.5, q + .7, q + 3], [], []) && fp(p - .01) < 0 && fp(q + .01) > 0
+  };
+});
+fam('Q3', 'pr', r => {
+  const c = pick(r, [5, -5, 40, -40]), x2 = 6 * c / 5, M = Math.sign(c) * 36 * c * c / 25 / Math.cbrt(Math.abs(c) / 5);
+  const cb = Math.cbrt, f = x => x * x / cb(x - c), fp = x => x * (5 * x - 6 * c) / (3 * cb(x - c) ** 4), fpp = x => (10 * x * x - 24 * c * x + 18 * c * c) / (9 * cb(x - c) ** 7);
+  const xc = lin(c), pos = c > 0;
+  const inc = pos ? `(−∞, 0⟩ a ⟨${x2}, ∞)` : `(−∞, ${x2}⟩ a ⟨0, ∞)`, dec = pos ? `⟨0, ${c}) a (${c}, ${x2}⟩` : `⟨${x2}, ${c}) a (${c}, 0⟩`;
+  const ext = pos ? `lok. max f(0) = 0, lok. min f(${x2}) = ${M}` : `lok. max f(${x2}) = ${M}, lok. min f(0) = 0`;
+  const A = Math.abs(c), Mm = Math.abs(M);
+  return {
+    task: R`<p>Vyšetřete průběh funkce</p>${D(R`f(x)=\frac{x^2}{\sqrt[3]{${xc}}}.`)}`,
+    ansHtml: summary([].concat([['D', `ℝ∖{${c}}`], ['roste', inc], ['klesá', dec], ['extrémy', ext + ' (jen lokální)'], ['konvexita', `konkávní (−∞, ${c}), konvexní (${c}, ∞), inflexe není`], ['asymptoty', `x = ${c}; šikmé nejsou`], ['H', pos ? `(−∞, 0⟩ ∪ ⟨${M}, ∞)` : `(−∞, ${M}⟩ ∪ ⟨0, ∞)`]]).map(([k, v]) => [k, v.replace(/-/g, '−')]))
+      + plotSVG(f, pos ? { x0: -A, x1: 2.6 * A, y0: -2 * Mm, y1: 3 * Mm, breaks: [c], vert: [c], pts: [[0, 0], [x2, M]] } : { x0: -2.6 * A, x1: A, y0: -3 * Mm, y1: 2 * Mm, breaks: [c], vert: [c], pts: [[0, 0], [x2, M]] }),
+    sol: R`<ol class="steps">
+<li><b>Definiční obor.</b> Třetí odmocnina je definovaná všude, jen jmenovatel nesmí být 0: ${I(R`D_f=\mathbb R\setminus\{${c}\}`)}. Spojitá na obou intervalech. Nulový bod ${I(0)}; znaménko ${I('f')} je znaménko ${I(xc)}.</li>
+<li><b>Limity.</b> ${I(R`\lim_{x\to ${c}\pm}f(x)=\pm\infty`)} (čitatel ${I(R`\to ${c * c}>0`)}, jmenovatel ${I(R`\to0\pm`)}): svislá asymptota ${I(R`x=${c}`)}. ${I(R`\lim_{x\to\pm\infty}f(x)=\pm\infty`)}, chová se jako ${I(R`x^{5/3}`)}.</li>
+<li><b>První derivace.</b> Píšeme ${I(R`f(x)=x^2(${xc})^{-1/3}`)}:</li></ol>
+${D(R`f'(x)=2x(${xc})^{-\frac13}-\frac13x^2(${xc})^{-\frac43}=\frac{x\left(6(${xc})-x\right)}{3(${xc})^{4/3}}=\frac{x(5x${c > 0 ? '-' : '+'}${6 * A})}{3\sqrt[3]{(${xc})^4}}.`)}
+<p>Jmenovatel je kladný, nulové body ${I(0)} a ${I(R`${fr(6 * c, 5)}`)}. Rostoucí na ${I(pos ? R`(-\infty,0\rangle` : R`(-\infty,${fr(6 * c, 5)}\rangle`)} a ${I(pos ? R`\langle${fr(6 * c, 5)},\infty)` : R`\langle0,\infty)`)}, klesající na ${I(pos ? R`\langle0,${c})` : R`\langle${fr(6 * c, 5)},${c})`)} a ${I(pos ? R`(${c},${fr(6 * c, 5)}\rangle` : R`(${c},0\rangle`)}.</p>
+<ol class="steps" start="4">
+<li><b>Extrémy.</b> ${pos ? R`Lokální maximum ${I('f(0)=0')}, lokální minimum ${I(R`f\left(${fr(6 * c, 5)}\right)=\frac{${fr(36 * c * c, 25)}}{\sqrt[3]{${fr(c, 5)}}}=${M}`)}` : R`Lokální maximum ${I(R`f\left(${fr(6 * c, 5)}\right)=\frac{${fr(36 * c * c, 25)}}{\sqrt[3]{${fr(c, 5)}}}=${M}`)}, lokální minimum ${I('f(0)=0')}`}. Globální extrémy nejsou (limity ${I(R`\pm\infty`)}).</li>
+<li><b>Druhá derivace.</b> Po úpravě na společný jmenovatel:</li></ol>
+${D(R`f''(x)=\frac{10x^2${mono(-24 * c, 'x')}${mono(18 * c * c, '')}}{9(${xc})^{7/3}}.`)}
+<p>Čitatel má záporný diskriminant (${I(R`24^2-4\cdot10\cdot18\lt0`)}, krát ${I(R`c^2`)}), je tedy vždy kladný. Znaménko ${I("f''")} je znaménko ${I(xc)}: konkávní na ${I(R`(-\infty,${c})`)}, konvexní na ${I(R`(${c},\infty)`)}. Inflexe není.</p>
+<ol class="steps" start="6">
+<li><b>Asymptoty.</b> Svislá ${I(R`x=${c}`)}. Šikmé nejsou: ${I(R`\frac{f(x)}{x}=\frac{x}{\sqrt[3]{${xc}}}\to+\infty`)} v obou nekonečnech.</li>
+<li><b>Obor hodnot.</b> ${pos ? R`Levá větev (${I(R`x\lt ${c}`)}, tam ${I(R`f\le0`)}) roste z ${I(R`-\infty`)} do ${I('f(0)=0')} a pak klesá k ${I(R`-\infty`)}: dává ${I(R`(-\infty,0\rangle`)}. Pravá větev klesá z ${I(R`+\infty`)} do minima ${I(M)} a pak roste do ${I(R`+\infty`)}: dává ${I(R`\langle${M},\infty)`)}. Hodnoty mezi 0 a ${I(M)} funkce nenabývá: ${I(R`H_f=(-\infty,0\rangle\cup\langle${M},\infty)`)}.` : R`Levá větev (${I(R`x\lt ${c}`)}) roste z ${I(R`-\infty`)} do maxima ${I(M)} a pak klesá k ${I(R`-\infty`)}: dává ${I(R`(-\infty,${M}\rangle`)}. Pravá větev klesá z ${I(R`+\infty`)} do ${I('f(0)=0')} a pak roste: dává ${I(R`\langle0,\infty)`)}. Hodnoty mezi ${I(M)} a 0 funkce nenabývá: ${I(R`H_f=(-\infty,${M}\rangle\cup\langle0,\infty)`)}.`}</li></ol>`,
+    ok: () => prubehOk(f, fp, fpp, [-A / 2, A / 3, 1.1 * c, 2 * c], [0, x2], []) && near(f(x2), M, 1e-9)
+  };
+});
+fam('Q4', 'pr', r => {
+  const a = ri(r, 1, 3), A = a * a, s3 = a * Math.sqrt(3);
+  const f = x => x + A * x / (x * x - A), fp = x => 1 - A * (x * x + A) / (x * x - A) ** 2, fpp = x => 2 * A * x * (x * x + 3 * A) / (x * x - A) ** 3;
+  const aS = a === 1 ? R`\sqrt3` : R`${a}\sqrt3`, aST = a === 1 ? '√3' : `${a}√3`;
+  const fv = a % 2 === 0 ? R`${3 * a / 2}\sqrt3` : R`\frac{${3 * a}\sqrt3}{2}`, fvT = a % 2 === 0 ? `${3 * a / 2}√3` : `${3 * a}√3/2`;
+  const frac = a === 1 ? R`\frac{x}{x^2-1}` : R`\frac{${A}x}{x^2-${A}}`;
+  return {
+    task: R`<p>Vyšetřete průběh funkce</p>${D(R`f(x)=${frac}+x.`)}`,
+    ansHtml: summary([['D', `ℝ∖{±${a}}, lichá`], ['roste', `(−∞, −${aST}⟩ a ⟨${aST}, ∞)`], ['klesá', `⟨−${aST}, −${a}), (−${a}, ${a}), (${a}, ${aST}⟩`], ['extrémy', `lok. max f(−${aST}) = −${fvT}, lok. min f(${aST}) = ${fvT}; v 0 je f′ = 0, ale extrém není`], ['konvexita', `konvexní (−${a}, 0) a (${a}, ∞), konkávní (−∞, −${a}) a (0, ${a}); inflexe 0`], ['asymptoty', `x = ±${a}; y = x v ±∞`], ['H', 'ℝ']])
+      + plotSVG(f, { x0: -4.5 * a, x1: 4.5 * a, y0: -5 * a, y1: 5 * a, breaks: [-a, a], vert: [-a, a], lines: [[1, 0]], pts: [[-s3, f(-s3)], [s3, f(s3)], [0, 0, 'ip']] }),
+    sol: R`<ol class="steps">
+<li><b>Definiční obor a symetrie.</b> ${I(R`D_f=\mathbb R\setminus\{-${a},${a}\}`)}, spojitá na třech intervalech. ${I(R`f(-x)=-f(x)`)}: lichá, stačí vyšetřit ${I(R`x\ge0`)} a zrcadlit.</li>
+<li><b>Limity.</b> ${I(R`\lim_{x\to ${a}\pm}f(x)=\pm\infty`)} a ${I(R`\lim_{x\to-${a}\pm}f(x)=\pm\infty`)} (čitatel zlomku ${I(R`\to\pm ${a * A}`)}, jmenovatel ${I(R`\to0`)} se znaménkem podle strany). ${I(R`\lim_{x\to\pm\infty}f(x)=\pm\infty`)}.</li>
+<li><b>První derivace.</b></li></ol>
+${D(R`f'(x)=1+\frac{${A === 1 ? '' : A}(x^2-${A})-${A === 1 ? '' : A}x\cdot2x}{(x^2-${A})^2}=1-\frac{${A === 1 ? '' : A}(x^2+${A})}{(x^2-${A})^2}=\frac{x^2(x^2-${3 * A})}{(x^2-${A})^2}.`)}
+<p>(Čitatel: ${I(R`(x^2-${A})^2-${A === 1 ? '' : A}(x^2+${A})=x^4-${3 * A}x^2`)}.) Nulové body ${I(0)} a ${I(R`\pm ${aS}`)}. ${I(R`f'>0`)} pro ${I(R`|x|>${aS}`)}, ${I(R`f'\lt0`)} pro ${I(R`0\lt|x|\lt ${aS}`)}, ${I(R`x\neq\pm ${a}`)}. V nule se znaménko nemění.</p>
+<ol class="steps" start="4">
+<li><b>Monotonie a extrémy.</b> Rostoucí na ${I(R`(-\infty,-${aS}\rangle`)} a ${I(R`\langle${aS},\infty)`)}; klesající na ${I(R`\langle-${aS},-${a})`)}, ${I(R`(-${a},${a})`)} a ${I(R`(${a},${aS}\rangle`)} (přes nulu klesá dál, ${I("f'(0)=0")} na tom nic nemění). Lokální maximum ${I(R`f(-${aS})=-${fv}`)}, lokální minimum ${I(R`f(${aS})=${fv}`)}. <b>V nule extrém není.</b> Globální extrémy nejsou.</li>
+<li><b>Druhá derivace.</b> ${I(R`f''(x)=\frac{${2 * A}x(x^2+${3 * A})}{(x^2-${A})^3}`)}. Znaménko je znaménko ${I(R`x\,(x^2-${A})`)}: konvexní na ${I(R`(-${a},0)`)} a ${I(R`(${a},\infty)`)}, konkávní na ${I(R`(-\infty,-${a})`)} a ${I(R`(0,${a})`)}. Inflexní bod ${I(0)} (${I('f')} je tam spojitá, ${I("f''")} mění znaménko).</li>
+<li><b>Asymptoty.</b> Svislé ${I(R`x=\pm ${a}`)}. ${I(R`\frac{f(x)}{x}=\frac{${A === 1 ? '' : A}}{x^2-${A}}+1\to1`)}, ${I(R`f(x)-x=${frac}\to0`)}: asymptota ${I('y=x')} v ${I(R`\pm\infty`)}.</li>
+<li><b>Obor hodnot.</b> Na ${I(R`(-${a},${a})`)} funkce klesá z ${I(R`+\infty`)} do ${I(R`-\infty`)}, takže ${I(R`H_f=\mathbb R`)}.</li></ol>`,
+    ok: () => prubehOk(f, fp, fpp, [-3 * a, -a / 2, a / 3, 1.5 * a, 3 * a], [0, s3, -s3], [0]) && near(f(s3), 1.5 * Math.sqrt(3) * a, 1e-9)
+  };
+});
+
+/* ===== Písemky: těžší skladba (listopad 2026) =====
+   Klíče úložiště jsou nové, protože se změnil obsah písemek (staré body by patřily k jiným příkladům). */
+Object.assign(TESTDEF.p3, {
+  n: 20, key: i => 't3b-' + i,
+  lists: [['C4', 'HL4', 'C7', 'HL5', 'C12', 'HL8', 'C9', 'Z4'],
+    ['C13', 'Z18', 'C14', 'HL2', 'Z5', 'X2', 'C10', 'Z11', 'HL6', 'X6'],
+    ['C16', 'Z13', 'C17', 'Z8', 'C18', 'Z1', 'HL3', 'Z2', 'C19', 'Z16']]
+});
+{
+  const zk = [['E3', 'E8', 'E1', 'E9', 'E2', 'E5', 'E10', 'E11', 'E12', 'E13'],
+    ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'C18', 'Y5', 'C17'],
+    ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8'],
+    ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'Q1', 'Q2', 'Q4', 'Q3', 'P9']];
+  Object.assign(TESTDEF.zk, { n: 30, n1: 30, lists: zk, lists2: zk, key: i => 'tzb-' + i });
+}
 
 /* ---------- obsah: teorie ---------- */
 const THEORY = [
@@ -6548,7 +7049,18 @@ const PGROUPS = [
   { id: 'zk', l: 'Zkouškové', d: 'Čtyři příklady písemné části zkoušky.', sec: [['1. příklad · 10 b.', ['zk']], ['2. příklad · 15 b.', ['zfl']], ['3. příklad · 10 b.', ['der']], ['4. příklad · 15 b.', ['pr']]] }
 ];
 const PLABEL = { odm: 'Rozdíl odmocnin', nte: 'n-tá odmocnina a policajti', skala: 'Růstová škála', fl: 'Limity funkcí', cvf: 'Limity podle cvičení 7.–9.', zk: 'Limity posloupností', zfl: 'Limity funkcí', der: 'Spojitost a derivace', pr: 'Průběh funkce' };
-const TOPIC_FAMS = { cvf: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C23', 'C20', 'C21', 'C22'], zfl: ['Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'C20', 'C21', 'C22', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'L7', 'L13', 'L15', 'L10', 'L11'] };
+const TOPIC_FAMS = {
+  /* těžší typy první, nejlehčí rozcvičky vypuštěné (zpětná vazba „moc lehký“, 29. 11. 2026) */
+  odm: ['R11', 'HR1', 'R4', 'R12', 'HR2', 'R5', 'R13', 'HR3', 'R7', 'R8', 'HR4', 'R9', 'R10', 'HR5', 'R6', 'R3'],
+  nte: ['HN1', 'N2', 'HN2', 'N4', 'HN3', 'N5', 'HN4', 'N8', 'HN5', 'N9', 'N6', 'N3'],
+  skala: ['HS1', 'S4', 'HS2', 'S5', 'HS3', 'S7', 'HS4', 'S9', 'HS5', 'S10', 'S6', 'S3', 'S8'],
+  zk: ['E8', 'E1', 'E9', 'E2', 'E10', 'E3', 'E11', 'E12', 'E5', 'E13', 'E4', 'E6', 'E7'],
+  fl: ['C4', 'HL1', 'C12', 'Z18', 'HL2', 'C13', 'Z5', 'HL4', 'C14', 'Z11', 'HL5', 'C9', 'HL6', 'C7', 'L14', 'X2', 'HL8', 'C10', 'L15', 'C11', 'HL9', 'L13', 'L16', 'C15', 'C5', 'L6', 'L11', 'L10', 'Z4', 'C2', 'C6', 'L8'],
+  cvf: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C23', 'C20', 'C21', 'C22'],
+  zfl: ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
+  der: ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11'],
+  pr: ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'P1', 'P2', 'P4', 'P5', 'P3']
+};
 const famIds = tk => TOPIC_FAMS[tk] || Object.keys(FAM).filter(id => FAM[id].topic === tk && !FAM[id].hard);
 const TOPIC_LETTER = { odm: 'A', nte: 'B', skala: 'C', fl: 'D', cvf: 'I', zk: 'E', zfl: 'F', der: 'G', pr: 'H' };
 const topicSec = tk => { for (const g of PGROUPS) for (const [sl, ks] of g.sec) if (ks.includes(tk)) return [g, sl]; return [PGROUPS[0], '']; };
