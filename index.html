@@ -4179,7 +4179,7 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>„Dokázat“ existenci limity Heineho větou pomocí <b>jedné</b> posloupnosti. Jedna posloupnost stačí jen k důkazu <b>neexistence</b> (dvě různé hodnoty), ne existence.</li>
 <li>U Heineho věty vybrat posloupnost, která bodu ${I('c')} nabývá (${I(R`x_n=c`)}), nebo v něm vůbec nekonverguje.</li></ul></div>` },
   { id: 'derivace', title: 'Spojitost a derivace', ready: false, html: R`
-<p class="lead">Ve zkoušce je za to třetí příklad (10 bodů). Zatím jsou tu věty o spojitých funkcích, elementární funkce (13.–15. přednáška) a derivace: definice, vztah ke spojitosti, aritmetika a derivace složené funkce (16. přednáška), derivace inverzní a elementárních funkcí a nutná podmínka lokálního extrému (17. přednáška), věty o střední hodnotě, monotonie, výpočet jednostranné derivace limitou a l’Hospitalovo pravidlo (18. přednáška). Konvexita a inflexe (19.–20. přednáška) přibudou, až budou probrané.</p>
+<p class="lead">Ve zkoušce je za to třetí příklad (10 bodů). Zatím jsou tu věty o spojitých funkcích, elementární funkce (13.–15. přednáška) a derivace: definice, vztah ke spojitosti, aritmetika a derivace složené funkce (16. přednáška), derivace inverzní a elementárních funkcí a nutná podmínka lokálního extrému (17. přednáška), věty o střední hodnotě, monotonie, výpočet jednostranné derivace limitou a l’Hospitalovo pravidlo (18. přednáška), další typy limit na l’Hospitala a konvexní funkce (19. přednáška). Inflexe a průběh funkce (20. přednáška) přibudou, až budou probrané.</p>
 <h3>Spojité funkce na intervalu</h3>
 <div class="thm"><span class="lbl">Nabývání mezihodnot (Bolzano, Věta 29)</span>
 <p>Je-li ${I('f')} spojitá na ${I(R`\langle a,b\rangle`)} a ${I(R`f(a)\lt f(b)`)}, pak pro každé ${I(R`y\in\big(f(a),f(b)\big)`)} existuje ${I(R`\xi\in(a,b)`)} s ${I(R`f(\xi)=y`)}. (Totéž pro ${I(R`f(a)>f(b)`)}.)</p>
@@ -4324,6 +4324,32 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Zapisuj to „odzadu“: rovnost ${I(R`\lim\frac fg=\lim\frac{f'}{g'}`)} platí, <b>pokud limita vpravo existuje</b>. Když neexistuje, pravidlo nic neříká: ${I(R`\lim_{x\to+\infty}\frac{x+\sin x}{x}=1`)}, ale ${I(R`\lim_{x\to+\infty}\frac{1+\cos x}{1}`)} neexistuje.</li>
 <li>Jiné neurčité výrazy nejdřív převeď na podíl: ${I(R`0\cdot\infty`)} jako ${I(R`f\cdot g=\frac{f}{1/g}`)}, např. ${I(R`\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{1/x}=\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0`)}; ${I(R`\infty-\infty`)} na společného jmenovatele; ${I(R`1^\infty,\ 0^0,\ \infty^0`)} přes ${I(R`f^g=e^{g\ln f}`)} a limitu exponentu.</li>
 <li>U posloupností pravidlo přímo použít nejde (posloupnost se nederivuje). Spočítej limitu funkce v ${I(R`+\infty`)} a přejdi k posloupnosti Heineho větou.</li></ol></div>
+<div class="thm"><span class="lbl">L’Hospital v praxi: typy limit (19. přednáška)</span>
+<ul class="plain"><li><b>Mocnina proti logaritmu a exponenciále.</b> Pro ${I(R`\alpha>0`)} a ${I(R`a>1`)} je ${I(R`\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=0`)} a ${I(R`\lim_{x\to+\infty}\frac{x^\alpha}{a^x}=0`)}. U druhé limity se derivuje opakovaně, dokud mocnina v čitateli „nezmizí“. Škála z posloupností tak platí i pro funkce.</li>
+<li><b>Typ ${I(R`0\cdot(-\infty)`)} u nuly.</b> ${I(R`\lim_{x\to0^+}x^\alpha\ln x=0`)} pro ${I(R`\alpha>0`)}: přepiš na ${I(R`\frac{\ln x}{x^{-\alpha}}`)} (typ ${I(R`\frac{-\infty}{+\infty}`)}).</li>
+<li><b>Typ ${I(R`0^0`)}.</b> ${I(R`\lim_{x\to0^+}x^x=\lim_{x\to0^+}e^{x\ln x}=e^0=1`)}, protože exponent jde k 0 podle předchozího bodu.</li>
+<li><b>Typ ${I(R`\infty-\infty`)}.</b> ${I(R`\lim_{x\to0}\left(\frac1x-\frac1{\sin x}\right)=\lim_{x\to0}\frac{\sin x-x}{x\sin x}`)}; po dvou použitích pravidla vyjde ${I(R`\lim_{x\to0}\frac{-\sin x}{2\cos x-x\sin x}=0`)}.</li>
+<li><b>Kdy pravidlo nepomůže.</b> ${I(R`\lim_{x\to+\infty}\frac{\sqrt{x^2+1}}{x}`)}: po derivování vyjde převrácený výraz ${I(R`\frac{x}{\sqrt{x^2+1}}`)} a točíš se v kruhu. Vytknutí ${I('x')} dá hned 1. Pravidlo je jeden z nástrojů, ne náhrada algebry a známých limit.</li></ul></div>
+<div class="thm"><span class="lbl">Konvexní a konkávní funkce (definice)</span>
+<p>Funkce ${I('f')} je na intervalu ${I('I')} <b>konvexní</b>, jestliže pro všechna ${I(R`x_1,x_2\in I`)} a ${I(R`\lambda\in\langle0,1\rangle`)} platí</p>
+<p>${D(R`f\big(\lambda x_1+(1-\lambda)x_2\big)\le\lambda f(x_1)+(1-\lambda)f(x_2).`)}</p>
+<p><b>Konkávní</b> je při opačné nerovnosti ${I(R`\ge`)}. <b>Ryze</b> konvexní (konkávní) je, platí-li ostrá nerovnost pro ${I(R`x_1\neq x_2`)} a ${I(R`\lambda\in(0,1)`)}.</p>
+<p>Geometricky: úsečka (sečna) mezi dvěma body grafu leží <b>nad</b> grafem (nebo na něm). Konvexní je tvar „${I(R`\cup`)}“ jako ${I(R`x^2`)} nebo ${I(R`e^x`)}, konkávní je „${I(R`\cap`)}“ jako ${I(R`\ln x`)} nebo ${I(R`\sqrt x`)}. Lineární funkce je konvexní i konkávní zároveň, ale ani jedno ryze. ${I('f')} je konkávní, právě když ${I('-f')} je konvexní.</p></div>
+<div class="thm"><span class="lbl">Charakteristika přes směrnice sečen (Lemma 46)</span>
+<p>${I('f')} je konvexní na ${I('I')}, právě když pro všechna ${I(R`x_1\lt x_2\lt x_3`)} z ${I('I')} platí</p>
+<p>${D(R`\frac{f(x_2)-f(x_1)}{x_2-x_1}\le\frac{f(x_3)-f(x_2)}{x_3-x_2}.`)}</p>
+<p>Směrnice sečen tedy zleva doprava rostou. U ryzí konvexity platí ostrá nerovnost. Důkaz je jen přepis definice: ${I(R`x_2`)} napíšeš jako ${I(R`\lambda x_1+(1-\lambda)x_3`)} s ${I(R`\lambda=\frac{x_3-x_2}{x_3-x_1}`)} a roznásobíš.</p></div>
+<div class="thm"><span class="lbl">Druhá derivace a konvexita (Věta 47)</span>
+<p>Nechť ${I('f')} má vlastní druhou derivaci na intervalu ${I(R`(a,b)`)}. Pak</p>
+<ul class="plain"><li>${I(R`f''>0`)} na ${I(R`(a,b)`)} ⇒ ${I('f')} je tam ryze konvexní; ${I(R`f''\lt0`)} ⇒ ryze konkávní;</li>
+<li>${I(R`f''\ge0`)} ⇒ konvexní; ${I(R`f''\le0`)} ⇒ konkávní.</li></ul>
+<p>Myšlenka důkazu: pro ${I(R`x_1\lt x_2\lt x_3`)} dá Lagrangeova věta ${I(R`\xi\in(x_1,x_2)`)} a ${I(R`\eta\in(x_2,x_3)`)}, kde se směrnice sečen rovnají ${I(R`f'(\xi)`)} a ${I(R`f'(\eta)`)}. Z ${I(R`f''>0`)} je ${I("f'")} rostoucí (Věta 43 pro ${I("f'")}), takže ${I(R`f'(\xi)\lt f'(\eta)`)} a stačí Lemma 46.</p>
+<p>Obrácení pro ostrou nerovnost neplatí: ${I(R`x^4`)} je ryze konvexní na ${I(R`\mathbb R`)}, i když ${I(R`f''(0)=0`)}. Příklady: ${I(R`(e^x)''=e^x>0`)}, tedy ${I(R`e^x`)} je ryze konvexní na ${I(R`\mathbb R`)}; ${I(R`(\ln x)''=-\frac1{x^2}\lt0`)}, tedy ${I(R`\ln`)} je ryze konkávní na ${I(R`(0,+\infty)`)}.</p></div>
+<div class="thm"><span class="lbl">Jak určit intervaly konvexity a konkávnosti</span><ol class="steps">
+<li>Spočítej ${I("f''")} a uprav ji na <b>součin nebo podíl</b> (vytkni, společný jmenovatel).</li>
+<li>Najdi body, kde ${I(R`f''=0`)} nebo ${I("f''")} neexistuje. Spolu s body mimo ${I('D_f')} rozdělí osu na intervaly.</li>
+<li>Na každém intervalu urči znaménko ${I("f''")} a použij Větu 47. Výsledek piš <b>po intervalech</b>, ne na jejich sjednocení.</li>
+<li>Příklad: ${I(R`f(x)=x^3-3x`)}, ${I(R`f''(x)=6x`)}: ${I('f')} je ryze konkávní na ${I(R`(-\infty,0\rangle`)} a ryze konvexní na ${I(R`\langle0,+\infty)`)}. Co se děje v bodě 0 (inflexe), probere 20. přednáška.</li></ol></div>
 <h3>Postup</h3>
 <div class="thm"><span class="lbl">Jak dokázat, že rovnice má řešení</span><ol class="steps">
 <li>Převeď rovnici na tvar ${I(R`h(x)=0`)} a ověř, že ${I('h')} je spojitá na zvoleném ${I(R`\langle a,b\rangle`)}.</li>
@@ -4347,7 +4373,11 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Psát monotonii „na sjednocení“ intervalů: Věta 43 platí jen na intervalu. ${I(R`\frac1x`)} má všude zápornou derivaci, a na ${I(R`\mathbb R\setminus\{0\}`)} klesající není.</li>
 <li>Použít l’Hospitalovo pravidlo bez kontroly typu, nebo derivovat podíl jako celek místo čitatele a jmenovatele zvlášť.</li>
 <li>Usoudit z toho, že ${I(R`\lim\frac{f'}{g'}`)} neexistuje, že neexistuje ani ${I(R`\lim\frac fg`)}.</li>
-<li>Použít Větu 44 v bodě, kde funkce není spojitá.</li></ul></div>` },
+<li>Použít Větu 44 v bodě, kde funkce není spojitá.</li>
+<li>Derivovat l’Hospitalem pořád dokola, i když se výraz nezjednodušuje (${I(R`\frac{\sqrt{x^2+1}}{x}`)}). Pak je lepší vytknout nebo použít známou limitu.</li>
+<li>Splést si konvexní a konkávní: konvexní je „${I(R`\cup`)}“ (${I(R`f''>0`)}), konkávní „${I(R`\cap`)}“ (${I(R`f''\lt0`)}).</li>
+<li>Psát konvexitu na sjednocení intervalů: ${I(R`\frac1x`)} je konvexní na ${I(R`(0,+\infty)`)}, ale ne na ${I(R`\mathbb R\setminus\{0\}`)}.</li>
+<li>Obrátit Větu 47: z ryzí konvexity neplyne ${I(R`f''>0`)} všude (${I(R`x^4`)} v nule).</li></ul></div>` },
   { id: 'prubeh', title: 'Průběh funkce', ready: false, html: R`
 <p class="lead">Ve zkoušce je za to čtvrtý příklad (15 bodů). Konvexitu, inflexi a asymptoty probírá 19.–21. přednáška; postup níž si můžeš osvojit už teď na příkladech ze sbírky. Body se dávají za každý krok zvlášť, takže i neúplné řešení se vyplatí sepsat celé a pořádně.</p>
 <h3>Postup krok za krokem</h3>
@@ -4387,8 +4417,8 @@ const EVENTS = [
   { d: '2026-10-12', what: '1. zápočtová písemka', note: 'středoškolská látka · superseminář' },
   { d: '2026-11-02', what: '2. zápočtová písemka', note: 'limity posloupností: rozdíl odmocnin, n-tá odmocnina, zdůvodnění škály · superseminář' },
   { d: '2026-11-30', what: '3. zápočtová písemka', note: 'na supersemináři · 3 příklady: 1. podíl odmocnin či polynomů, 2. a 3. známé limity a složená funkce', key: true },
-  { d: '2027-01-04', what: '1. opravná písemka (předběžně)', note: 'datum bude upřesněno, možná už před Vánoci' },
-  { d: '2027-01-08', what: '2. opravná písemka (předběžně)', note: 'datum bude upřesněno' },
+  { d: '2027-01-04', what: '1. opravná zápočtová písemka', note: 'pondělí od 9:00 v M1 · týden pro náhradní výuku', key: true },
+  { d: '2027-01-08', what: '2. opravná zápočtová písemka', note: 'pátek od 10:40 v M1 · týden pro náhradní výuku', key: true },
   { d: '2027-01-13', what: 'Zkouška: 1. termín', note: 'středa, písemná část v M1 · ústní zpravidla ve čtvrtek (případně i v pátek) v Karlíně, Sokolovská 83 · přihlášení v SIS' },
   { d: '2027-01-20', what: 'Zkouška: 2. termín', note: 'středa, písemná část v M1 · ústní zpravidla následující den v Karlíně' },
   { d: '2027-01-27', what: 'Zkouška: 3. termín', note: 'středa, písemná část v M1 · ústní zpravidla následující den v Karlíně' },
@@ -6561,7 +6591,8 @@ ${box('Věty, které se citují při výpočtu', R`<ul class="plain">
 <li><b>Limita složené funkce:</b> \(\lim f(g(x))=B\), je-li \(g\to A\), \(f\to B\) a (P) \(g\neq A\) na \(P(c,\delta)\), nebo (S) \(f\) je spojitá v \(A\).</li>
 <li><b>Dva policajti, omezená × nulová, Heine</b> (neexistence: dvě posloupnosti s různou limitou).</li>
 <li><b>\(f^g=e^{g\ln f}\):</b> spočítej limitu exponentu a napiš, že \(\exp\) je spojitá (podmínka S).</li>
-<li><b>l'Hospital:</b> typ \(\frac00\) nebo \(\frac{\cdot}{\pm\infty}\), existuje \(\lim\frac{f'}{g'}\); pak \(\lim\frac fg=\lim\frac{f'}{g'}\).</li></ul>`)}
+<li><b>l'Hospital:</b> typ \(\frac00\) nebo \(\frac{\cdot}{\pm\infty}\), existuje \(\lim\frac{f'}{g'}\); pak \(\lim\frac fg=\lim\frac{f'}{g'}\).</li>
+<li><b>Konvexita (Věta 47):</b> \(f''>0\) na intervalu ⇒ ryze konvexní („\(\cup\)“), \(f''\lt0\) ⇒ ryze konkávní („\(\cap\)“). Píše se po intervalech.</li></ul>`)}
 ${box('Derivace', R`<p>\((x^a)'=ax^{a-1}\), \((e^x)'=e^x\), \((a^x)'=a^x\ln a\), \((\ln x)'=\frac1x\)</p>
 <p>\((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), \((\mathrm{tg}\,x)'=\frac1{\cos^2x}\), \((\mathrm{cotg}\,x)'=-\frac1{\sin^2x}\)</p>
 <p>\((\arcsin x)'=\frac1{\sqrt{1-x^2}}\), \((\arccos x)'=-\frac1{\sqrt{1-x^2}}\), \((\mathrm{arctg}\,x)'=\frac1{1+x^2}\), \((\mathrm{arccotg}\,x)'=-\frac1{1+x^2}\)</p>
@@ -7007,7 +7038,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 28. 11. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 1. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
