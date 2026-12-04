@@ -2396,6 +2396,104 @@ function makeTest(kind, i, seed) {
   return lists.map((list, j) => makeProblem(seed == null ? list[idx(list, j)] : pick(pr, list), s + j));
 }
 
+/* V1–V5: výpočet derivace s definičním oborem funkce i derivace (Moldavčuk, 10. cvičení „Derivace I“; vlastní parametrizované varianty) */
+const DFTASK = R`<p>Určete definiční obor funkce, její derivaci a definiční obor spočtené derivace:</p>`;
+const DFNOTE = R`<p><b>Pozor:</b> vždy platí ${I(R`D(f')\subset D(f)`)}. Vzorec pro ${I("f'")} se může dát dosadit i tam, kde ${I('f')} vůbec není definovaná. Takové body do ${I(R`D(f')`)} nepatří.</p>`;
+fam('V1', 'der', r => {
+  const c = ri(r, 2, 4), p = ri(r, 0, c - 1), xp = poly([[1, 'x'], [p, '']]), c2 = c * c;
+  const num = poly([[-2, 'x^2'], [-p, 'x'], [c2, '']]);
+  const g = x => (x + p) * Math.sqrt(c2 - x * x), gp = x => (c2 - 2 * x * x - p * x) / Math.sqrt(c2 - x * x);
+  return {
+    task: R`${DFTASK}${D(R`f(x)=${p ? `(${xp})` : 'x'}\sqrt{${c2}-x^2}.`)}`,
+    ansHtml: `D(f) = ⟨−${c}, ${c}⟩; f′(x) = (${c2} − 2x²${p ? ` − ${p === 1 ? '' : p}x` : ''})/√(${c2} − x²); D(f′) = (−${c}, ${c})`,
+    sol: R`<p><b>Definiční obor:</b> pod odmocninou musí být ${I(R`${c2}-x^2\ge0`)}, tedy ${I(R`|x|\le ${c}`)} a ${I(R`D(f)=\langle-${c},${c}\rangle`)}.</p>
+<p><b>Derivace</b> (součin a složená funkce, ${I(R`(\sqrt u)'=\frac{u'}{2\sqrt u}`)}) pro ${I(R`|x|\lt ${c}`)}:</p>
+${D(R`f'(x)=\sqrt{${c2}-x^2}+(${xp})\cdot\frac{-2x}{2\sqrt{${c2}-x^2}}=\frac{${c2}-x^2-x(${xp})}{\sqrt{${c2}-x^2}}=\frac{${num}}{\sqrt{${c2}-x^2}}.`)}
+<p><b>Definiční obor derivace:</b> vzorec potřebuje ${I(R`${c2}-x^2>0`)} (odmocnina je ve jmenovateli), tedy ${I(R`D(f')=(-${c},${c})`)}. V krajních bodech ${I(R`\pm ${c}`)} je ${I('f')} definovaná jen z jedné strany, oboustranná derivace tam nemá smysl. Jednostranně by tam vyšlo ${I(R`\pm\infty`)}, protože čitatel je v ${I(R`\pm ${c}`)} nenulový a jmenovatel jde k ${I('0^+')}.</p>${DFNOTE}`,
+    ok: () => [-.5 * c, .3 * c, .8 * c].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4)) && Number.isNaN(g(c + .1))
+  };
+});
+fam('V2', 'der', r => {
+  const a = ri(r, 1, 3), k = ri(r, 1, 2), a2 = a * a, K = k === 1 ? '' : k;
+  const g = x => k * Math.log((x * x - a2) / (x * x + a2)), gp = x => 4 * k * a2 * x / (x ** 4 - a2 * a2);
+  return {
+    task: R`${DFTASK}${D(R`f(x)=${K}\ln\frac{x^2-${a2}}{x^2+${a2}}.`)}`,
+    ansHtml: `D(f) = (−∞, −${a}) ∪ (${a}, ∞); f′(x) = ${4 * k * a2}x/(x⁴ − ${a2 * a2}); D(f′) = D(f)`,
+    sol: R`<p><b>Definiční obor:</b> argument logaritmu musí být kladný. Jmenovatel ${I(R`x^2+${a2}`)} je vždy kladný, takže stačí ${I(R`x^2>${a2}`)}, tj. ${I(R`|x|>${a}`)}: ${I(R`D(f)=(-\infty,-${a})\cup(${a},\infty)`)}.</p>
+<p><b>Derivace:</b> na ${I(R`D(f)`)} jsou čitatel i jmenovatel kladné, takže smíme logaritmus podílu rozepsat a derivovat po částech:</p>
+${D(R`f(x)=${K}\big(\ln(x^2-${a2})-\ln(x^2+${a2})\big),\qquad f'(x)=${K}\left(\frac{2x}{x^2-${a2}}-\frac{2x}{x^2+${a2}}\right)=\frac{${4 * k * a2}x}{x^4-${a2 * a2}}.`)}
+<p><b>Definiční obor derivace:</b> vzorec ${I(R`\frac{${4 * k * a2}x}{x^4-${a2 * a2}}`)} by šel dosadit i pro ${I(R`|x|\lt ${a}`)}, tam ale ${I('f')} není definovaná. Proto ${I(R`D(f')=D(f)=(-\infty,-${a})\cup(${a},\infty)`)}.</p>${DFNOTE}`,
+    ok: () => [-(a + 1.2), a + .5, a + 3].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4)) && Number.isNaN(g(a / 2))
+  };
+});
+fam('V3', 'der', r => {
+  if (r() < .5) {
+    const k = ri(r, 1, 3), K = k === 1 ? '' : k;
+    const g = x => x ** (k * x), gp = x => x ** (k * x) * k * (Math.log(x) + 1);
+    return {
+      task: R`${DFTASK}${D(R`f(x)=x^{${K}x}.`)}`,
+      ansHtml: `D(f) = (0, ∞); f′(x) = ${K}x^{${K}x}(ln x + 1); D(f′) = (0, ∞)`,
+      sol: R`<p><b>Definiční obor:</b> obecnou mocninu ${I(R`u^v`)} definujeme jako ${I(R`e^{v\ln u}`)}, potřebujeme tedy základ ${I(R`x>0`)}: ${I(R`D(f)=(0,\infty)`)}.</p>
+<p><b>Derivace:</b> ${I(R`f(x)=e^{${K}x\ln x}`)}, derivace složené funkce a součinu:</p>
+${D(R`f'(x)=e^{${K}x\ln x}\cdot\left(${K}\ln x+${K}x\cdot\frac1x\right)=${K}x^{${K}x}\,(\ln x+1).`)}
+<p><b>Definiční obor derivace:</b> ${I(R`D(f')=(0,\infty)`)}.</p>
+<p><b>Častá chyba:</b> derivovat ${I(R`x^{${K}x}`)} jako mocninu (${I(R`${K}x\cdot x^{${K}x-1}`)}) nebo jako exponenciálu (${I(R`x^{${K}x}\ln x`)}). Proměnná je v základu i v exponentu, takže nejde ani jedno. Vždy přepiš na ${I(R`e^{g\ln f}`)}.</p>`,
+      ok: () => [.4, .9, 1.6].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4))
+    };
+  }
+  const c = ri(r, 1, 4);
+  const g = x => (x * x + c) ** x, gp = x => (x * x + c) ** x * (Math.log(x * x + c) + 2 * x * x / (x * x + c));
+  return {
+    task: R`${DFTASK}${D(R`f(x)=\left(x^2+${c}\right)^{x}.`)}`,
+    ansHtml: `D(f) = ℝ; f′(x) = (x² + ${c})^x·(ln(x² + ${c}) + 2x²/(x² + ${c})); D(f′) = ℝ`,
+    sol: R`<p><b>Definiční obor:</b> ${I(R`f(x)=e^{x\ln(x^2+${c})}`)} a základ ${I(R`x^2+${c}`)} je vždy kladný, takže ${I(R`D(f)=\mathbb R`)}.</p>
+<p><b>Derivace:</b> složená funkce a součin v exponentu:</p>
+${D(R`f'(x)=e^{x\ln(x^2+${c})}\left(\ln(x^2+${c})+x\cdot\frac{2x}{x^2+${c}}\right)=\left(x^2+${c}\right)^{x}\left(\ln(x^2+${c})+\frac{2x^2}{x^2+${c}}\right).`)}
+<p><b>Definiční obor derivace:</b> ${I(R`D(f')=\mathbb R`)}.</p>
+<p><b>Častá chyba:</b> použít vzorec pro mocninu ${I(R`(u^n)'=nu^{n-1}u'`)}. Ten platí jen pro konstantní exponent. Tady je proměnná i v exponentu, takže přepisujeme na ${I(R`e^{g\ln f}`)}.</p>`,
+    ok: () => [-1, .5, 1.2].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4))
+  };
+});
+fam('V4', 'der', r => {
+  const a = ri(r, 1, 4), a2 = a * a;
+  const g = x => Math.atan((a + x) / (a - x)), gp = x => a / (a2 + x * x);
+  return {
+    task: R`${DFTASK}${D(R`f(x)=\mathrm{arctg}\,\frac{${a}+x}{${a}-x}.`)}`,
+    ansHtml: `D(f) = ℝ ∖ {${a}}; f′(x) = ${a}/(x² + ${a2}); D(f′) = ℝ ∖ {${a}}`,
+    sol: R`<p><b>Definiční obor:</b> arkustangens je definovaný na celém ${I(R`\mathbb R`)}, vadí jen nulový jmenovatel. ${I(R`D(f)=\mathbb R\setminus\{${a}\}`)}.</p>
+<p><b>Derivace</b> (složená funkce a podíl):</p>
+${D(R`f'(x)=\frac{1}{1+\left(\frac{${a}+x}{${a}-x}\right)^2}\cdot\frac{(${a}-x)+(${a}+x)}{(${a}-x)^2}=\frac{(${a}-x)^2}{(${a}-x)^2+(${a}+x)^2}\cdot\frac{${2 * a}}{(${a}-x)^2}=\frac{${2 * a}}{2x^2+${2 * a2}}=\frac{${a}}{x^2+${a2}}.`)}
+<p><b>Definiční obor derivace:</b> výsledný vzorec dává smysl všude, ale v bodě ${I(a)} není definovaná ani ${I('f')}. Proto ${I(R`D(f')=\mathbb R\setminus\{${a}\}`)}.</p>
+<p><b>Zajímavost:</b> stejnou derivaci má ${I(R`\mathrm{arctg}\,\frac{x}{${a}}`)}. Na každém z intervalů ${I(R`(-\infty,${a})`)} a ${I(R`(${a},\infty)`)} se tedy ${I('f')} od ní liší o konstantu (důsledek Lagrangeovy věty): vlevo o ${I(R`\frac\pi4`)}, vpravo o ${I(R`-\frac{3\pi}4`)}. Na celém ${I(R`D(f)`)} to ale jedna konstanta není, protože ${I(R`D(f)`)} není interval.</p>`,
+    ok: () => [-2, a - 1.3, a + .7].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4)) && near(g(0) - Math.atan(0), Math.PI / 4) && near(g(a + 2) - Math.atan((a + 2) / a), -3 * Math.PI / 4)
+  };
+});
+fam('V5', 'der', r => {
+  const a = ri(r, 1, 3), a2 = a * a, xa = a === 1 ? 'x' : R`\frac{x}{${a}}`, xaT = a === 1 ? 'x' : `x/${a}`, sq = R`\sqrt{${a2 === 1 ? 1 : a2}-x^2}`;
+  if (r() < .5) {
+    const g = x => Math.log(Math.acos(x / a)), gp = x => -1 / (Math.acos(x / a) * Math.sqrt(a2 - x * x));
+    return {
+      task: R`${DFTASK}${D(R`f(x)=\ln\left(\arccos ${xa}\right).`)}`,
+      ansHtml: `D(f) = ⟨−${a}, ${a}); f′(x) = −1/(arccos(${xaT})·√(${a2} − x²)); D(f′) = (−${a}, ${a})`,
+      sol: R`<p><b>Definiční obor:</b> arkuskosinus potřebuje ${I(R`${xa}\in\langle-1,1\rangle`)} a logaritmus kladný argument. ${I(R`\arccos y=0`)} jen pro ${I(R`y=1`)}, takže vypadne bod ${I(a)}: ${I(R`D(f)=\langle-${a},${a})`)}.</p>
+<p><b>Derivace</b> (složená funkce, ${I(R`(\arccos y)'=-\frac1{\sqrt{1-y^2}}`)}) pro ${I(R`|x|\lt ${a}`)}:</p>
+${D(R`f'(x)=\frac{1}{\arccos ${xa}}\cdot\frac{-1}{\sqrt{1-${a === 1 ? 'x^2' : R`\frac{x^2}{${a2}}`}}}${a === 1 ? '' : R`\cdot\frac1{${a}}`}=-\frac{1}{\arccos(${xa})\,${sq}}.`)}
+<p><b>Definiční obor derivace:</b> potřebujeme ${I(R`${a2}-x^2>0`)}, tedy ${I(R`D(f')=(-${a},${a})`)}. V bodě ${I(-a)} je ${I('f')} definovaná, ale jen zprava a ${I(R`\arccos`)} tam nemá konečnou derivaci.</p>${DFNOTE}`,
+      ok: () => [-.7 * a, 0, .6 * a].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4)) && Number.isFinite(g(-a)) && !Number.isFinite(g(a))
+    };
+  }
+  const g = x => Math.log(Math.asin(x / a)), gp = x => 1 / (Math.asin(x / a) * Math.sqrt(a2 - x * x));
+  return {
+    task: R`${DFTASK}${D(R`f(x)=\ln\left(\arcsin ${xa}\right).`)}`,
+    ansHtml: `D(f) = (0, ${a}⟩; f′(x) = 1/(arcsin(${xaT})·√(${a2} − x²)); D(f′) = (0, ${a})`,
+    sol: R`<p><b>Definiční obor:</b> arkussinus potřebuje ${I(R`${xa}\in\langle-1,1\rangle`)} a logaritmus kladný argument. ${I(R`\arcsin y>0\iff y>0`)}, takže ${I(R`D(f)=(0,${a}\rangle`)}.</p>
+<p><b>Derivace</b> (složená funkce, ${I(R`(\arcsin y)'=\frac1{\sqrt{1-y^2}}`)}) pro ${I(R`0\lt x\lt ${a}`)}:</p>
+${D(R`f'(x)=\frac{1}{\arcsin ${xa}}\cdot\frac{1}{\sqrt{1-${a === 1 ? 'x^2' : R`\frac{x^2}{${a2}}`}}}${a === 1 ? '' : R`\cdot\frac1{${a}}`}=\frac{1}{\arcsin(${xa})\,${sq}}.`)}
+<p><b>Definiční obor derivace:</b> v bodě ${I(a)} je ve jmenovateli nula, takže ${I(R`D(f')=(0,${a})`)}. Pravý krajní bod do ${I(R`D(f)`)} patří, ale do ${I(R`D(f')`)} ne.</p>${DFNOTE}`,
+    ok: () => [.2 * a, .5 * a, .9 * a].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4)) && Number.isFinite(g(a)) && Number.isNaN(g(-a / 2))
+  };
+});
+
 /* ---------- extra těžké písemky ke 2. a 3. zápočtu (každý příklad má jeden chyták, ale stihne se za ~10 minut) ---------- */
 function famH(id, topic, gen) { fam(id, topic, gen); FAM[id].hard = true; }
 const eP = d => d === 1 ? 'e' : R`e^{${d}}`;
@@ -7038,7 +7136,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 1. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 4. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
@@ -7089,7 +7187,7 @@ const TOPIC_FAMS = {
   fl: ['C4', 'HL1', 'C12', 'Z18', 'HL2', 'C13', 'Z5', 'HL4', 'C14', 'Z11', 'HL5', 'C9', 'HL6', 'C7', 'L14', 'X2', 'HL8', 'C10', 'L15', 'C11', 'HL9', 'L13', 'L16', 'C15', 'C5', 'L6', 'L11', 'L10', 'Z4', 'C2', 'C6', 'L8'],
   cvf: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C23', 'C20', 'C21', 'C22'],
   zfl: ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
-  der: ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11'],
+  der: ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11', 'V1', 'V2', 'V3', 'V4', 'V5'],
   pr: ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'P1', 'P2', 'P4', 'P5', 'P3']
 };
 const famIds = tk => TOPIC_FAMS[tk] || Object.keys(FAM).filter(id => FAM[id].topic === tk && !FAM[id].hard);
