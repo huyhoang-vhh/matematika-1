@@ -4276,7 +4276,7 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Počítat ${I(R`1^\infty=1`)}, např. ${I(R`\left(1+\frac1x\right)^x\to1`)}. Správně je to ${I('e')}; typ ${I(R`1^\infty`)} je neurčitý.</li>
 <li>„Dokázat“ existenci limity Heineho větou pomocí <b>jedné</b> posloupnosti. Jedna posloupnost stačí jen k důkazu <b>neexistence</b> (dvě různé hodnoty), ne existence.</li>
 <li>U Heineho věty vybrat posloupnost, která bodu ${I('c')} nabývá (${I(R`x_n=c`)}), nebo v něm vůbec nekonverguje.</li></ul></div>` },
-  { id: 'derivace', title: 'Spojitost a derivace', ready: false, html: R`
+  { id: 'derivace', title: 'Spojitost a derivace', ready: true, html: R`
 <p class="lead">Ve zkoušce je za to třetí příklad (10 bodů). Zatím jsou tu věty o spojitých funkcích, elementární funkce (13.–15. přednáška) a derivace: definice, vztah ke spojitosti, aritmetika a derivace složené funkce (16. přednáška), derivace inverzní a elementárních funkcí a nutná podmínka lokálního extrému (17. přednáška), věty o střední hodnotě, monotonie, výpočet jednostranné derivace limitou a l’Hospitalovo pravidlo (18. přednáška), další typy limit na l’Hospitala a konvexní funkce (19. přednáška). Inflexe a průběh funkce (20. přednáška) přibudou, až budou probrané.</p>
 <h3>Spojité funkce na intervalu</h3>
 <div class="thm"><span class="lbl">Nabývání mezihodnot (Bolzano, Věta 29)</span>
@@ -4447,7 +4447,25 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Spočítej ${I("f''")} a uprav ji na <b>součin nebo podíl</b> (vytkni, společný jmenovatel).</li>
 <li>Najdi body, kde ${I(R`f''=0`)} nebo ${I("f''")} neexistuje. Spolu s body mimo ${I('D_f')} rozdělí osu na intervaly.</li>
 <li>Na každém intervalu urči znaménko ${I("f''")} a použij Větu 47. Výsledek piš <b>po intervalech</b>, ne na jejich sjednocení.</li>
-<li>Příklad: ${I(R`f(x)=x^3-3x`)}, ${I(R`f''(x)=6x`)}: ${I('f')} je ryze konkávní na ${I(R`(-\infty,0\rangle`)} a ryze konvexní na ${I(R`\langle0,+\infty)`)}. Co se děje v bodě 0 (inflexe), probere 20. přednáška.</li></ol></div>
+<li>Příklad: ${I(R`f(x)=x^3-3x`)}, ${I(R`f''(x)=6x`)}: ${I('f')} je ryze konkávní na ${I(R`(-\infty,0\rangle`)} a ryze konvexní na ${I(R`\langle0,+\infty)`)}. Bod 0, kde se konvexita mění, je inflexní bod (viz níž).</li></ol></div>
+<div class="thm"><span class="lbl">Tečna a poloha grafu vůči ní (20. přednáška)</span>
+<p>Nechť ${I(R`f'(a)\in\mathbb R`)}. <b>Tečna</b> ke grafu v bodě ${I(R`[a,f(a)]`)} je přímka ${I(R`T_a`)}: ${I(R`y=f(a)+f'(a)(x-a)`)}.</p>
+<p>Bod ${I(R`[x,f(x)]`)} leží <b>pod tečnou</b>, když ${I(R`f(x)\lt f(a)+f'(a)(x-a)`)}, a <b>nad tečnou</b> při opačné ostré nerovnosti. Ryze konvexní funkce s derivací má graf nad každou svou tečnou (kromě bodu dotyku), ryze konkávní pod ní.</p></div>
+<div class="thm"><span class="lbl">Inflexní bod (definice)</span>
+<p>Nechť ${I(R`f'(a)\in\mathbb R`)}. Bod ${I('a')} je <b>inflexní bod</b> funkce ${I('f')}, jestliže existuje ${I(R`\Delta>0`)} tak, že graf leží na ${I(R`(a-\Delta,a)`)} pod tečnou ${I(R`T_a`)} a na ${I(R`(a,a+\Delta)`)} nad ní, nebo naopak (vlevo nad, vpravo pod).</p>
+<p>Graf tedy v inflexním bodě <b>přechází z jedné strany tečny na druhou</b>. Definice vyžaduje vlastní derivaci v ${I('a')}: bez tečny není o inflexi řeč. Proto ${I(R`|x|`)} nemá v 0 inflexi a bod mimo ${I('D_f')} inflexní být nemůže. Příklad: ${I(R`x^3`)} má v 0 tečnu ${I('y=0')}, vlevo je graf pod ní, vpravo nad ní.</p></div>
+<div class="thm"><span class="lbl">Nutná podmínka inflexe (Věta 48)</span>
+<p>Je-li ${I('a')} inflexní bod funkce ${I('f')}, pak ${I(R`f''(a)`)} <b>neexistuje, nebo je rovna nule</b>.</p>
+<p>Je to stejná logika jako u extrémů a první derivace: věta dává jen seznam <b>kandidátů</b>. Obráceně neplatí: ${I(R`f(x)=x^4`)} má ${I(R`f''(0)=0`)}, ale v 0 inflexi nemá (graf leží celý nad tečnou ${I('y=0')}).</p></div>
+<div class="thm"><span class="lbl">Postačující podmínka inflexe (Věta 49)</span>
+<p>Nechť ${I('f')} má <b>spojitou první derivaci</b> na ${I(R`(a,b)`)} a ${I(R`z\in(a,b)`)}. Jestliže ${I(R`f''>0`)} na ${I(R`(a,z)`)} a ${I(R`f''\lt0`)} na ${I(R`(z,b)`)}, pak ${I('z')} je inflexní bod. Stejně to platí při opačných znaménkách.</p>
+<p>Stručně: inflexe je tam, kde ${I("f''")} <b>mění znaménko</b> a ${I("f'")} je v tom bodě vlastní a spojitá. Samotná ${I(R`f''(z)`)} existovat nemusí: ${I(R`f(x)=x|x|`)} má ${I(R`f'(x)=2|x|`)} spojitou, ${I(R`f''\lt0`)} vlevo a ${I(R`f''>0`)} vpravo od nuly, takže 0 je inflexní bod, i když ${I(R`f''(0)`)} neexistuje.</p></div>
+<div class="thm"><span class="lbl">Jak najít inflexní body</span><ol class="steps">
+<li>Spočítej ${I("f''")} a najdi kandidáty: body z ${I('D_f')}, kde ${I(R`f''=0`)} nebo ${I("f''")} neexistuje (Věta 48).</li>
+<li>U každého kandidáta ověř, že tam existuje vlastní ${I("f'")}. Kde ne (hrot, svislá tečna, bod nespojitosti), inflexe podle definice není.</li>
+<li>Urči znaménko ${I("f''")} vlevo a vpravo od kandidáta. Mění-li se, je to inflexní bod (Věta 49). Nemění-li se, inflexe tam není.</li>
+<li>Do výsledku napiš bod i hodnotu, např. „inflexe v ${I('x=0')}, ${I('f(0)=0')}“. Do grafu se zakresluje jako místo, kde se ohyb ${I(R`\cup`)} mění na ${I(R`\cap`)} nebo naopak.</li>
+<li>Příklad: ${I(R`f(x)=x\,e^{-x}`)}, ${I(R`f'(x)=(1-x)e^{-x}`)}, ${I(R`f''(x)=(x-2)e^{-x}`)}. Jediný kandidát je ${I('x=2')}; ${I(R`f''\lt0`)} na ${I(R`(-\infty,2)`)} a ${I(R`f''>0`)} na ${I(R`(2,+\infty)`)}. Funkce je ryze konkávní na ${I(R`(-\infty,2\rangle`)}, ryze konvexní na ${I(R`\langle2,+\infty)`)} a má inflexi v bodě 2 s hodnotou ${I(R`f(2)=2e^{-2}`)}.</li></ol></div>
 <h3>Postup</h3>
 <div class="thm"><span class="lbl">Jak dokázat, že rovnice má řešení</span><ol class="steps">
 <li>Převeď rovnici na tvar ${I(R`h(x)=0`)} a ověř, že ${I('h')} je spojitá na zvoleném ${I(R`\langle a,b\rangle`)}.</li>
@@ -4475,9 +4493,13 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Derivovat l’Hospitalem pořád dokola, i když se výraz nezjednodušuje (${I(R`\frac{\sqrt{x^2+1}}{x}`)}). Pak je lepší vytknout nebo použít známou limitu.</li>
 <li>Splést si konvexní a konkávní: konvexní je „${I(R`\cup`)}“ (${I(R`f''>0`)}), konkávní „${I(R`\cap`)}“ (${I(R`f''\lt0`)}).</li>
 <li>Psát konvexitu na sjednocení intervalů: ${I(R`\frac1x`)} je konvexní na ${I(R`(0,+\infty)`)}, ale ne na ${I(R`\mathbb R\setminus\{0\}`)}.</li>
-<li>Obrátit Větu 47: z ryzí konvexity neplyne ${I(R`f''>0`)} všude (${I(R`x^4`)} v nule).</li></ul></div>` },
+<li>Obrátit Větu 47: z ryzí konvexity neplyne ${I(R`f''>0`)} všude (${I(R`x^4`)} v nule).</li>
+<li>Prohlásit každý bod s ${I(R`f''=0`)} za inflexní. Věta 48 dává jen kandidáty, rozhoduje <b>změna znaménka</b> ${I("f''")} (${I(R`x^4`)} v nule inflexi nemá).</li>
+<li>Hledat inflexi v bodě, který není v ${I('D_f')}, nebo kde ${I("f'")} neexistuje. ${I(R`\frac1x`)} mění v nule konvexitu, ale inflexní bod tam nemá.</li>
+<li>Vynechat kandidáty, kde ${I("f''")} neexistuje (${I(R`x|x|`)} v nule), a hledat jen kořeny ${I(R`f''=0`)}.</li>
+<li>Zaměnit inflexi s extrémem: extrém se pozná ze změny znaménka ${I("f'")}, inflexe ze změny znaménka ${I("f''")}.</li></ul></div>` },
   { id: 'prubeh', title: 'Průběh funkce', ready: false, html: R`
-<p class="lead">Ve zkoušce je za to čtvrtý příklad (15 bodů). Konvexitu, inflexi a asymptoty probírá 19.–21. přednáška; postup níž si můžeš osvojit už teď na příkladech ze sbírky. Body se dávají za každý krok zvlášť, takže i neúplné řešení se vyplatí sepsat celé a pořádně.</p>
+<p class="lead">Ve zkoušce je za to čtvrtý příklad (15 bodů). Konvexita a inflexe už jsou probrané (19. a 20. přednáška, teorie je v kapitole Spojitost a derivace), asymptoty přijdou na 21. přednášce; postup níž si můžeš osvojit už teď na příkladech ze sbírky. Body se dávají za každý krok zvlášť, takže i neúplné řešení se vyplatí sepsat celé a pořádně.</p>
 <h3>Postup krok za krokem</h3>
 <div class="thm"><span class="lbl">1. Definiční obor a vlastnosti funkce</span>
 <p>Urči ${I('D_f')} (jmenovatel ${I(R`\neq0`)}, pod sudou odmocninou ${I(R`\ge0`)}, v logaritmu ${I(R`>0`)}, u ${I(R`\mathrm{tg}`)} kosinus ${I(R`\neq0`)}, ${I(R`\arcsin,\arccos`)} jen na ${I(R`\langle-1,1\rangle`)}). Zjisti, jestli je ${I('f')} sudá, lichá nebo periodická: pak stačí vyšetřit jen část a zbytek dokreslit. Najdi průsečíky s osami a znaménko ${I('f')} (kde je nad osou a kde pod ní).</p>
@@ -6690,7 +6712,8 @@ ${box('Věty, které se citují při výpočtu', R`<ul class="plain">
 <li><b>Dva policajti, omezená × nulová, Heine</b> (neexistence: dvě posloupnosti s různou limitou).</li>
 <li><b>\(f^g=e^{g\ln f}\):</b> spočítej limitu exponentu a napiš, že \(\exp\) je spojitá (podmínka S).</li>
 <li><b>l'Hospital:</b> typ \(\frac00\) nebo \(\frac{\cdot}{\pm\infty}\), existuje \(\lim\frac{f'}{g'}\); pak \(\lim\frac fg=\lim\frac{f'}{g'}\).</li>
-<li><b>Konvexita (Věta 47):</b> \(f''>0\) na intervalu ⇒ ryze konvexní („\(\cup\)“), \(f''\lt0\) ⇒ ryze konkávní („\(\cap\)“). Píše se po intervalech.</li></ul>`)}
+<li><b>Konvexita (Věta 47):</b> \(f''>0\) na intervalu ⇒ ryze konvexní („\(\cup\)“), \(f''\lt0\) ⇒ ryze konkávní („\(\cap\)“). Píše se po intervalech.</li>
+<li><b>Inflexe (Věty 48, 49):</b> kandidáti jsou body, kde \(f''=0\) nebo \(f''\) neexistuje. Inflexní bod je ten, kde \(f''\) mění znaménko a \(f'\) je vlastní a spojitá. Bod mimo \(D_f\) inflexní není.</li></ul>`)}
 ${box('Derivace', R`<p>\((x^a)'=ax^{a-1}\), \((e^x)'=e^x\), \((a^x)'=a^x\ln a\), \((\ln x)'=\frac1x\)</p>
 <p>\((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), \((\mathrm{tg}\,x)'=\frac1{\cos^2x}\), \((\mathrm{cotg}\,x)'=-\frac1{\sin^2x}\)</p>
 <p>\((\arcsin x)'=\frac1{\sqrt{1-x^2}}\), \((\arccos x)'=-\frac1{\sqrt{1-x^2}}\), \((\mathrm{arctg}\,x)'=\frac1{1+x^2}\), \((\mathrm{arccotg}\,x)'=-\frac1{1+x^2}\)</p>
@@ -7136,7 +7159,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 4. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 5. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
