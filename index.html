@@ -4498,8 +4498,22 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Hledat inflexi v bodě, který není v ${I('D_f')}, nebo kde ${I("f'")} neexistuje. ${I(R`\frac1x`)} mění v nule konvexitu, ale inflexní bod tam nemá.</li>
 <li>Vynechat kandidáty, kde ${I("f''")} neexistuje (${I(R`x|x|`)} v nule), a hledat jen kořeny ${I(R`f''=0`)}.</li>
 <li>Zaměnit inflexi s extrémem: extrém se pozná ze změny znaménka ${I("f'")}, inflexe ze změny znaménka ${I("f''")}.</li></ul></div>` },
-  { id: 'prubeh', title: 'Průběh funkce', ready: false, html: R`
-<p class="lead">Ve zkoušce je za to čtvrtý příklad (15 bodů). Konvexita a inflexe už jsou probrané (19. a 20. přednáška, teorie je v kapitole Spojitost a derivace), asymptoty přijdou na 21. přednášce; postup níž si můžeš osvojit už teď na příkladech ze sbírky. Body se dávají za každý krok zvlášť, takže i neúplné řešení se vyplatí sepsat celé a pořádně.</p>
+  { id: 'prubeh', title: 'Průběh funkce', ready: true, html: R`
+<p class="lead">Ve zkoušce je za to čtvrtý příklad (15 bodů). Látka je probraná celá: konvexita a inflexe na 19. a 20. přednášce (teorie je v kapitole Spojitost a derivace), asymptoty na 21. přednášce. Body se dávají za každý krok zvlášť, takže i neúplné řešení se vyplatí sepsat celé a pořádně.</p>
+<h3>Asymptoty</h3>
+<div class="thm"><span class="lbl">Definice (asymptota)</span>
+<p>Přímka ${I('y=kx+q')} s ${I(R`k,q\in\mathbb R`)} je asymptota funkce ${I('f')} v ${I(R`+\infty`)}, když se od ní graf v nekonečnu přestane lišit:</p>
+\[\lim_{x\to+\infty}\big(f(x)-kx-q\big)=0.\]
+<p>Asymptota v ${I(R`-\infty`)} je definovaná stejně s ${I(R`x\to-\infty`)}. Pro ${I('k=0')} jde o vodorovnou asymptotu ${I('y=q')}, pro ${I(R`k\neq0`)} o šikmou.</p></div>
+<div class="thm"><span class="lbl">Tvrzení 50 (o asymptotě)</span>
+<p>Přímka ${I('y=kx+q')} je asymptotou ${I('f')} v ${I(R`+\infty`)}, právě když</p>
+\[\lim_{x\to+\infty}\frac{f(x)}{x}=k\in\mathbb R\quad\text{a}\quad\lim_{x\to+\infty}\big(f(x)-kx\big)=q\in\mathbb R.\]
+<p>Myšlenka důkazu: označ ${I(R`r(x)=f(x)-kx-q`)}. Je-li přímka asymptotou, je ${I(R`r(x)\to0`)}, a proto ${I(R`\frac{f(x)}{x}=k+\frac{q+r(x)}{x}\to k`)} a ${I(R`f(x)-kx=q+r(x)\to q`)}. Obráceně druhá limita říká přesně ${I(R`r(x)\to0`)}. K ústní je to lehčí důkaz.</p></div>
+<div class="note"><b>Co z toho plyne pro výpočet</b><ul class="plain">
+<li>Pořadí je pevné: nejdřív ${I('k')}, pak ${I('q')} s tímto ${I('k')}. Když je jedna z limit nevlastní nebo neexistuje, asymptota v tom nekonečnu není.</li>
+<li>V každém nekonečnu je asymptota nejvýš jedna (limity jsou jednoznačné). V ${I(R`+\infty`)} a ${I(R`-\infty`)} může vyjít jiná.</li>
+<li>Má-li ${I('f')} v ${I(R`+\infty`)} vlastní limitu ${I('L')}, je ${I('y=L')} vodorovná asymptota (${I('k=0')}, ${I('q=L')}).</li>
+<li>Svislé přímky ${I('x=c')} (nevlastní jednostranná limita v ${I('c')}) do této definice nespadají: popiš je zvlášť u limit v kroku 2.</li></ul></div>
 <h3>Postup krok za krokem</h3>
 <div class="thm"><span class="lbl">1. Definiční obor a vlastnosti funkce</span>
 <p>Urči ${I('D_f')} (jmenovatel ${I(R`\neq0`)}, pod sudou odmocninou ${I(R`\ge0`)}, v logaritmu ${I(R`>0`)}, u ${I(R`\mathrm{tg}`)} kosinus ${I(R`\neq0`)}, ${I(R`\arcsin,\arccos`)} jen na ${I(R`\langle-1,1\rangle`)}). Zjisti, jestli je ${I('f')} sudá, lichá nebo periodická: pak stačí vyšetřit jen část a zbytek dokreslit. Najdi průsečíky s osami a znaménko ${I('f')} (kde je nad osou a kde pod ní).</p>
@@ -4529,7 +4543,26 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Počítat asymptotu jen v jednom nekonečnu, nebo zapomenout, že ${I('k')} a ${I('q')} musí být konečné.</li>
 <li>Chyba v derivaci: celý zbytek příkladu pak nesedí. Derivaci si zkontroluj dvakrát (třeba dosazením jednoho bodu).</li>
 <li>Graf, který odporuje výpočtům (extrém jinde, chybí asymptota). Zkoušející to vidí na první pohled.</li></ul></div>` },
-  { id: 'rn', title: 'Funkce více proměnných', ready: false, html: R`<p>${I(R`\mathbb R^n`)}, eukleidovská metrika, otevřené a uzavřené množiny, konvergence posloupností v ${I(R`\mathbb R^n`)}. Je to konec přednášek a látka k ústní části.</p>` }
+  { id: 'rn', title: 'Funkce více proměnných', ready: false, html: R`
+<p class="lead">Poslední kapitola semestru (21. a 22. přednáška). Zatím je probraný prostor ${I(R`\mathbb R^n`)} a vzdálenost v něm; otevřené a uzavřené množiny a konvergence posloupností přijdou na 22. přednášce. Ve zkouškové písemce se neobjevuje.</p>
+<h3>Prostor \(\mathbb R^n\)</h3>
+<div class="thm"><span class="lbl">Definice</span>
+<p>${I(R`\mathbb R^n`)} je množina všech uspořádaných ${I('n')}-tic reálných čísel ${I(R`x=(x_1,\dots,x_n)`)}. Sčítá se a násobí číslem po složkách: ${I(R`x+y=(x_1+y_1,\dots,x_n+y_n)`)}, ${I(R`\lambda x=(\lambda x_1,\dots,\lambda x_n)`)}. Funkce více proměnných je zobrazení ${I(R`f\colon M\to\mathbb R`)}, kde ${I(R`M\subset\mathbb R^n`)}, například ${I(R`f(x,y)=\sqrt{1-x^2-y^2}`)} na jednotkovém kruhu.</p></div>
+<div class="thm"><span class="lbl">Eukleidovská norma a metrika</span>
+<p>Délka (norma) vektoru a vzdálenost (metrika) dvou bodů jsou</p>
+\[\|x\|=\sqrt{x_1^2+\dots+x_n^2},\qquad \rho(x,y)=\|x-y\|=\sqrt{\sum_{i=1}^n (x_i-y_i)^2}.\]
+<p>Pro ${I('n=1')} je to obyčejná vzdálenost ${I(R`|x-y|`)}, pro ${I('n=2')} Pythagorova věta.</p></div>
+<div class="thm"><span class="lbl">Vlastnosti metriky</span>
+<p>Pro všechna ${I(R`x,y,z\in\mathbb R^n`)} platí</p><ol class="steps">
+<li>${I(R`\rho(x,y)\ge0`)} a ${I(R`\rho(x,y)=0`)} právě když ${I('x=y')};</li>
+<li>symetrie ${I(R`\rho(x,y)=\rho(y,x)`)};</li>
+<li>trojúhelníková nerovnost ${I(R`\rho(x,z)\le\rho(x,y)+\rho(y,z)`)}.</li></ol>
+<p>Trojúhelníková nerovnost se dokazuje přes Cauchyho–Schwarzovu nerovnost ${I(R`\big|\sum x_iy_i\big|\le\|x\|\,\|y\|`)}, ze které plyne ${I(R`\|x+y\|\le\|x\|+\|y\|`)}.</p></div>
+<div class="thm"><span class="lbl">Koule (okolí bodu)</span>
+<p>Otevřená koule se středem ${I('a')} a poloměrem ${I(R`r>0`)} je ${I(R`B(a,r)=\{x\in\mathbb R^n:\rho(x,a)\lt r\}`)}. V ${I(R`\mathbb R`)} je to interval ${I(R`(a-r,a+r)`)}, v ${I(R`\mathbb R^2`)} kruh bez hraniční kružnice. Hraje stejnou roli jako okolí bodu u limit v jedné proměnné.</p></div>
+<div class="note warn"><b>Nejčastější chyby</b><ul class="plain">
+<li>Sčítat rozdíly složek bez druhých mocnin a odmocniny: ${I(R`\rho\big((0,0),(3,4)\big)=5`)}, ne ${I('7')}.</li>
+<li>Zapomenout, že koule ${I(R`B(a,r)`)} má ostrou nerovnost, takže body na hranici do ní nepatří.</li></ul></div>` }
 ];
 
 /* ---------- termíny ---------- */
@@ -7159,7 +7192,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 5. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 8. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
