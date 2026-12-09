@@ -3938,6 +3938,47 @@ ${D(R`\frac{\sin(\mathrm{tg}\,${cx(a)})}{\mathrm{tg}\,${cx(a)}}\cdot\frac{\mathr
     f0: x => Math.sin(Math.tan(a * x)) / Math.atan(Math.asin(b * x)), at: 0, val: a / b, h: 1e-6
   };
 });
+/* (ln(1+ax) − sin ax)/x² a příbuzné: lineární členy se odečtou, rozhoduje člen s x² (prosinec 2026) */
+fam('Z19', 'zfl', r => {
+  const a = ri(r, 1, 5), u = cx(a), a2 = a * a, A = a === 1 ? '' : a;
+  const isLn = r() < 0.6, s = r() < 0.7 ? 1 : -1;
+  const F = pick(r, [
+    { t: R`\sin(${u})`, d: R`\cos(${u})`, f: Math.sin, fd: Math.cos,
+      rest: R`\frac{1-\cos(${u})}{x}=${A}\,(${u})\cdot\frac{1-\cos(${u})}{(${u})^2}\to${a}\cdot0\cdot\frac12=0` },
+    { t: R`\mathrm{tg}(${u})`, d: R`\frac{1}{\cos^2(${u})}`, f: Math.tan, fd: t => 1 / Math.cos(t) ** 2,
+      pre: R`1-\frac{1}{\cos^2 u}=\frac{\cos^2u-1}{\cos^2u}=-\mathrm{tg}^2u`,
+      rest: R`\frac{-\mathrm{tg}^2(${u})}{x}=-${A}\,\mathrm{tg}(${u})\cdot\frac{\mathrm{tg}(${u})}{${u}}\to-${a}\cdot0\cdot1=0` },
+    { t: R`\mathrm{arctg}(${u})`, d: R`\frac{1}{1+${a2 === 1 ? '' : a2}x^2}`, f: Math.atan, fd: t => 1 / (1 + t * t),
+      pre: R`1-\frac{1}{1+u^2}=\frac{u^2}{1+u^2}`,
+      rest: R`\frac{${a2 === 1 ? '' : a2}x^2}{x\,(1+${a2 === 1 ? '' : a2}x^2)}=\frac{${a2 === 1 ? '' : a2}x}{1+${a2 === 1 ? '' : a2}x^2}\to0` },
+    { t: R`\arcsin(${u})`, d: R`\frac{1}{\sqrt{1-${a2 === 1 ? '' : a2}x^2}}`, f: Math.asin, fd: t => 1 / Math.sqrt(1 - t * t),
+      pre: R`1-\frac{1}{\sqrt{1-u^2}}=\frac{\sqrt{1-u^2}-1}{\sqrt{1-u^2}}=\frac{-u^2}{\sqrt{1-u^2}\,\big(1+\sqrt{1-u^2}\big)}`,
+      rest: R`\frac{-${a2 === 1 ? '' : a2}x^2}{x\sqrt{1-${a2 === 1 ? '' : a2}x^2}\,\big(1+\sqrt{1-${a2 === 1 ? '' : a2}x^2}\big)}=\frac{-${a2 === 1 ? '' : a2}x}{\sqrt{1-${a2 === 1 ? '' : a2}x^2}\,\big(1+\sqrt{1-${a2 === 1 ? '' : a2}x^2}\big)}\to\frac{0}{1\cdot2}=0` }
+  ]);
+  const G = isLn ? R`\ln(1+${u})` : R`e^{${u}}-1`, Gd = isLn ? R`\frac{1}{1+${u}}` : R`e^{${u}}`;
+  const num = s === 1 ? (isLn ? R`${G}-${F.t}` : R`e^{${u}}-1-${F.t}`) : (isLn ? R`${F.t}-${G}` : R`${F.t}-e^{${u}}+1`);
+  const gv = isLn ? -a2 / 2 : a2 / 2, val = s * gv, ans = fr(s * (isLn ? -a2 : a2), 2);
+  const mul = d => d.startsWith('\\frac{1}') ? d.replace('\\frac{1}', R`\frac{${a}}`) : R`${A}${d}`;
+  const dnum = s === 1 ? R`${mul(Gd)}-${mul(F.d)}` : R`${mul(F.d)}-${mul(Gd)}`;
+  const gLim = isLn
+    ? R`\frac{${A}\left(\frac{1}{1+${u}}-1\right)}{2x}=\frac{${A}\cdot\frac{-${u}}{1+${u}}}{2x}=\frac{-${a2}}{2(1+${u})}\to${fr(-a2, 2)}`
+    : R`\frac{${A}\left(e^{${u}}-1\right)}{2x}=\frac{${a2}}{2}\cdot\frac{e^{${u}}-1}{${u}}\to\frac{${a2}}{2}\cdot1=${fr(a2, 2)}`;
+  return {
+    task: D(R`\lim_{x\to0}\frac{${num}}{x^2}`), ans,
+    sol: R`<p>Typ ${I(R`\frac00`)}. Jmenovatel ${I('x^2')} má derivaci ${I('2x')}, která je na ${I(R`P(0,\delta)`)} nenulová, takže zkusíme l'Hospitalovo pravidlo (čitatel a jmenovatel derivujeme zvlášť):</p>
+${D(R`\lim_{x\to0}\frac{${dnum}}{2x}`)}
+<p>Pořád ${I(R`\frac00`)}. Derivovat podruhé ale nemusíme: v čitateli přičteme a odečteme ${I(a === 1 ? '1' : R`${a}\cdot1`)} a zlomek rozdělíme na dva:</p>
+${D(R`${s === 1 ? '' : '-'}\left(\frac{${A}\big(${Gd}-1\big)}{2x}+\frac{${A}\big(1-${F.d}\big)}{2x}\right)`)}
+<p><b>První zlomek</b> (známá limita ${I(isLn ? R`\frac{1}{1+u}\to1` : R`\frac{e^u-1}{u}\to1`)}):</p>
+${D(gLim)}
+<p><b>Druhý zlomek</b> jde k nule (konstantu ${I(fr(a, 2))} před ním můžeme vynechat)${F.pre ? R`. Pro ${I(R`u=${u}`)} platí ${I(F.pre)}, takže` : ':'}</p>
+${D(R`${F.rest}`)}
+<p>Podle AL je limita podílu derivací ${I(R`${s === 1 ? '' : '-'}\left(${fr(gv * 2, 2)}+0\right)=${ans}`)}. Protože existuje, je podle l'Hospitalova pravidla i</p>
+${D(R`\lim_{x\to0}\frac{${num}}{x^2}=${ans}.`)}
+<p><b>Proč to tak vyjde.</b> Obě funkce v čitateli se u nuly chovají jako ${I(u)}, takže lineární členy se odečtou. ${I(F.t)} je lichá funkce a člen s ${I('x^2')} nemá. Výsledek tedy určí jen člen s ${I('x^2')} u ${I(isLn ? R`\ln(1+${u})` : R`e^{${u}}`)}, tedy ${I(isLn ? R`-\frac{(${u})^2}{2}` : R`+\frac{(${u})^2}{2}`)}.</p>`,
+    f0: x => s * ((isLn ? Math.log(1 + a * x) : Math.expm1(a * x)) - F.f(a * x)) / (x * x), at: 0, val, h: 1e-5
+  };
+});
 
 /* ===== Spojitost a derivace (zkouška, 10 b.): jednostranné derivace, absolutní hodnota, celá část, max/min ===== */
 const lin = c => poly([[1, 'x'], [-c, '']]);
@@ -4201,7 +4242,7 @@ Object.assign(TESTDEF.p3, {
 });
 {
   const zk = [['E3', 'E8', 'E1', 'E9', 'E2', 'E5', 'E10', 'E11', 'E12', 'E13'],
-    ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'C18', 'Y5', 'C17'],
+    ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'C18', 'Y5', 'Z19'],
     ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8'],
     ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'Q1', 'Q2', 'Q4', 'Q3', 'P9']];
   Object.assign(TESTDEF.zk, { n: 30, n1: 30, lists: zk, lists2: zk, key: i => 'tzb-' + i });
@@ -7331,7 +7372,7 @@ const TOPIC_FAMS = {
   zk: ['E8', 'E1', 'E9', 'E2', 'E10', 'E3', 'E11', 'E12', 'E5', 'E13', 'E4', 'E6', 'E7'],
   fl: ['C4', 'HL1', 'C12', 'Z18', 'HL2', 'C13', 'Z5', 'HL4', 'C14', 'Z11', 'HL5', 'C9', 'HL6', 'C7', 'L14', 'X2', 'HL8', 'C10', 'L15', 'C11', 'HL9', 'L13', 'L16', 'C15', 'C5', 'L6', 'L11', 'L10', 'Z4', 'C2', 'C6', 'L8'],
   cvf: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C23', 'C20', 'C21', 'C22'],
-  zfl: ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'LH1', 'LH2', 'LH3', 'LH4', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
+  zfl: ['Z19', 'Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'LH1', 'LH2', 'LH3', 'LH4', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
   der: ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11', 'V1', 'V2', 'V3', 'V4', 'V5'],
   pr: ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'P1', 'P2', 'P4', 'P5', 'P3']
 };
