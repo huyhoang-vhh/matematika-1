@@ -2493,6 +2493,95 @@ ${D(R`f'(x)=\frac{1}{\arcsin ${xa}}\cdot\frac{1}{\sqrt{1-${a === 1 ? 'x^2' : R`\
     ok: () => [.2 * a, .5 * a, .9 * a].every(x => near(ND(g, x, 1e-6), gp(x), 1e-4)) && Number.isFinite(g(a)) && Number.isNaN(g(-a / 2))
   };
 });
+/* --- l'Hospitalovo pravidlo (18.–19. přednáška, Moldavčuk cvičení 11): vlastní parametrizované varianty --- */
+const LHNOTE = R`<p><b>Proč to platí:</b> l'Hospitala používáme „odzadu“. Poslední limita podílu derivací existuje, takže podle Věty 45 existuje i předchozí a je jí rovna. Před každým krokem ověř typ ${I(R`\frac00`)} nebo ${I(R`\frac{\cdot}{\pm\infty}`)}.</p>`;
+fam('LH1', 'zfl', r => {
+  const a = ri(r, 1, 3), ax = cx(a);
+  if (r() < .5) {
+    const A3 = 2 * a ** 3;
+    return {
+      task: D(R`\lim_{x\to0}\frac{e^{${ax}}-e^{-${ax}}-${2 * a}x}{x-\sin x}`), ans: '' + A3,
+      sol: R`<p>Typ ${I(R`\frac00`)}. Jmenovatel ${I(R`x-\sin x`)} se chová jako ${I(R`\frac{x^3}{6}`)}, proto čekáme tři kroky l'Hospitala. Derivujeme čitatel a jmenovatel zvlášť:</p>
+${D(R`\frac{${a === 1 ? '' : a}e^{${ax}}+${a === 1 ? '' : a}e^{-${ax}}-${2 * a}}{1-\cos x}\quad\left(\tfrac00\right),\qquad \frac{${a * a === 1 ? '' : a * a}e^{${ax}}-${a * a === 1 ? '' : a * a}e^{-${ax}}}{\sin x}\quad\left(\tfrac00\right),\qquad \frac{${a ** 3 === 1 ? '' : a ** 3}e^{${ax}}+${a ** 3 === 1 ? '' : a ** 3}e^{-${ax}}}{\cos x}\to\frac{${a ** 3}+${a ** 3}}{1}=${A3}.`)}
+${LHNOTE}
+<p><b>Kontrola Taylorem (jen pro sebe):</b> ${I(R`e^{${ax}}-e^{-${ax}}-${2 * a}x\approx\frac{(${ax})^3}{3}`)} a ${I(R`x-\sin x\approx\frac{x^3}{6}`)}, podíl ${I(R`\frac{${a ** 3}}{3}\cdot6=${A3}`)}.</p>`,
+      f0: x => (Math.exp(a * x) - Math.exp(-a * x) - 2 * a * x) / (x - Math.sin(x)), at: 0, val: A3, h: 2e-3
+    };
+  }
+  const a2 = a * a;
+  return {
+    task: D(R`\lim_{x\to0}\frac{${ax}\,\mathrm{cotg}\,${a === 1 ? 'x' : `(${ax})`}-1}{x^2}`), ans: R`-${fr(a2, 3)}`.replace('--', ''),
+    sol: R`<p>Typ ${I(R`\frac00`)} (${I(R`t\,\mathrm{cotg}\,t=\frac{t}{\sin t}\cos t\to1`)}). Přímý l'Hospital by vedl na nepříjemné derivace, proto nejdřív upravíme (${I(R`t=${ax}`)}):</p>
+${D(R`\frac{t\,\mathrm{cotg}\,t-1}{x^2}=\frac{t\cos t-\sin t}{x^2\sin t}=\frac{t\cos t-\sin t}{${a === 1 ? '' : a}x^3}\cdot\frac{${ax}}{\sin(${ax})}.`)}
+<p>Druhý zlomek jde k ${I('1')} (známá limita a ${VLSF}). Na první použijeme l'Hospitala (typ ${I(R`\frac00`)}):</p>
+${D(R`\lim_{x\to0}\frac{${ax}\cos(${ax})-\sin(${ax})}{${a === 1 ? '' : a}x^3}\overset{LH}{=}\lim_{x\to0}\frac{${a === 1 ? '' : a}\cos(${ax})-${a2 === 1 ? '' : a2}x\sin(${ax})-${a === 1 ? '' : a}\cos(${ax})}{${3 * a}x^2}=\lim_{x\to0}\frac{-${a === 1 ? '' : a}\sin(${ax})}{3x}=-\frac{${a2}}{3}.`)}
+<p>Podle AL je výsledek ${I(R`-\frac{${a2}}{3}\cdot1=${R`-${fr(a2, 3)}`.replace('--', '')}`)}.</p>${LHNOTE}`,
+    f0: x => (a * x / Math.tan(a * x) - 1) / (x * x), at: 0, val: -a2 / 3, h: 1e-3
+  };
+});
+fam('LH2', 'zfl', r => {
+  const a = ri(r, 1, 4), xa = a === 1 ? 'x' : `x^{${a}}`, A = a === 1 ? '' : a;
+  return {
+    task: D(R`\lim_{x\to1}\left(\frac{1}{\ln x}-\frac{${a}}{${xa}-1}\right)`), ans: fr(a, 2),
+    sol: R`<p>Typ ${I(R`\infty-\infty`)}. Substituce ${I(R`y=\ln x`)} (pro ${I(R`x\to1`)} je ${I(R`y\to0`)}, ${I(R`y\neq0`)} na prstencovém okolí, takže podle ${VLSF} smíme), ${I(R`${xa}=e^{${A}y}`)}:</p>
+${D(R`\frac1y-\frac{${a}}{e^{${A}y}-1}=\frac{e^{${A}y}-1-${A}y}{y\left(e^{${A}y}-1\right)}\quad\left(\tfrac00\right).`)}
+<p>Dvakrát l'Hospital (po prvním kroku je zase ${I(R`\frac00`)}):</p>
+${D(R`\overset{LH}{=}\lim_{y\to0}\frac{${A}e^{${A}y}-${a}}{e^{${A}y}-1+${A}y\,e^{${A}y}}\overset{LH}{=}\lim_{y\to0}\frac{${a * a === 1 ? '' : a * a}e^{${A}y}}{${A}e^{${A}y}+${A}e^{${A}y}+${a * a === 1 ? '' : a * a}y\,e^{${A}y}}=\frac{${a * a}}{${2 * a}}=${fr(a, 2)}.`)}
+${LHNOTE}
+<p><b>Častá chyba:</b> počítat ${I(R`\lim\frac1{\ln x}-\lim\frac{${a}}{${xa}-1}`)} zvlášť. Obě limity jsou nevlastní (z každé strany ${I(R`\pm\infty`)}), vyšel by neurčitý výraz ${I(R`\infty-\infty`)} a AL nelze použít. Nejdřív na společného jmenovatele.</p>`,
+    f0: x => 1 / Math.log(x) - a / (x ** a - 1), at: 1, val: a / 2, h: 1e-4
+  };
+});
+fam('LH3', 'zfl', r => {
+  const b = ri(r, 1, 5);
+  return {
+    task: D(R`\lim_{x\to+\infty}x\left(\frac{\pi}{4}-\mathrm{arctg}\,\frac{x}{x+${b}}\right)`), ans: fr(b, 2),
+    sol: R`<p>Vnitřek: ${I(R`\frac{x}{x+${b}}\to1`)}, takže ${I(R`\mathrm{arctg}\,\frac{x}{x+${b}}\to\frac\pi4`)} (spojitost) a jde o typ ${I(R`\infty\cdot0`)}. Přepíšeme na ${I(R`\frac00`)}: ${I(R`\frac{\frac\pi4-\mathrm{arctg}\,\frac{x}{x+${b}}}{\frac1x}`)}.</p>
+<p>Derivace čitatele (složená funkce, ${I(R`\left(\frac{x}{x+${b}}\right)'=\frac{${b}}{(x+${b})^2}`)}):</p>
+${D(R`-\frac{1}{1+\frac{x^2}{(x+${b})^2}}\cdot\frac{${b}}{(x+${b})^2}=-\frac{${b}}{(x+${b})^2+x^2},\qquad \left(\frac1x\right)'=-\frac1{x^2}.`)}
+${D(R`\lim_{x\to+\infty}\frac{-\frac{${b}}{(x+${b})^2+x^2}}{-\frac1{x^2}}=\lim_{x\to+\infty}\frac{${b}x^2}{(x+${b})^2+x^2}=\frac{${b}}{2}${b % 2 ? '' : R`=${b / 2}`}.`)}
+${LHNOTE}
+<p><b>Pozor:</b> ${I(R`x\cdot\left(\frac\pi4-\ldots\right)`)} nelze l'Hospitalovat jako součin. Pravidlo je jen pro podíl, proto nejdřív ${I(R`f\cdot g=\frac{f}{1/g}`)}.</p>`,
+    f0: x => x * (Math.PI / 4 - Math.atan(x / (x + b))), at: Infinity, val: b / 2, big: 1e4
+  };
+});
+fam('LH4', 'zfl', r => {
+  const v = ri(r, 0, 3), a = ri(r, 1, 3), ax = cx(a), a2 = a * a;
+  if (v <= 1) {
+    const isT = v === 1, fn = isT ? R`\mathrm{tg}` : R`\arcsin`, q = isT ? 3 : 6, val = Math.exp(a2 / q);
+    const der = isT ? R`\frac{${a === 1 ? '' : a}}{\cos^2(${ax})}-${a}` : R`\frac{${a === 1 ? '' : a}}{\sqrt{1-${a2 === 1 ? '' : a2}x^2}}-${a}`;
+    const fin = isT ? R`\frac{\mathrm{tg}^2(${ax})}{3x^2}\to\frac{${a2}}{3}` : R`\frac{1-\sqrt{1-${a2 === 1 ? '' : a2}x^2}}{3x^2\sqrt{1-${a2 === 1 ? '' : a2}x^2}}=\frac{${a2 === 1 ? '' : a2}}{3\sqrt{1-${a2 === 1 ? '' : a2}x^2}\left(1+\sqrt{1-${a2 === 1 ? '' : a2}x^2}\right)}\to\frac{${a2}}{6}`;
+    return {
+      task: D(R`\lim_{x\to0}\left(\frac{${fn}\,${a === 1 ? 'x' : `(${ax})`}}{${ax}}\right)^{\frac{1}{x^2}}`), ans: R`e^{${fr(a2, q)}}`,
+      sol: R`<p>Základ jde k ${I('1')}, exponent k ${I(R`+\infty`)}: typ ${I(R`1^\infty`)}. Přepíšeme ${I(R`u^v=e^{v\ln u}`)} a počítáme limitu exponentu. Označme ${I(R`u=\frac{${fn}(${ax})}{${ax}}\to1`)}; protože ${I(R`\frac{\ln u}{u-1}\to1`)} (pro ${I(R`u\neq1`)}), stačí</p>
+${D(R`\lim_{x\to0}\frac{u-1}{x^2}=\lim_{x\to0}\frac{${fn}(${ax})-${ax}}{${a === 1 ? '' : a}x^3}\quad\left(\tfrac00\right)\overset{LH}{=}\lim_{x\to0}\frac{${der}}{${3 * a}x^2}.`)}
+<p>Po zkrácení a úpravě: ${I(fin)}.</p>
+<p>Exponent jde k ${I(fr(a2, q))} a ${I(R`e^y`)} je spojitá, takže výsledek je ${I(R`e^{${fr(a2, q)}}`)}.</p>${LHNOTE}`,
+      f0: x => Math.pow((isT ? Math.tan(a * x) : Math.asin(a * x)) / (a * x), 1 / (x * x)), at: 0, val, h: 1e-3
+    };
+  }
+  if (v === 2) {
+    const c = ri(r, 1, 9), m = ri(r, 2, 4);
+    return {
+      task: D(R`\lim_{x\to+\infty}\left(e^{${ax}}+${c}x^{${m}}\right)^{\frac1x}`), ans: a === 1 ? 'e' : R`e^{${a}}`,
+      sol: R`<p>Typ ${I(R`\infty^0`)}. Přepíšeme ${I(R`\left(e^{${ax}}+${c}x^{${m}}\right)^{\frac1x}=\exp\left(\frac{\ln\left(e^{${ax}}+${c}x^{${m}}\right)}{x}\right)`)}; exponent je typu ${I(R`\frac\infty\infty`)}:</p>
+${D(R`\lim_{x\to+\infty}\frac{\ln\left(e^{${ax}}+${c}x^{${m}}\right)}{x}\overset{LH}{=}\lim_{x\to+\infty}\frac{${a === 1 ? '' : a}e^{${ax}}+${c * m}x^{${m - 1 === 1 ? '' : m - 1}}}{e^{${ax}}+${c}x^{${m}}}=\lim_{x\to+\infty}\frac{${a}+${c * m}x^{${m - 1 === 1 ? '' : m - 1}}e^{-${ax}}}{1+${c}x^{${m}}e^{-${ax}}}=${a}.`)}
+<p>(Vydělili jsme ${I(R`e^{${ax}}`)}; ${I(R`x^k e^{-${ax}}\to0`)} podle růstové škály.) Spojitost ${I(R`e^y`)} dává výsledek ${I(a === 1 ? 'e' : R`e^{${a}}`)}.</p>${LHNOTE}
+<p><b>Rychlejší cesta:</b> vytknout ${I(R`e^{${ax}}`)} uvnitř logaritmu: ${I(R`\frac{${ax}+\ln\left(1+${c}x^{${m}}e^{-${ax}}\right)}{x}\to${a}`)}.</p>`,
+      f0: x => Math.exp(Math.log(Math.exp(a * x) + c * x ** m) / x), at: Infinity, val: Math.exp(a), big: 200
+    };
+  }
+  return {
+    task: D(R`\lim_{x\to0+}x^{\sin(${ax})}`), ans: '1',
+    sol: R`<p>Typ ${I(R`0^0`)}. Přepíšeme ${I(R`x^{\sin(${ax})}=e^{\sin(${ax})\ln x}`)} a exponent rozložíme:</p>
+${D(R`\sin(${ax})\ln x=\frac{\sin(${ax})}{${ax}}\cdot${a === 1 ? '' : a}\,x\ln x.`)}
+<p>První zlomek jde k ${I('1')}. Na ${I(R`x\ln x`)} (typ ${I(R`0\cdot(-\infty)`)}) použijeme l'Hospitala po přepisu na ${I(R`\frac{-\infty}{\infty}`)}:</p>
+${D(R`\lim_{x\to0+}\frac{\ln x}{\frac1x}\overset{LH}{=}\lim_{x\to0+}\frac{\frac1x}{-\frac1{x^2}}=\lim_{x\to0+}(-x)=0.`)}
+<p>Exponent jde k ${I(R`1\cdot${a}\cdot0=0`)}, takže limita je ${I(R`e^0=1`)}.</p>${LHNOTE}
+<p><b>Pozor:</b> „${I(R`0^0=1`)}“ není argument, ${I(R`0^0`)} je neurčitý výraz. Třeba ${I(R`\lim_{x\to0+}x^{1/\ln x}=e`)}.</p>`,
+    ok: () => [1e-5, 1e-7, 1e-9].every((x, i) => near(Math.pow(x, Math.sin(a * x)), 1, [1e-3, 1e-5, 1e-7][i]))
+  };
+});
 
 /* ---------- extra těžké písemky ke 2. a 3. zápočtu (každý příklad má jeden chyták, ale stihne se za ~10 minut) ---------- */
 function famH(id, topic, gen) { fam(id, topic, gen); FAM[id].hard = true; }
@@ -4277,7 +4366,7 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>„Dokázat“ existenci limity Heineho větou pomocí <b>jedné</b> posloupnosti. Jedna posloupnost stačí jen k důkazu <b>neexistence</b> (dvě různé hodnoty), ne existence.</li>
 <li>U Heineho věty vybrat posloupnost, která bodu ${I('c')} nabývá (${I(R`x_n=c`)}), nebo v něm vůbec nekonverguje.</li></ul></div>` },
   { id: 'derivace', title: 'Spojitost a derivace', ready: true, html: R`
-<p class="lead">Ve zkoušce je za to třetí příklad (10 bodů). Zatím jsou tu věty o spojitých funkcích, elementární funkce (13.–15. přednáška) a derivace: definice, vztah ke spojitosti, aritmetika a derivace složené funkce (16. přednáška), derivace inverzní a elementárních funkcí a nutná podmínka lokálního extrému (17. přednáška), věty o střední hodnotě, monotonie, výpočet jednostranné derivace limitou a l’Hospitalovo pravidlo (18. přednáška), další typy limit na l’Hospitala a konvexní funkce (19. přednáška). Inflexe a průběh funkce (20. přednáška) přibudou, až budou probrané.</p>
+<p class="lead">Ve zkoušce je za to třetí příklad (10 bodů). Jsou tu věty o spojitých funkcích, elementární funkce (13.–15. přednáška) a derivace: definice, vztah ke spojitosti, aritmetika a derivace složené funkce (16. přednáška), derivace inverzní a elementárních funkcí a nutná podmínka lokálního extrému (17. přednáška), věty o střední hodnotě, monotonie, výpočet jednostranné derivace limitou a l’Hospitalovo pravidlo (18. přednáška), další typy limit na l’Hospitala a konvexní funkce (19. přednáška) a inflexe (20. přednáška). Průběh funkce a asymptoty mají vlastní kapitolu.</p>
 <h3>Spojité funkce na intervalu</h3>
 <div class="thm"><span class="lbl">Nabývání mezihodnot (Bolzano, Věta 29)</span>
 <p>Je-li ${I('f')} spojitá na ${I(R`\langle a,b\rangle`)} a ${I(R`f(a)\lt f(b)`)}, pak pro každé ${I(R`y\in\big(f(a),f(b)\big)`)} existuje ${I(R`\xi\in(a,b)`)} s ${I(R`f(\xi)=y`)}. (Totéž pro ${I(R`f(a)>f(b)`)}.)</p>
@@ -7192,7 +7281,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 8. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 9. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
@@ -7242,7 +7331,7 @@ const TOPIC_FAMS = {
   zk: ['E8', 'E1', 'E9', 'E2', 'E10', 'E3', 'E11', 'E12', 'E5', 'E13', 'E4', 'E6', 'E7'],
   fl: ['C4', 'HL1', 'C12', 'Z18', 'HL2', 'C13', 'Z5', 'HL4', 'C14', 'Z11', 'HL5', 'C9', 'HL6', 'C7', 'L14', 'X2', 'HL8', 'C10', 'L15', 'C11', 'HL9', 'L13', 'L16', 'C15', 'C5', 'L6', 'L11', 'L10', 'Z4', 'C2', 'C6', 'L8'],
   cvf: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C23', 'C20', 'C21', 'C22'],
-  zfl: ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
+  zfl: ['Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'LH1', 'LH2', 'LH3', 'LH4', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
   der: ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11', 'V1', 'V2', 'V3', 'V4', 'V5'],
   pr: ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'P1', 'P2', 'P4', 'P5', 'P3']
 };
