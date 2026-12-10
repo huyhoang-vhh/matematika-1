@@ -2583,6 +2583,59 @@ ${D(R`\lim_{x\to0+}\frac{\ln x}{\frac1x}\overset{LH}{=}\lim_{x\to0+}\frac{\frac1
   };
 });
 
+/* --- W: průběh funkce podle 12. cvičení (exponenciála s 1/x, „zvon“ e^{−x²+…}); vlastní parametrické varianty --- */
+fam('W1', 'pr', r => {
+  const a = ri(r, 1, 4), ex = R`\frac{${a}}{x}`, ae = a === 1 ? 'e' : `${a}e`;
+  const f = x => x * Math.exp(a / x), fp = x => Math.exp(a / x) * (1 - a / x), fpp = x => a * a * Math.exp(a / x) / x ** 3;
+  return {
+    task: R`<p>Vyšetřete průběh funkce</p>${D(R`f(x)=x\,e^{${ex}}.`)}`,
+    ansHtml: summary([['D', 'ℝ∖{0}, ani sudá, ani lichá'], ['limity v 0', '0 zleva, +∞ zprava'], ['roste', `(−∞, 0) a ⟨${a}, ∞)`], ['klesá', `(0, ${a}⟩`], ['extrémy', `lok. min f(${a}) = ${ae}`], ['konvexita', 'konkávní (−∞, 0), konvexní (0, ∞), inflexe není'], ['asymptoty', `x = 0 (jen zprava); y = x + ${a} v ±∞`], ['H', `(−∞, 0) ∪ ⟨${ae}, ∞)`]])
+      + plotSVG(f, { x0: -4 * a, x1: 5 * a, y0: -3 * a, y1: 7 * a, breaks: [0], vert: [0], lines: [[1, a]], pts: [[a, a * Math.E]] }),
+    sol: R`<ol class="steps">
+<li><b>Definiční obor.</b> ${I(R`D_f=\mathbb R\setminus\{0\}`)}, ${I('f')} je spojitá na ${I(R`(-\infty,0)`)} a ${I(R`(0,\infty)`)}. Není sudá ani lichá. Znaménko ${I('f')} je stejné jako znaménko ${I('x')}.</li>
+<li><b>Limity v nekonečnu.</b> ${I(R`${ex}\to0`)}, tedy ${I(R`e^{${ex}}\to1`)} a ${I(R`\lim_{x\to\pm\infty}f(x)=\pm\infty`)}.</li>
+<li><b>Limity v nule.</b> Zprava: ${I(R`${ex}\to+\infty`)}, typ ${I(R`0\cdot\infty`)}. Substituce ${I(R`y=${ex}`)}:</li></ol>
+${D(R`\lim_{x\to0+}x\,e^{${ex}}=\lim_{y\to+\infty}\frac{${a === 1 ? '' : a}e^{y}}{y}=+\infty`)}
+<p>(exponenciála roste rychleji než ${I('y')}, případně l'Hospital). Zleva: ${I(R`${ex}\to-\infty`)}, tedy ${I(R`e^{${ex}}\to0`)} a ${I(R`\lim_{x\to0-}f(x)=0\cdot0=0`)}. Tady žádný neurčitý výraz není.</p>
+<ol class="steps" start="4">
+<li><b>První derivace.</b> ${I(R`f'(x)=e^{${ex}}+x\,e^{${ex}}\cdot\left(-\frac{${a}}{x^2}\right)=e^{${ex}}\left(1-${ex}\right)=e^{${ex}}\cdot\frac{x-${a}}{x}`)}. Exponenciála je kladná, rozhoduje ${I(R`\frac{x-${a}}{x}`)}: kladné pro ${I(R`x\lt0`)} a ${I(R`x>${a}`)}, záporné pro ${I(R`0\lt x\lt ${a}`)}. Rostoucí na ${I(R`(-\infty,0)`)} a ${I(R`\langle${a},\infty)`)}, klesající na ${I(R`(0,${a}\rangle`)}.</li>
+<li><b>Extrémy.</b> Lokální minimum ${I(R`f(${a})=${ae}`)}. Globální extrémy nejsou (limity ${I(R`\pm\infty`)}).</li>
+<li><b>Druhá derivace.</b> ${I(R`f''(x)=e^{${ex}}\cdot\left(-\frac{${a}}{x^2}\right)\left(1-${ex}\right)+e^{${ex}}\cdot\frac{${a}}{x^2}=\frac{${a * a}}{x^3}\,e^{${ex}}`)}. Konkávní na ${I(R`(-\infty,0)`)}, konvexní na ${I(R`(0,\infty)`)}. Inflexní bod není (${I(R`0\notin D_f`)}).</li>
+<li><b>Asymptoty.</b> Svislá ${I('x=0')}, graf se k ní blíží jen zprava. V ${I(R`\pm\infty`)}: ${I(R`k=\lim\frac{f(x)}{x}=\lim e^{${ex}}=1`)} a se substitucí ${I(R`y=${ex}\to0`)}</li></ol>
+${D(R`q=\lim_{x\to\pm\infty}\left(x\,e^{${ex}}-x\right)=\lim_{y\to0}${a === 1 ? '' : a + R`\cdot`}\frac{e^{y}-1}{y}=${a}.`)}
+<p>Asymptota je ${I(R`y=x+${a}`)} v ${I(R`+\infty`)} i ${I(R`-\infty`)}.</p>
+<ol class="steps" start="8">
+<li><b>Obor hodnot.</b> Levá větev roste z ${I(R`-\infty`)} k ${I('0')} (nuly nenabude), pravá má minimum ${I(ae)} a jde do ${I(R`+\infty`)}. ${I(R`H_f=(-\infty,0)\cup\langle${ae},\infty)`)}.</li></ol>
+<p><b>Pozor:</b> asymptota není ${I('y=x')}. Z ${I(R`k=1`)} ještě neplyne ${I('q=0')}; rozdíl ${I(R`f(x)-x`)} je typ ${I(R`\infty\cdot0`)} a vyjde ${I(a)}. A v nule je potřeba spočítat obě jednostranné limity zvlášť, každá vyjde jinak.</p>`,
+    ok: () => prubehOk(f, fp, fpp, [-3 * a, -a / 2, a / 2, 2.5 * a], [a], []) && near(f(a), a * Math.E) && near(f(1e6) - 1e6, a, 1e-4) && near(f(-1e6) + 1e6, a, 1e-4) && Math.abs(f(-1e-3)) < 1e-6 && f(1e-2) > 1e6
+  };
+});
+fam('W2', 'pr', r => {
+  const m = pick(r, [-2, -1, 1, 2, 3]), q = ri(r, 0, 6) + (m * m > 6 ? 4 : 0), E = m * m - q, um = v => String(v).replace(/-/g, '−');
+  const pol = R`-x^2${m < 0 ? '-' : '+'}${2 * Math.abs(m)}x${q ? '-' + q : ''}`, h = Math.SQRT1_2;
+  const f = x => Math.exp(-x * x + 2 * m * x - q), fp = x => 2 * (m - x) * f(x), fpp = x => (4 * (x - m) ** 2 - 2) * f(x);
+  const MX = E === 0 ? '1' : E === 1 ? 'e' : `e^{${E}}`, MXT = E === 0 ? '1' : E === 1 ? 'e' : `e<sup>${um(E)}</sup>`, M = Math.exp(E);
+  const xm = m < 0 ? `x+${-m}` : `x-${m}`, i1 = R`${m}-\frac{\sqrt2}{2}`, i2 = R`${m}+\frac{\sqrt2}{2}`;
+  return {
+    task: R`<p>Vyšetřete průběh funkce</p>${D(R`f(x)=e^{${pol}}.`)}`,
+    ansHtml: summary([['D', `ℝ, f > 0, graf souměrný podle přímky x = ${um(m)}`], ['roste', `(−∞, ${um(m)}⟩`], ['klesá', `⟨${um(m)}, ∞)`], ['extrémy', `max f(${um(m)}) = ${MXT} (globální)`], ['inflexe', `${um(m)} ± √2/2; mezi nimi konkávní, vně konvexní`], ['asymptoty', 'y = 0 v ±∞'], ['H', `(0, ${MXT}⟩`]])
+      + plotSVG(f, { x0: m - 3.5, x1: m + 3.5, y0: -0.15 * M, y1: 1.25 * M, lines: [[0, 0]], pts: [[m, M], [m - h, f(m - h), 'ip'], [m + h, f(m + h), 'ip']] }),
+    sol: R`<ol class="steps">
+<li><b>Definiční obor.</b> ${I(R`D_f=\mathbb R`)}, ${I('f')} je spojitá (složení spojitých funkcí) a ${I(R`f>0`)}. Doplněním na čtverec ${I(R`${pol}=-(${xm})^2${E === 0 ? '' : (E > 0 ? '+' : '') + E}`)}, takže ${I(R`f(${m}+t)=f(${m}-t)`)}: graf je souměrný podle přímky ${I(R`x=${m}`)}. Sudá ani lichá funkce to není.</li>
+<li><b>Limity.</b> Exponent jde k ${I(R`-\infty`)} pro ${I(R`x\to\pm\infty`)}, tedy ${I(R`\lim_{x\to\pm\infty}f(x)=0`)}.</li>
+<li><b>První derivace.</b> ${I(R`f'(x)=\left(-2x${m < 0 ? '-' : '+'}${2 * Math.abs(m)}\right)e^{${pol}}`)}. Exponenciála je kladná, rozhoduje lineární člen: ${I(R`f'>0`)} pro ${I(R`x\lt ${m}`)}, ${I(R`f'\lt0`)} pro ${I(R`x>${m}`)}. Rostoucí na ${I(R`(-\infty,${m}\rangle`)}, klesající na ${I(R`\langle${m},\infty)`)}.</li>
+<li><b>Extrémy.</b> ${I(R`f(${m})=${MX}`)} je globální maximum. Minimum není: hodnoty se blíží k ${I('0')}, ale ${I(R`f>0`)}.</li>
+<li><b>Druhá derivace.</b> Derivujeme součin:</li></ol>
+${D(R`f''(x)=-2\,e^{${pol}}+\left(-2x${m < 0 ? '-' : '+'}${2 * Math.abs(m)}\right)^2e^{${pol}}=\left(4(${xm})^2-2\right)e^{${pol}}.`)}
+<p>${I(R`f''(x)=0\iff(${xm})^2=\frac12\iff x=${m}\pm\frac{\sqrt2}{2}`)}. Konvexní na ${I(R`\left(-\infty,${i1}\right)`)} a ${I(R`\left(${i2},\infty\right)`)}, konkávní na ${I(R`\left(${i1},${i2}\right)`)}. V obou bodech ${I("f''")} mění znaménko, jsou to inflexní body (Věta 49). Hodnota v nich je ${I(R`e^{${E === 0 ? '' : E}-\frac12}`)}.</p>
+<ol class="steps" start="6">
+<li><b>Asymptoty.</b> Svislé nejsou (${I('f')} je spojitá na ${I(R`\mathbb R`)}). ${I(R`k=\lim\frac{f(x)}{x}=0`)}, ${I(R`q=\lim f(x)=0`)}: asymptota ${I('y=0')} v ${I(R`+\infty`)} i ${I(R`-\infty`)}.</li>
+<li><b>Obor hodnot.</b> ${I(R`H_f=\left(0,${MX}\right\rangle`)} (spojitost, maximum ${I(MX)}, limity ${I('0')}; Věta 30).</li></ol>
+<p><b>Pozor:</b> u ${I("f''")} nezapomeň na derivaci součinu. Samotné ${I(R`\left(-2x${m < 0 ? '-' : '+'}${2 * Math.abs(m)}\right)^2e^{\dots}`)} bez členu ${I(R`-2e^{\dots}`)} by nemělo žádný nulový bod kromě ${I(m)} a inflexe by se ztratily.</p>`,
+    ok: () => prubehOk(f, fp, fpp, [m - 1.5, m - 0.3, m + 0.4, m + 2], [m], [m - h, m + h]) && near(f(m), M) && near(-m * m + 2 * m * m - q, E) && near(f(m + h), Math.exp(E - 0.5))
+  };
+});
+
 /* ---------- extra těžké písemky ke 2. a 3. zápočtu (každý příklad má jeden chyták, ale stihne se za ~10 minut) ---------- */
 function famH(id, topic, gen) { fam(id, topic, gen); FAM[id].hard = true; }
 const eP = d => d === 1 ? 'e' : R`e^{${d}}`;
@@ -7322,7 +7375,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 9. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 10. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
@@ -7374,7 +7427,7 @@ const TOPIC_FAMS = {
   cvf: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C23', 'C20', 'C21', 'C22'],
   zfl: ['Z19', 'Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'LH1', 'LH2', 'LH3', 'LH4', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
   der: ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11', 'V1', 'V2', 'V3', 'V4', 'V5'],
-  pr: ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'P1', 'P2', 'P4', 'P5', 'P3']
+  pr: ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'W1', 'W2', 'P1', 'P2', 'P4', 'P5', 'P3']
 };
 const famIds = tk => TOPIC_FAMS[tk] || Object.keys(FAM).filter(id => FAM[id].topic === tk && !FAM[id].hard);
 const TOPIC_LETTER = { odm: 'A', nte: 'B', skala: 'C', fl: 'D', cvf: 'I', zk: 'E', zfl: 'F', der: 'G', pr: 'H' };
