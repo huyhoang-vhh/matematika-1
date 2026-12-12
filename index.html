@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Neoficiální studijní web k Matematice I na IES FSV UK: důkazy, pojmy, generované příklady, cvičné písemky a termíny."><meta name="theme-color" content="#0071e3"><meta property="og:type" content="website"><meta property="og:title" content="Matematika I · IES"><meta property="og:description" content="Neoficiální studijní web k Matematice I na IES FSV UK: důkazy, pojmy, generované příklady, cvičné písemky a termíny."><meta property="og:url" content="https://huyhoang-vhh.github.io/matematika-1/"><meta property="og:image" content="https://huyhoang-vhh.github.io/matematika-1/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="cs_CZ"><link rel="canonical" href="https://huyhoang-vhh.github.io/matematika-1/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%230071e3%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27-apple-system,Helvetica,Arial%27 font-size=%2734%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EM%3C/text%3E%3C/svg%3E"></head><body>
 <title>MATEMATIKA I</title>
+<meta name="claude:search" content="Neoficiální studijní web k předmětu Matematika I na IES FSV UK. Obsahuje teorii po kapitolách, důkazy vět krok za krokem, klíčové pojmy a definice k ústní zkoušce, generované příklady s řešením, cvičné zápočtové a zkouškové písemky a přehled termínů. Jednostránková aplikace ve světlém i tmavém vzhledu; studijní materiály, sbírka úloh a tahák z matematické analýzy.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: skleněná horní lišta, celoplošné pásy (bílý / šedý / černý) střídané jako na apple.com, obsah 980px, velké tituly, zaoblené dlaždice */
@@ -4285,6 +4286,120 @@ ${D(R`f'(x)=1+\frac{${A === 1 ? '' : A}(x^2-${A})-${A === 1 ? '' : A}x\cdot2x}{(
   };
 });
 
+/* ===== Typy podle vzorové zkouškové písemky (zveřejněna 11. 12. 2026) =====
+   Vlastní parametrizované varianty, ne kopie zadání. */
+fam('E14', 'zk', r => {
+  const q = pick(r, [2, 3]), Q = q ** 3, a = ri(r, 1, 8), b = ri(r, 1, 5), c = ri(r, 1, 5);
+  const an = one(a, 'n^2'), cb = Math.cbrt;
+  const raw = n => (q ** n * cb(n ** 3 + a * n * n) - n * cb(Q ** n + b)) / (q ** (n * n) + c) ** (1 / n);
+  return {
+    task: D(R`\lim_{n\to\infty}\frac{${q}^n\sqrt[3]{n^3+${an}}-n\sqrt[3]{${Q}^n+${b}}}{\sqrt[n]{${q}^{n^2}+${c}}}`), ans: fr(a, 3),
+    sol: R`<p>Čitatel je typu ${I(R`\infty-\infty`)}: oba členy rostou jako ${I(R`n\cdot ${q}^n`)}. Z každé odmocniny vytkneme nejrychleji rostoucí člen (${I(R`\sqrt[3]{${Q}^n}=${q}^n`)}):</p>
+${D(R`${q}^n\sqrt[3]{n^3+${an}}=n\,${q}^n\sqrt[3]{1+\tfrac{${a}}{n}},\qquad n\sqrt[3]{${Q}^n+${b}}=n\,${q}^n\sqrt[3]{1+\tfrac{${b}}{${Q}^n}}`)}
+<p>Označíme ${I(R`A_n=\sqrt[3]{1+\frac{${a}}{n}}`)}, ${I(R`B_n=\sqrt[3]{1+\frac{${b}}{${Q}^n}}`)} a rozdíl rozšíříme podle ${I(R`A-B=\frac{A^3-B^3}{A^2+AB+B^2}`)}:</p>
+${D(R`n\,${q}^n\left(A_n-B_n\right)=n\,${q}^n\cdot\frac{\frac{${a}}{n}-\frac{${b}}{${Q}^n}}{A_n^2+A_nB_n+B_n^2}=${q}^n\cdot\frac{${a}-\frac{${one(b, 'n')}}{${Q}^n}}{A_n^2+A_nB_n+B_n^2}`)}
+<p>Ve jmenovateli zadání vytkneme pod odmocninou ${I(R`${q}^{n^2}`)}, přičemž ${I(R`\sqrt[n]{${q}^{n^2}}=${q}^n`)}:</p>
+${D(R`\sqrt[n]{${q}^{n^2}+${c}}=${q}^n\sqrt[n]{1+\tfrac{${c}}{${q}^{n^2}}}`)}
+<p>Po zkrácení ${I(R`${q}^n`)} zbývá</p>
+${D(R`\frac{${a}-\frac{${one(b, 'n')}}{${Q}^n}}{\left(A_n^2+A_nB_n+B_n^2\right)\sqrt[n]{1+\frac{${c}}{${q}^{n^2}}}}`)}
+<p><b>Zdůvodnění jednotlivých limit:</b></p><ul class="plain">
+<li>${I(R`\frac{n}{${Q}^n}\to0`)} podle růstové škály (mocnina proti exponenciále), čitatel jde k ${I(a)}.</li>
+<li>${I(R`A_n\to1`)} a ${I(R`B_n\to1`)}: pod odmocninou je ${I(R`1+\frac{${a}}{n}\to1`)} a ${I(R`1+\frac{${b}}{${Q}^n}\to1`)}, odmocnina se zachová (ZOAL, nebo dva policajti: ${I(R`1\le\sqrt[3]{1+t}\le1+t`)} pro ${I(R`t\ge0`)}). Závorka jde podle AL k ${I('3')}.</li>
+<li>${I(R`\sqrt[n]{1+\frac{${c}}{${q}^{n^2}}}\to1`)} podle dvou policajtů: ${I(R`1\le\sqrt[n]{1+\frac{${c}}{${q}^{n^2}}}\le1+\frac{${c}}{${q}^{n^2}}\to1`)}.</li></ul>
+<p>Podle AL je limita ${I(R`\frac{${a}}{3\cdot1}=${fr(a, 3)}`)}.</p>
+<p><b>Pozor:</b> ve vzorové písemce tvoří zdůvodnění těch tří závěrečných limit zhruba třetinu bodů. Nestačí napsat „jde k jedné“.</p>`,
+    ok: () => near(raw(12), 12 * (cb(1 + a / 12) - 1), 1e-6) && near(1e6 * (cb(1 + a / 1e6) - 1), a / 3, 1e-4)
+  };
+});
+fam('Y7', 'zfl', r => {
+  const b = pick(r, [2, 3, 5]), k = pick(r, [1, 2]), m = pick(r, [1, 2]);
+  const p = b * k * k, qq = 2 * m * m, e = p / qq, eT = fr(p, qq);
+  const cosT = k === 1 ? R`\cos x` : R`\cos(${k}x)`, asT = m === 1 ? R`\arcsin^2 x` : R`\arcsin^2(${m}x)`;
+  const kx = k === 1 ? 'x' : `${k}x`, mx = m === 1 ? 'x' : `${m}x`;
+  const ans = Number.isInteger(e) && b ** e <= 1000 ? R`\frac{1}{${b ** e}}` : R`${b}^{-${eT}}`;
+  const ratio = k === m ? '' : R`\cdot\frac{${k * k}}{${m * m}}`;
+  return {
+    task: D(R`\lim_{x\to0}\left(${b}^{${cosT}}-${b - 1}\right)^{\frac{1}{${asT}}}`), ans,
+    sol: R`<p>Základ jde k ${I(R`${b}^1-${b - 1}=1`)}, exponent k ${I(R`+\infty`)}: typ ${I(R`1^\infty`)}. Označíme ${I(R`z(x)=${b}^{${cosT}}-${b - 1}`)} a přepíšeme přes exponenciálu:</p>
+${D(R`z(x)^{\frac{1}{${asT}}}=\exp\left(\frac{\ln z(x)}{${asT}}\right)`)}
+<p>Exponent rozložíme na součin známých limit. Využijeme ${I(R`z-1=${b}^{${cosT}}-${b}=${b}\left(${b}^{${cosT}-1}-1\right)=${b}\left(e^{u}-1\right)`)}, kde ${I(R`u=\ln ${b}\cdot(${cosT}-1)`)}:</p>
+${D(R`\frac{\ln z}{${asT}}=\frac{\ln z}{z-1}\cdot ${b}\ln ${b}\cdot\frac{e^{u}-1}{u}\cdot\frac{${cosT}-1}{${k === 1 ? 'x^2' : `(${kx})^2`}}\cdot\left(\frac{${mx}}{\arcsin${m === 1 ? ' x' : `(${mx})`}}\right)^2${ratio}`)}
+<p><b>Zdůvodnění jednotlivých limit:</b></p><ul class="plain">
+<li>${I(R`\frac{\ln z}{z-1}\to1`)}: plyne ze známé limity ${I(R`\frac{\ln y}{y-1}\to1`)} pro ${I(R`y\to1`)} a z ${VLSF}. Podmínka P platí: na prstencovém okolí nuly je ${I(R`${cosT}\neq1`)}, tedy ${I(R`z(x)\neq1`)}.</li>
+<li>${I(R`\frac{e^u-1}{u}\to1`)}: ${I(R`u\to0`)} a ze stejného důvodu ${I(R`u\neq0`)} na prstencovém okolí nuly.</li>
+<li>${I(R`\frac{${cosT}-1}{${k === 1 ? 'x^2' : `(${kx})^2`}}\to-\frac12`)} je známá limita${k === 1 ? '' : R` (substituce ${I(`y=${kx}`)}, ${I(R`y\neq0`)} pro ${I(R`x\neq0`)})`}.</li>
+<li>${I(R`\frac{${mx}}{\arcsin${m === 1 ? ' x' : `(${mx})`}}\to1`)} je známá limita${m === 1 ? '' : ' (opět se substitucí)'}.</li></ul>
+<p>Podle AL jde exponent k</p>
+${D(R`1\cdot ${b}\ln ${b}\cdot1\cdot\left(-\frac12\right)\cdot1${ratio}=-${eT === '1' ? '' : eT}\ln ${b}`)}
+<p>Exponenciála je spojitá, takže limita je ${I(R`e^{-${eT === '1' ? '' : eT}\ln ${b}}=${b}^{-${eT}}${ans.startsWith(R`\frac`) ? '=' + ans : ''}`)}.</p>
+<p><b>Pozor:</b> u zkoušky se boduje každý dílčí zlomek zvlášť, včetně ověření podmínky u věty o limitě složené funkce a spojitosti exponenciály na konci.</p>`,
+    f0: x => Math.exp(Math.log(b ** Math.cos(k * x) - b + 1) / Math.asin(m * x) ** 2), at: 0, h: 1e-3, val: b ** -e
+  };
+});
+fam('K11', 'der', r => {
+  const p = pick(r, [1, 2, -1]), c = pick(r, [0, 1, -1, 2]), m = pick(r, [2, 3]);
+  const base = c === 0 ? 'x' : `(${lin(c)})`, kc = c === 0 ? 'k' : `(k${c > 0 ? '-' : '+'}${Math.abs(c)})`;
+  const kp = `k${p > 0 ? '+' : '-'}${Math.abs(p)}`, kp1 = p === 1 ? 'k' : `(k${p - 1 > 0 ? '+' : '-'}${Math.abs(p - 1)})`;
+  const pw = m - 1 === 1 ? '' : `^{${m - 1}}`;
+  const g = x => Math.floor(x + p) * (x - c) ** m;
+  const left = m === 2 ? R`+\infty` : R`+\infty\text{ pro }k>${c},\quad -\infty\text{ pro }k\lt ${c}`;
+  const leftH = m === 2 ? '+∞' : `+∞ pro k &gt; ${c}, −∞ pro k &lt; ${c}`;
+  return {
+    task: R`<p>Vyšetřete spojitost a derivaci (příp. jednostranné derivace) funkce</p>${D(R`g(x)=\left[x${p > 0 ? '+' : '-'}${Math.abs(p)}\right]\cdot ${base}^{${m}},`)}<p>kde ${I('[z]')} značí celou část čísla ${I('z')}.</p>`,
+    ansHtml: `Spojitá ve všech neceločíselných bodech a v bodě ${c}; v celých k ≠ ${c} je spojitá jen zprava. Na (k, k+1): g′(x) = ${m}(${kp})${c === 0 ? 'x' : `(x ${c > 0 ? '−' : '+'} ${Math.abs(c)})`}${m - 1 === 1 ? '' : '<sup>' + (m - 1) + '</sup>'}. g′(${c}) = 0. V celých k ≠ ${c}: g′₊(k) = ${m}(${kp})${c === 0 ? 'k' : `(k ${c > 0 ? '−' : '+'} ${Math.abs(c)})`}${m - 1 === 1 ? '' : '<sup>' + (m - 1) + '</sup>'}, g′₋(k) = ${leftH}, g′(k) neexistuje.`.replace(/-/g, '−'),
+    sol: R`<p><b>Rozbor celé části:</b> pro ${I(R`x\in\langle k,k+1)`)}, ${I(R`k\in\mathbb Z`)}, je ${I(R`\left[x${p > 0 ? '+' : '-'}${Math.abs(p)}\right]=${kp}`)}, takže tam</p>
+${D(R`g(x)=(${kp})\,${base}^{${m}}.`)}
+<p><b>Spojitost:</b> na každém ${I(R`\langle k,k+1)`)} je ${I('g')} polynom: je spojitá uvnitř intervalu a v bodě ${I('k')} zprava. Zbývá spojitost zleva v celých číslech. Zleva platí předpis z intervalu ${I(R`\langle k-1,k)`)}:</p>
+${D(R`\lim_{x\to k-}g(x)=${kp1}\,${kc}^{${m}},\qquad g(k)=(${kp})\,${kc}^{${m}}.`)}
+<p>Rozdíl je ${I(R`${kc}^{${m}}`)}, a ten je nulový jen pro ${I(`k=${c}`)}. Funkce je tedy <b>spojitá v bodě ${I(c)}</b> a ve všech necelých bodech; v ostatních celých číslech je spojitá jen zprava.</p>
+<p><b>Derivace mimo celá čísla:</b> pro ${I(R`x\in(k,k+1)`)} je ${I(R`g'(x)=${m}(${kp})\,${base}${pw}`)}.</p>
+<p><b>Celá čísla, zprava:</b> ${I('g')} je v ${I('k')} spojitá zprava a napravo je to polynom, proto (Věta 44) ${I(R`g'_+(k)=\lim_{x\to k+}g'(x)=${m}(${kp})\,${kc}${pw}`)}.</p>
+<p><b>Celá čísla ${I(R`k\neq ${c}`)}, zleva:</b> funkce tu není spojitá zleva, Větu 44 použít nejde a počítáme z definice:</p>
+${D(R`g'_-(k)=\lim_{h\to0+}\frac{g(k)-g(k-h)}{h},\qquad g(k)-g(k-h)\to(${kp})${kc}^{${m}}-${kp1}${kc}^{${m}}=${kc}^{${m}}\neq0.`)}
+<p>Čitatel jde k nenulovému číslu, jmenovatel k ${I('0+')}: ${I(R`g'_-(k)=${left}`)}. Oboustranná derivace v těchto bodech <b>neexistuje</b> (ani nemůže, funkce tam není spojitá).</p>
+<p><b>Bod ${I(c)}:</b> zprava ${I(R`g'_+(${c})=0`)} (dosazení do vzorce výše). Zleva je ${I(R`g(x)=${p - 1 + c === 0 ? '0' : (p - 1 + c === 1 ? '' : (p - 1 + c) + String.raw`\,`) + `${base}^{${m}}`}`)} a ${I(R`g(${c})=0`)}, takže ${I(R`g'_-(${c})=\lim_{x\to ${c}-}\frac{g(x)-0}{${c === 0 ? 'x' : lin(c)}}=0`)}. Obě jednostranné derivace se rovnají: ${I(R`g'(${c})=0`)}.</p>
+<p><b>Pozor:</b> ve vzorové písemce jsou za spojitost 4 body, za derivaci v necelých bodech 2 a za derivaci v celých číslech 4. Nejvíc bodů se ztrácí na tom, že se derivace zleva „dosadí do vzorce“, i když funkce zleva spojitá není.</p>`,
+    ok: () => { const [dp, dm] = oneSided(g, c, 1e-6), k = c + 1;
+      return Math.abs(g(c - 1e-7) - g(c)) < 1e-6 && Math.abs(dp) < 1e-4 && Math.abs(dm) < 1e-4 && near(g(k) - g(k - 1e-9), 1, 1e-6)
+        && near(oneSided(g, k, 1e-7)[0], m * (k + p), 1e-4) && near(ND(g, c + .5), m * (c + p) * .5 ** (m - 1), 1e-6); }
+  };
+});
+fam('Q5', 'pr', r => {
+  const c = pick(r, [1, 2, 3]), C = c ** 3, cb = Math.cbrt, s3 = 3 * Math.sqrt(3);
+  const u = x => x * x + C / x, f = x => cb(u(x)), fp = x => (2 * x - C / (x * x)) / (3 * cb(u(x)) ** 2);
+  const fpp = x => 2 * (-(x ** 6) + 10 * C * x ** 3 + 2 * C * C) / (9 * x ** 4 * cb(u(x)) ** 5);
+  const xm = c / cb(2), x1 = c * cb(5 - s3), x2 = c * cb(5 + s3), M = f(xm);
+  const num = v => v.toFixed(2).replace('.', '{,}').replace('-', '{-}'), numH = v => v.toFixed(2).replace('.', ',').replace('-', '−');
+  const cc = c === 1 ? '' : c, xmT = R`\frac{${c}}{\sqrt[3]{2}}`, x1T = R`${cc}\sqrt[3]{5-3\sqrt3}`, x2T = R`${cc}\sqrt[3]{5+3\sqrt3}`;
+  const uT = R`x^2+\frac{${C}}{x}`, K = c ** (2 / 3);
+  return {
+    task: R`<p>Vyšetřete průběh funkce</p>${D(R`f(x)=\sqrt[3]{${uT}}.`)}`,
+    ansHtml: summary([['D', 'ℝ∖{0}; nulový bod −' + c], ['klesá', `(−∞, 0) a (0, ${numH(xm)}⟩`], ['roste', `⟨${numH(xm)}, ∞)`], ['extrémy', `lok. min f(${c}/∛2) ≈ ${numH(M)}; globální nejsou`], ['svislá tečna', `v bodě −${c}: f′(−${c}) = −∞`], ['konvexní', `⟨−${c}, ${numH(x1)}⟩ a (0, ${numH(x2)}⟩`], ['konkávní', `(−∞, −${c}⟩, ⟨${numH(x1)}, 0) a ⟨${numH(x2)}, ∞)`], ['inflexe', `${cc}∛(5 − 3√3) ≈ ${numH(x1)} a ${cc}∛(5 + 3√3) ≈ ${numH(x2)}`], ['asymptoty', 'x = 0; v ±∞ nejsou'], ['H', 'ℝ']])
+      + plotSVG(f, { x0: -3 * c, x1: 3.5 * c, y0: -3 * K, y1: 4 * K, breaks: [0], vert: [0], pts: [[xm, M], [x1, f(x1)], [x2, f(x2)], [-c, 0]] }),
+    sol: R`<ol class="steps">
+<li><b>Definiční obor.</b> Třetí odmocnina je definovaná pro každé číslo, vadí jen dělení nulou: ${I(R`D_f=\mathbb R\setminus\{0\}`)}. Funkce je spojitá na ${I(R`(-\infty,0)`)} a na ${I(R`(0,\infty)`)}. Není sudá, lichá ani periodická. Z tvaru ${I(R`f(x)=\sqrt[3]{\frac{x^3+${C}}{x}}`)} je nulový bod ${I(-c)}; ${I(R`f>0`)} na ${I(R`(-\infty,-${c})`)} a ${I(R`(0,\infty)`)}, ${I(R`f\lt0`)} na ${I(R`(-${c},0)`)}.</li>
+<li><b>Limity.</b> Pro ${I(R`x\to0\pm`)} jde ${I(R`\frac{${C}}{x}\to\pm\infty`)}, tedy ${I(R`\lim_{x\to0\pm}f(x)=\pm\infty`)}. Pro ${I(R`x\to\pm\infty`)} je ${I(R`f(x)=\sqrt[3]{x^2}\,\sqrt[3]{1+\frac{${C}}{x^3}}\to+\infty`)}.</li>
+<li><b>První derivace.</b> Označíme ${I(R`u(x)=${uT}`)}. Pro ${I(R`x\neq0`)}, ${I(R`x\neq-${c}`)} (v bodě ${I(-c)} je ${I('u=0')} a třetí odmocnina tam derivaci nemá):</li></ol>
+${D(R`f'(x)=\frac13\,u^{-\frac23}\left(2x-\frac{${C}}{x^2}\right)=\frac{2x^3-${C}}{3x^2\sqrt[3]{u(x)^2}}.`)}
+<p>Jmenovatel je kladný, znaménko určuje ${I(R`2x^3-${C}`)} s nulovým bodem ${I(R`x_0=${xmT}\approx ${num(xm)}`)}. Tedy ${I(R`f'\lt0`)} na ${I(R`(-\infty,-${c})`)}, ${I(R`(-${c},0)`)} a ${I(R`(0,x_0)`)}, ${I(R`f'>0`)} na ${I(R`(x_0,\infty)`)}. Protože je ${I('f')} v bodě ${I(-c)} spojitá, je <b>klesající na celém ${I(R`(-\infty,0)`)}</b> a na ${I(R`(0,x_0\rangle`)}, <b>rostoucí na ${I(R`\langle x_0,\infty)`)}</b>.</p>
+<ol class="steps" start="4">
+<li><b>Bod ${I(-c)}.</b> Funkce je tu spojitá, takže podle Věty 44 ${I(R`f'(-${c})=\lim_{x\to-${c}}f'(x)=-\infty`)} (čitatel jde k ${I(-3 * C)}, jmenovatel ke kladné nule). Graf má v bodě ${I(R`[-${c},0]`)} svislou tečnu.</li>
+<li><b>Extrémy a obor hodnot.</b> Lokální minimum v ${I('x_0')}: tam je ${I(R`\frac{${C}}{x_0}=2x_0^2`)}, takže ${I(R`f(x_0)=\sqrt[3]{3x_0^2}\approx ${num(M)}`)}. Globální extrémy nejsou. Na ${I(R`(-\infty,0)`)} je ${I('f')} spojitá a klesá z ${I(R`+\infty`)} do ${I(R`-\infty`)}, proto ${I(R`H_f=\mathbb R`)}.</li>
+<li><b>Druhá derivace.</b> Z ${I(R`f'=\frac13u^{-2/3}u'`)} s ${I(R`u'=2x-\frac{${C}}{x^2}`)}, ${I(R`u''=2+\frac{${2 * C}}{x^3}`)}:</li></ol>
+${D(R`f''=\frac13u^{-\frac23}u''-\frac29u^{-\frac53}(u')^2=\frac{3u\,u''-2(u')^2}{9\,u^{5/3}}=\frac{2\left(-x^6+${10 * C}x^3+${2 * C * C}\right)}{9\,x^4\,\sqrt[3]{u(x)^5}}.`)}
+<p>Čitatel je kvadratický v ${I('t=x^3')}: ${I(R`t^2-${10 * C}t-${2 * C * C}=0`)} dává ${I(R`t=${C === 1 ? R`5\pm3\sqrt3` : C + R`\,(5\pm3\sqrt3)`}`)}, tedy ${I(R`x_1=${x1T}\approx ${num(x1)}`)} a ${I(R`x_2=${x2T}\approx ${num(x2)}`)}. Čitatel je kladný mezi ${I('x_1')} a ${I('x_2')}. Jmenovatel má znaménko ${I('u')}: kladný pro ${I(R`x\lt-${c}`)} a ${I(R`x>0`)}, záporný na ${I(R`(-${c},0)`)}. Dohromady:</p>
+<ul class="plain"><li><b>konkávní</b> na ${I(R`(-\infty,-${c}\rangle`)}, ${I(R`\langle x_1,0)`)} a ${I(R`\langle x_2,\infty)`)};</li>
+<li><b>konvexní</b> na ${I(R`\langle-${c},x_1\rangle`)} a ${I(R`(0,x_2\rangle`)};</li>
+<li><b>inflexní body</b> ${I('x_1')} a ${I('x_2')}. V bodě ${I(-c)} se konvexita také mění, ale derivace je tam nevlastní, takže podle definice z přednášky (inflexe vyžaduje vlastní derivaci) to inflexní bod není. Napiš to do řešení výslovně.</li></ul>
+<ol class="steps" start="7">
+<li><b>Asymptoty.</b> Svislá přímka ${I('x=0')}. V ${I(R`\pm\infty`)} je ${I(R`\frac{f(x)}{x}=\sqrt[3]{\frac1x+\frac{${C}}{x^4}}\to0`)}, takže by muselo být ${I('k=0')}, ale ${I(R`f(x)-0\cdot x\to+\infty`)} není vlastní. Asymptoty v ${I(R`\pm\infty`)} <b>nejsou</b>.</li>
+<li><b>Graf.</b> Musí souhlasit se vším výše: svislá tečna v ${I(-c)}, skok z ${I(R`-\infty`)} do ${I(R`+\infty`)} v nule, minimum v ${I('x_0')}, dvě inflexe.</li></ol>
+<p><b>Pozor:</b> ve vzorové písemce je zvlášť bodovaná derivace v bodě, kde vzorec neplatí (tady ${I(-c)}), i samotný graf.</p>`,
+    ok: () => prubehOk(f, fp, fpp, [-2 * c, -.8 * c, -.3 * c, .5 * c, 3 * c], [xm], [x1, x2]) && near(M, cb(3 * c * c / cb(4)), 1e-9)
+      && fpp(-2 * c) < 0 && fpp(-.8 * c) > 0 && fpp(-.3 * c) < 0 && fpp(c) > 0 && fpp(3 * c) < 0 && fp(-1.001 * c) < -10 && fp(-.999 * c) < -10
+  };
+});
+
 /* ===== Písemky: těžší skladba (listopad 2026) =====
    Klíče úložiště jsou nové, protože se změnil obsah písemek (staré body by patřily k jiným příkladům). */
 Object.assign(TESTDEF.p3, {
@@ -4726,8 +4841,8 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <li>Počítat asymptotu jen v jednom nekonečnu, nebo zapomenout, že ${I('k')} a ${I('q')} musí být konečné.</li>
 <li>Chyba v derivaci: celý zbytek příkladu pak nesedí. Derivaci si zkontroluj dvakrát (třeba dosazením jednoho bodu).</li>
 <li>Graf, který odporuje výpočtům (extrém jinde, chybí asymptota). Zkoušející to vidí na první pohled.</li></ul></div>` },
-  { id: 'rn', title: 'Funkce více proměnných', ready: false, html: R`
-<p class="lead">Poslední kapitola semestru (21. a 22. přednáška). Zatím je probraný prostor ${I(R`\mathbb R^n`)} a vzdálenost v něm; otevřené a uzavřené množiny a konvergence posloupností přijdou na 22. přednášce. Ve zkouškové písemce se neobjevuje.</p>
+  { id: 'rn', title: 'Funkce více proměnných', ready: true, html: R`
+<p class="lead">Poslední kapitola semestru (21. a 22. přednáška): prostor ${I(R`\mathbb R^n`)}, vzdálenost v něm, otevřené a uzavřené množiny a konvergence posloupností. Ve zkouškové písemce se neobjevuje a v požadavcích k ústní zkoušce z ní není žádná položka. Poznámky přednášejícího tuhle kapitolu neobsahují, proto se tu držíme plánu přednášek a doporučené učebnice; značení na přednášce se může v drobnostech lišit.</p>
 <h3>Prostor ℝⁿ</h3>
 <div class="thm"><span class="lbl">Definice</span>
 <p>${I(R`\mathbb R^n`)} je množina všech uspořádaných ${I('n')}-tic reálných čísel ${I(R`x=(x_1,\dots,x_n)`)}. Sčítá se a násobí číslem po složkách: ${I(R`x+y=(x_1+y_1,\dots,x_n+y_n)`)}, ${I(R`\lambda x=(\lambda x_1,\dots,\lambda x_n)`)}. Funkce více proměnných je zobrazení ${I(R`f\colon M\to\mathbb R`)}, kde ${I(R`M\subset\mathbb R^n`)}, například ${I(R`f(x,y)=\sqrt{1-x^2-y^2}`)} na jednotkovém kruhu.</p></div>
@@ -4743,9 +4858,67 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <p>Trojúhelníková nerovnost se dokazuje přes Cauchyho–Schwarzovu nerovnost ${I(R`\big|\sum x_iy_i\big|\le\|x\|\,\|y\|`)}, ze které plyne ${I(R`\|x+y\|\le\|x\|+\|y\|`)}.</p></div>
 <div class="thm"><span class="lbl">Koule (okolí bodu)</span>
 <p>Otevřená koule se středem ${I('a')} a poloměrem ${I(R`r>0`)} je ${I(R`B(a,r)=\{x\in\mathbb R^n:\rho(x,a)\lt r\}`)}. V ${I(R`\mathbb R`)} je to interval ${I(R`(a-r,a+r)`)}, v ${I(R`\mathbb R^2`)} kruh bez hraniční kružnice. Hraje stejnou roli jako okolí bodu u limit v jedné proměnné.</p></div>
+<h3>Otevřené množiny</h3>
+<div class="thm"><span class="lbl">Definice (vnitřní bod, otevřená množina)</span>
+<p>Bod ${I(R`a\in M`)} je <b>vnitřní bod</b> množiny ${I(R`M\subset\mathbb R^n`)}, když do ${I('M')} patří i s celou nějakou koulí:</p>
+\[\exists r>0:\ B(a,r)\subset M.\]
+<p>Množina všech vnitřních bodů je <b>vnitřek</b> ${I(R`\operatorname{Int}M`)}. Množina ${I('M')} je <b>otevřená</b>, když je každý její bod vnitřní, tedy ${I(R`M=\operatorname{Int}M`)}.</p></div>
+<div class="note"><b>Příklady</b><ul class="plain">
+<li>Interval ${I('(0,1)')} je v ${I(R`\mathbb R`)} otevřený. Interval ${I(R`\langle0,1)`)} není: každá koule kolem bodu ${I('0')} obsahuje záporná čísla.</li>
+<li>Otevřená koule ${I('B(a,r)')} je otevřená množina. Pro ${I(R`x\in B(a,r)`)} stačí vzít poloměr ${I(R`r'=r-\rho(x,a)>0`)}: z trojúhelníkové nerovnosti je ${I(R`B(x,r')\subset B(a,r)`)}.</li>
+<li>V ${I(R`\mathbb R^2`)} je otevřená polorovina ${I(R`\{(x,y):y>0\}`)}. Úsečka ani přímka otevřené nejsou (nemají žádný vnitřní bod).</li></ul></div>
+<div class="thm"><span class="lbl">Věta (vlastnosti otevřených množin)</span><ol class="steps">
+<li>${I(R`\emptyset`)} a ${I(R`\mathbb R^n`)} jsou otevřené.</li>
+<li>Sjednocení <b>libovolně mnoha</b> otevřených množin je otevřené.</li>
+<li>Průnik <b>konečně mnoha</b> otevřených množin je otevřený.</li></ol>
+<p>Myšlenka: bod sjednocení leží v některé z množin a jeho koule z ní se vejde i do sjednocení. U průniku konečně mnoha množin vezmeš nejmenší z konečně mnoha poloměrů. Pro nekonečně mnoho množin to selže, protože nejmenší poloměr nemusí existovat: ${I(R`\bigcap_{k=1}^\infty\left(-\frac1k,\frac1k\right)=\{0\}`)} otevřená není.</p></div>
+<h3>Hranice, uzávěr a uzavřené množiny</h3>
+<div class="thm"><span class="lbl">Definice (hraniční bod, uzávěr, uzavřená množina)</span>
+<p>Bod ${I(R`a\in\mathbb R^n`)} je <b>hraniční bod</b> množiny ${I('M')}, když každá koule kolem něj zasahuje do ${I('M')} i mimo ni:</p>
+\[\forall r>0:\ B(a,r)\cap M\neq\emptyset\quad\text{a}\quad B(a,r)\setminus M\neq\emptyset.\]
+<p>Hraniční bod do ${I('M')} patřit může i nemusí. Množina hraničních bodů je <b>hranice</b> ${I('H(M)')}, <b>uzávěr</b> je ${I(R`\overline M=M\cup H(M)`)}. Množina je <b>uzavřená</b>, když obsahuje všechny své hraniční body, tedy ${I(R`M=\overline M`)}.</p></div>
+<div class="note"><b>Příklady</b><ul class="plain">
+<li>Hranice intervalů ${I('(0,1)')}, ${I(R`\langle0,1)`)} i ${I(R`\langle0,1\rangle`)} je ${I(R`\{0,1\}`)}. Uzavřený je jen ${I(R`\langle0,1\rangle`)}.</li>
+<li>Hranice koule ${I('B(a,r)')} je sféra ${I(R`\{x:\rho(x,a)=r\}`)}, uzávěr je uzavřená koule ${I(R`\{x:\rho(x,a)\le r\}`)}.</li>
+<li>${I(R`\langle0,1)`)} není otevřená ani uzavřená. ${I(R`\emptyset`)} a ${I(R`\mathbb R^n`)} jsou otevřené i uzavřené zároveň. „Uzavřená“ tedy není opak slova „otevřená“.</li></ul></div>
+<div class="thm"><span class="lbl">Věta (uzavřené množiny a doplněk)</span>
+<p>Množina ${I(R`M\subset\mathbb R^n`)} je uzavřená, právě když je její doplněk ${I(R`\mathbb R^n\setminus M`)} otevřený. Z vlastností otevřených množin proto přechodem k doplňkům plyne:</p><ol class="steps">
+<li>${I(R`\emptyset`)} a ${I(R`\mathbb R^n`)} jsou uzavřené;</li>
+<li>průnik <b>libovolně mnoha</b> uzavřených množin je uzavřený;</li>
+<li>sjednocení <b>konečně mnoha</b> uzavřených množin je uzavřené.</li></ol>
+<p>Nekonečné sjednocení uzavřené být nemusí: ${I(R`\bigcup_{k=2}^\infty\left\langle\frac1k,1\right\rangle=(0,1\rangle`)}.</p></div>
+<div class="thm"><span class="lbl">Definice (omezená množina)</span>
+<p>Množina ${I(R`M\subset\mathbb R^n`)} je omezená, když se vejde do nějaké koule: existuje ${I(R`r>0`)} tak, že ${I(R`M\subset B(0,r)`)}, neboli ${I(R`\|x\|\lt r`)} pro všechna ${I(R`x\in M`)}.</p></div>
+<h3>Konvergence posloupností v ℝⁿ</h3>
+<div class="thm"><span class="lbl">Definice (limita posloupnosti bodů)</span>
+<p>Posloupnost bodů ${I(R`x^1,x^2,x^3,\dots\in\mathbb R^n`)} konverguje k bodu ${I(R`x\in\mathbb R^n`)}, když jejich vzdálenost jde k nule:</p>
+\[\lim_{j\to\infty}\rho(x^j,x)=0,\qquad\text{tj.}\quad\forall\varepsilon>0\ \exists j_0\ \forall j\ge j_0:\ x^j\in B(x,\varepsilon).\]
+<p>Horní index čísluje členy posloupnosti (není to mocnina), dolní index složky: ${I(R`x^j=(x^j_1,\dots,x^j_n)`)}. Je to stejná definice jako v ${I(R`\mathbb R`)}, jen místo ${I(R`|x_j-x|`)} stojí ${I(R`\rho(x^j,x)`)}, a celá se tím převádí na limitu obyčejné posloupnosti čísel.</p></div>
+<div class="thm"><span class="lbl">Věta (konvergence po složkách)</span>
+<p>${I(R`x^j\to x`)} v ${I(R`\mathbb R^n`)}, právě když konverguje každá složka zvlášť: ${I(R`x^j_i\to x_i`)} pro ${I(R`i=1,\dots,n`)}.</p>
+<p>Myšlenka důkazu: pro každou složku platí</p>
+\[|x^j_i-x_i|\le\rho(x^j,x)\le\sum_{k=1}^n|x^j_k-x_k|.\]
+<p>Levá nerovnost dá směr „${I(R`\Rightarrow`)}“ (dva policajti s nulou), pravá směr „${I(R`\Leftarrow`)}“ (součet ${I('n')} posloupností jdoucích k nule jde k nule).</p></div>
+<div class="note"><b>Co z toho plyne</b><ul class="plain">
+<li>Limity v ${I(R`\mathbb R^n`)} se počítají po složkách metodami z kapitoly o posloupnostech: ${I(R`\left(\frac1j,\left(1+\frac1j\right)^j\right)\to(0,e)`)}.</li>
+<li>Nekonverguje-li jediná složka, nekonverguje celá posloupnost: ${I(R`\left((-1)^j,\frac1j\right)`)} limitu nemá.</li>
+<li>Limita je nejvýš jedna a konvergentní posloupnost je omezená, stejně jako v ${I(R`\mathbb R`)}.</li></ul></div>
+<div class="thm"><span class="lbl">Věta (uzavřené množiny pomocí posloupností)</span>
+<p>Množina ${I(R`M\subset\mathbb R^n`)} je uzavřená, právě když z ní konvergentní posloupnost nemůže „utéct“: jsou-li všechna ${I(R`x^j\in M`)} a ${I(R`x^j\to x`)}, pak ${I(R`x\in M`)}.</p>
+<p>Příklad: ${I(R`(0,1\rangle`)} uzavřená není, protože ${I(R`\frac1j\in(0,1\rangle`)} a ${I(R`\frac1j\to0\notin(0,1\rangle`)}.</p></div>
+<h3>Postup: je množina otevřená, nebo uzavřená?</h3>
+<div class="thm"><span class="lbl">Jak na to</span><ol class="steps">
+<li>Nakresli si množinu (v ${I(R`\mathbb R^2`)}) a najdi její hranici: obvykle jsou to body, kde v zadání nastává rovnost.</li>
+<li>Patří do množiny celá hranice? Pak je uzavřená. Nepatří do ní žádný hraniční bod? Pak je otevřená. Patří jen část? Pak není ani jedno.</li>
+<li>Zdůvodnění otevřenosti: ke každému bodu najdi kouli, která se do množiny vejde. Zdůvodnění, že uzavřená není: najdi posloupnost bodů množiny s limitou mimo ni.</li></ol>
+<p>Příklad: ${I(R`M=\{(x,y):x^2+y^2\lt1,\ y\ge0\}`)} je horní půlkruh. Hranici tvoří oblouk (do ${I('M')} nepatří) a průměr na ose ${I('x')} (jeho vnitřní body do ${I('M')} patří). ${I('M')} tedy není otevřená ani uzavřená.</p></div>
 <div class="note warn"><b>Nejčastější chyby</b><ul class="plain">
 <li>Sčítat rozdíly složek bez druhých mocnin a odmocniny: ${I(R`\rho\big((0,0),(3,4)\big)=5`)}, ne ${I('7')}.</li>
-<li>Zapomenout, že koule ${I(R`B(a,r)`)} má ostrou nerovnost, takže body na hranici do ní nepatří.</li></ul></div>` }
+<li>Zapomenout, že koule ${I(R`B(a,r)`)} má ostrou nerovnost, takže body na hranici do ní nepatří.</li>
+<li>Myslet si, že množina, která není otevřená, je uzavřená. Většina množin není ani jedno (${I(R`\langle0,1)`)}), dvě jsou obojí (${I(R`\emptyset`)}, ${I(R`\mathbb R^n`)}).</li>
+<li>Použít větu o průniku otevřených množin pro nekonečně mnoho množin (a stejně tak sjednocení uzavřených).</li>
+<li>Číst horní index ${I('x^j')} jako mocninu. Je to pořadí členu posloupnosti.</li>
+<li>Otevřenost závisí na prostoru: ${I('(0,1)')} je otevřená v ${I(R`\mathbb R`)}, ale úsečka ${I(R`(0,1)\times\{0\}`)} v ${I(R`\mathbb R^2`)} otevřená není.</li></ul></div>` }
 ];
 
 /* ---------- termíny ---------- */
@@ -4766,6 +4939,9 @@ const LINKS = [
   ['Josef Hlahulek – cvičení, animace, tahák', 'https://josefhlahulek.github.io/cviceni.html'],
   ['Požadavky k ústní zkoušce (oficiální seznam)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html'],
   ['Podmínky zkoušky a hodnocení', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_podminkyZK.html'],
+  ['Vzorová zkoušková písemka s řešením a bodováním (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_0.pdf'],
+  ['Zkouškové písemky 2022/23, verze A–E (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_pisemky2223.pdf'],
+  ['Vzorová otázka k ústní zkoušce (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/ustni_0.pdf'],
   ['Výsledky učení (co budeme umět a co se testuje)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_vysledky_uceni.html'],
   ['Jan Moldavčuk – cvičení s řešeními', 'https://www2.karlin.mff.cuni.cz/~moldavcuk/'],
   ['Václav Vlasák', 'https://www.karlin.mff.cuni.cz/~vlasakv/'],
@@ -6951,13 +7127,19 @@ function viewArchiv() {
   return band('tight', R`<span class="eyebrow">Písemky</span><h1 class="h1">Skutečné písemky</h1>
 <p class="sub">Kde najdeš zadání z minulých let a čím se Bártovy skutečné písemky liší od cvičných na tomhle webu. Zadání sem nekopírujeme, jen je popisujeme a odkazujeme.</p>`, 'center')
   + band('alt', R`<h2 class="h2">Jak vypadá Bártova písemná zkouška</h2>
-<p class="muted">Podle zkouškových písemek z let 2022/23 (4 termíny). U každého příkladu je pokyn spočítat limitu nebo vyšetřit funkci a <b>řádně odůvodnit jednotlivé kroky</b>. Body se strhávají i za správný výsledek bez zdůvodnění.</p>
+<p class="muted">Podle zkouškových písemek z let 2022/23 (5 termínů) a vzorové písemky z prosince 2026. U každého příkladu je pokyn spočítat limitu nebo vyšetřit funkci a <b>řádně odůvodnit jednotlivé kroky</b>. Body se strhávají i za správný výsledek bez zdůvodnění.</p>
 <div class="ar">
-${row('1. příklad · limita posloupnosti (10 b.)', 'Součin nebo podíl dvou částí: polynom s odmocninou (binomický rozvoj, vytýkání) a podíl exponenciál s různými základy, nebo rozdíl odmocnin (i třetích) s exponenciálami pod odmocninou, nebo n-tá odmocnina z podílu exponenciálních výrazů. <b>Odpovídá cvičným</b> (typy E1–E7).')}
+${row('1. příklad · limita posloupnosti (10 b.)', 'Součin nebo podíl dvou částí: polynom s odmocninou (binomický rozvoj, vytýkání) a podíl exponenciál s různými základy, nebo rozdíl odmocnin (i třetích) s exponenciálami pod odmocninou, nebo n-tá odmocnina z podílu exponenciálních výrazů. <b>Odpovídá cvičným</b> (typy E1–E14).')}
 ${row('2. příklad · limita funkce (15 b.)', 'Nejtěžší příklad. V jednom zadání se kombinuje víc triků: typ 0⁰ nebo ∞⁰ s rozdílem zlomků v základu, 1^∞ s podílem kosinů umocněným na x, součin logaritmu (s exponenciálou uvnitř) a tangenty typu ∞·0, rozdíl dvou tangent u π/2. <b>Cvičné byly lehčí</b>, proto mají zkouškové písemky nově typy Y1–Y6 v tomhle stylu.')}
 ${row('3. příklad · spojitost a derivace (10 b.)', 'Funkce se signem logaritmu, celá část vynásobená sinem, absolutní hodnota ze součinu s arkustangentou, funkce zadaná po částech se složenými funkcemi. Vždy je potřeba vyšetřit „podezřelé“ body jednostrannými derivacemi.')}
 ${row('4. příklad · průběh funkce (15 b.)', 'Lineární člen plus arkustangens zlomku (v bodě nespojitosti skok), odmocnina z kvadratického polynomu plus lineární člen (mezera v definičním oboru, jednostranné derivace na okrajích, různé asymptoty v ±∞), mocnina dělená třetí odmocninou, racionální funkce plus lineární člen. Skutečné jsou o kus pracnější než cvičné.')}
-</div>`, 'narrow')
+</div>
+<div class="note"><h3 class="h3">Co ukazuje vzorová písemka (prosinec 2026)</h3><ul class="plain">
+<li><b>Typy:</b> rozdíl třetích odmocnin s exponenciálami dělený n-tou odmocninou; limita typu 1^∞ s exponenciálou kosinu a arkussinem v exponentu; celá část vynásobená mocninou; třetí odmocnina ze součtu mocniny a zlomku. Ve sbírce jim odpovídají nové typy E14, Y7, K11 a Q5.</li>
+<li><b>Bodování po krocích:</b> u limit se body dělí mezi úpravu (rozšíření, vytknutí nejrychleji rostoucího členu, přepis přes exponenciálu) a <b>zdůvodnění každé dílčí limity</b> (škála, dva policajti, věta o limitě složené funkce včetně ověření podmínky, spojitost exponenciály). Zdůvodnění dělá zhruba třetinu bodů.</li>
+<li><b>Spojitost a derivace:</b> 4 body spojitost, 2 body derivace v „obyčejných“ bodech, 4 body derivace v podezřelých bodech (jednostranné, z definice tam, kde funkce není spojitá).</li>
+<li><b>Průběh:</b> body jsou za definiční obor a symetrii, limity, obor hodnot, první derivaci s monotonií a extrémy, derivaci v bodě, kde vzorec neplatí, druhou derivaci s konvexitou a inflexí, asymptoty a graf (2 body). I neúplné řešení tedy sbírá body.</li>
+<li><b>Ústní:</b> vzorová otázka má čtyři části: definice klíčového pojmu, dvě definice a znění jedné věty, věta s lehčím důkazem, věta s obtížnějším důkazem.</li></ul></div>`, 'narrow')
   + band('', R`<h2 class="h2">Zápočtové písemky</h2>
 <p>Letošní 2. zápočtová písemka (2. 11. 2026) měla dvě skupiny po třech příkladech: rozdíl <b>třetích</b> odmocnin (jednou dělený další odmocninou, jednou vynásobený n), n-tou odmocninu ze součtu exponenciál s polynomem a zdůvodnění, že podíl jde k nule (podílové kritérium). 3. písemka má podle přednášejícího typy: podíl odmocnin či polynomů, dvakrát známé limity a složená funkce. Cvičné 3. písemky jsou proto nově o něco těžší.</p>`, 'narrow')
   + band('alt', R`<h2 class="h2">Kde najdeš zadání</h2>
@@ -6965,7 +7147,7 @@ ${row('4. příklad · průběh funkce (15 b.)', 'Lineární člen plus arkustan
 <li><a href="https://e-klub.cz/subjects/JEB005" target="_blank" rel="noopener">E-klub, Matematika I (po přihlášení)</a>: písemné zkoušky Bárta 2022/23 s řešením a 2014/15, letošní 2. zápočet, starší zápočty, řešené limity.</li>
 <li><a href="https://www.karlin.mff.cuni.cz/~kalenda/edu.php?edutype=archpis" target="_blank" rel="noopener">O. Kalenda: archiv písemek</a> z Matematiky I pro IES FSV (1997/98–2019/20).</li>
 <li><a href="http://www.karlin.mff.cuni.cz/~zeleny/fsv/mat1.htm" target="_blank" rel="noopener">M. Zelený: staré zkouškové písemky FSV</a>.</li>
-<li><a href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1.html" target="_blank" rel="noopener">T. Bárta: stránka předmětu</a> (vzorová písemka s bodováním, až ji zveřejní).</li>
+<li>T. Bárta: <a href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_0.pdf" target="_blank" rel="noopener">vzorová písemka s řešením a bodováním</a>, <a href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_pisemky2223.pdf" target="_blank" rel="noopener">zkouškové písemky 2022/23 (verze A–E)</a> a <a href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/ustni_0.pdf" target="_blank" rel="noopener">vzorová otázka k ústní</a> (zveřejněno 11. 12. 2026 na <a href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1.html" target="_blank" rel="noopener">stránce předmětu</a>).</li>
 <li><a href="https://www2.karlin.mff.cuni.cz/~kuncova/historie33.php" target="_blank" rel="noopener">K. Kuncová</a> a <a href="https://www.karlin.mff.cuni.cz/~kubicek/" target="_blank" rel="noopener">D. Kubíček</a>: sbírky příkladů s řešením.</li></ul>
 <div class="note"><h3 class="h3">Jak je používat</h3><ul class="plain"><li>Starou písemku počítej <b>na čas</b> (120 minut) a bez řešení, až potom porovnej.</li><li>Ohodnoť se přísně: chybí-li zdůvodnění kroku (věta o limitě složené funkce, spojitost exponenciály), strhni si body.</li><li>Písemky jiných přednášejících (Johanis, Zelený, Vlasák) mají podobnou strukturu, ale jiný styl. Bártovy jsou nejbližší.</li></ul></div>`, 'narrow');
 }
@@ -7375,7 +7557,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 10. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 12. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
@@ -7422,12 +7604,12 @@ const TOPIC_FAMS = {
   odm: ['R11', 'HR1', 'R4', 'R12', 'HR2', 'R5', 'R13', 'HR3', 'R7', 'R8', 'HR4', 'R9', 'R10', 'HR5', 'R6', 'R3'],
   nte: ['HN1', 'N2', 'HN2', 'N4', 'HN3', 'N5', 'HN4', 'N8', 'HN5', 'N9', 'N6', 'N3'],
   skala: ['HS1', 'S4', 'HS2', 'S5', 'HS3', 'S7', 'HS4', 'S9', 'HS5', 'S10', 'S6', 'S3', 'S8'],
-  zk: ['E8', 'E1', 'E9', 'E2', 'E10', 'E3', 'E11', 'E12', 'E5', 'E13', 'E4', 'E6', 'E7'],
+  zk: ['E14', 'E8', 'E1', 'E9', 'E2', 'E10', 'E3', 'E11', 'E12', 'E5', 'E13', 'E4', 'E6', 'E7'],
   fl: ['C4', 'HL1', 'C12', 'Z18', 'HL2', 'C13', 'Z5', 'HL4', 'C14', 'Z11', 'HL5', 'C9', 'HL6', 'C7', 'L14', 'X2', 'HL8', 'C10', 'L15', 'C11', 'HL9', 'L13', 'L16', 'C15', 'C5', 'L6', 'L11', 'L10', 'Z4', 'C2', 'C6', 'L8'],
   cvf: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C23', 'C20', 'C21', 'C22'],
-  zfl: ['Z19', 'Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'LH1', 'LH2', 'LH3', 'LH4', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
-  der: ['K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11', 'V1', 'V2', 'V3', 'V4', 'V5'],
-  pr: ['Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'W1', 'W2', 'P1', 'P2', 'P4', 'P5', 'P3']
+  zfl: ['Y7', 'Z19', 'Y2', 'Z13', 'Y4', 'Z16', 'Y3', 'Z8', 'Y1', 'Z1', 'Y6', 'Z2', 'HL3', 'Y5', 'LH1', 'LH2', 'LH3', 'LH4', 'C17', 'C18', 'C16', 'C20', 'C21', 'C22', 'X1', 'X2', 'X4', 'X6', 'HL7', 'L7', 'L13', 'L15', 'L10', 'L11'],
+  der: ['K11', 'K9', 'K8', 'G3', 'K10', 'K1', 'K2', 'G6', 'K5', 'K3', 'K7', 'K6', 'G8', 'G7', 'G9', 'G5', 'G10', 'G2', 'G4', 'G1', 'G11', 'V1', 'V2', 'V3', 'V4', 'V5'],
+  pr: ['Q5', 'Q1', 'Q2', 'Q4', 'Q3', 'P6', 'P9', 'P8', 'P10', 'P7', 'W1', 'W2', 'P1', 'P2', 'P4', 'P5', 'P3']
 };
 const famIds = tk => TOPIC_FAMS[tk] || Object.keys(FAM).filter(id => FAM[id].topic === tk && !FAM[id].hard);
 const TOPIC_LETTER = { odm: 'A', nte: 'B', skala: 'C', fl: 'D', cvf: 'I', zk: 'E', zfl: 'F', der: 'G', pr: 'H' };
