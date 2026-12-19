@@ -4820,7 +4820,7 @@ ${D(R`\lim_{x\to b^-}f(x)=\sup f\big((a,b)\big),\qquad \lim_{x\to a^+}f(x)=\inf 
 <p>Spočítej limity v ${I(R`\pm\infty`)} (pokud tam ${I('f')} je) a jednostranné limity v každém „děravém“ bodě ${I('D_f')} a v krajních bodech intervalů. Nevlastní limita v bodě ${I('c')} znamená svislou přímku ${I('x=c')}, ke které se graf blíží.</p></div>
 <div class="thm"><span class="lbl">3. První derivace: monotonie a lokální extrémy</span>
 <p>Spočítej ${I("f'")} a <b>uprav ji na součin nebo podíl</b>, ze kterého je vidět znaménko. Najdi nulové body ${I("f'")} a body, kde ${I("f'")} neexistuje. Na každém intervalu mezi nimi urči znaménko ${I("f'")}: kladná znamená rostoucí, záporná klesající (Věta 43, ${I('f')} musí být spojitá na tom intervalu).</p>
-<p>Lokální extrém je tam, kde se mění znaménko ${I("f'")}. Pozor i na body, kde ${I("f'")} neexistuje (např. ${I(R`|x|`)} v 0) a na krajní body definičního oboru. V bodech, kde se mění předpis nebo je absolutní hodnota či odmocnina z nuly, spočítej <b>jednostranné derivace</b> (z definice nebo Větou 44): určují, jestli má graf hrot nebo svislou tečnu.</p></div>
+<p>Lokální extrém je tam, kde se mění znaménko ${I("f'")}. Pozor i na body, kde ${I("f'")} neexistuje (např. ${I(R`|x|`)} v 0) a na krajní body definičního oboru. V bodech, kde se mění předpis nebo je absolutní hodnota či odmocnina z nuly, spočítej <b>jednostranné derivace</b> (z definice nebo Větou 44): určují, jestli má graf hrot nebo svislou tečnu. Přednášející to v prosinci 2026 výslovně potvrdil: vyšetření první derivace v problémových bodech je součástí příkladu na průběh, takže ho nevynechávej.</p></div>
 <div class="thm"><span class="lbl">4. Druhá derivace: konvexita, konkávnost, inflexe</span>
 <p>Spočítej ${I("f''")}, uprav na součin nebo podíl a urči znaménko na intervalech. ${I(R`f''>0`)} znamená konvexní, ${I(R`f''\lt0`)} konkávní (Věta 47). Inflexní bod je tam, kde se znaménko ${I("f''")} mění a ${I("f'")} je vlastní (Věty 48 a 49). Bod mimo definiční obor inflexním bodem není, i když se v něm konvexita mění.</p></div>
 <div class="thm"><span class="lbl">5. Asymptoty</span>
@@ -4942,6 +4942,7 @@ const LINKS = [
   ['Vzorová zkoušková písemka s řešením a bodováním (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_0.pdf'],
   ['Zkouškové písemky 2022/23, verze A–E (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_pisemky2223.pdf'],
   ['Vzorová otázka k ústní zkoušce (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/ustni_0.pdf'],
+  ['Vzorová bonusová úloha k ústní zkoušce (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/implikace0.pdf'],
   ['Výsledky učení (co budeme umět a co se testuje)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_vysledky_uceni.html'],
   ['Jan Moldavčuk – cvičení s řešeními', 'https://www2.karlin.mff.cuni.cz/~moldavcuk/'],
   ['Václav Vlasák', 'https://www.karlin.mff.cuni.cz/~vlasakv/'],
@@ -4951,14 +4952,14 @@ const LINKS = [
 ];
 
 /* ---------- ústní ---------- */
-/* podle oficiálních požadavků (Bárta, mat1_pozadavky, listopad 2026): [nadpis, poznámka, položky] */
+/* podle oficiálních požadavků (Bárta, mat1_pozadavky, finální verze z 18. 12. 2026): [nadpis, poznámka, položky] */
 const ORAL = [
   ['Klíčové pojmy', 'Musíš umět všechny: přesnou definici, pochopení a použití. Podstatná neznalost kteréhokoli z nich znamená automaticky F.', ['supremum a infimum množiny reálných čísel', 'vlastní limita posloupnosti', 'nevlastní limita posloupnosti', 'okolí bodu', 'limita funkce', 'limita funkce zprava a zleva', 'spojitost funkce v bodě', 'spojitost funkce v bodě zprava a zleva', 'spojitost funkce na intervalu', 'extrém funkce', 'derivace funkce v bodě', 'derivace funkce v bodě zprava a zleva', 'tečna ke grafu funkce', 'konvexní a konkávní funkce']],
   ['Definice: množiny a reálná čísla', '', ['zdola omezená množina', 'shora omezená množina', 'dolní závora', 'horní závora', 'omezená množina', 'maximum množiny', 'minimum množiny', 'celá část čísla', 'rozšířená reálná osa']],
   ['Definice: posloupnosti', '', ['shora omezená posloupnost', 'zdola omezená posloupnost', 'omezená posloupnost', 'rostoucí posloupnost', 'klesající posloupnost', 'nerostoucí posloupnost', 'neklesající posloupnost', 'monotónní posloupnost', 'ryze monotónní posloupnost', 'konvergentní posloupnost', 'vybraná posloupnost']],
   ['Definice: zobrazení a funkce', '', ['vzor množiny při zobrazení', 'zobrazení na', 'prosté zobrazení', 'bijekce', 'rostoucí funkce', 'klesající funkce', 'nerostoucí funkce', 'neklesající funkce', 'monotónní funkce', 'omezená funkce', 'sudá a lichá funkce', 'periodická funkce', 'prstencové okolí bodu', 'lokální maximum', 'lokální minimum']],
   ['Definice: elementární funkce, derivace, průběh', '', ['obecná mocnina aᵇ', 'funkce arcsin', 'funkce arccos', 'funkce arctg', 'funkce arccotg', 'ryze konvexní funkce', 'ryze konkávní funkce', 'n-tá derivace funkce v bodě', 'inflexní bod', 'asymptota funkce']],
-  ['Věty jen se zněním (bez důkazu)', 'Stačí přesné znění, pochopení předpokladů a použití na příkladu.', ['existence celé části čísla (Věta 5)', 'polovina Heineovy věty (Věta 27)', 'spojitost složené funkce na intervalu (Důsledek věty 25)', 'zavedení exponenciální funkce a její vlastnosti', 'zavedení funkce sinus (Věta 35)', 'l’Hospitalovo pravidlo (Věta 45)']]
+  ['Věty jen se zněním (bez důkazu)', 'Stačí přesné znění, pochopení předpokladů a použití na příkladu.', ['existence celé části čísla (Věta 5)', 'aritmetika nevlastních limit posloupností (Věta 12′)', 'polovina Heineovy věty (Věta 27)', 'spojitost složené funkce na intervalu (Důsledek věty 25)', 'zavedení exponenciální funkce a její vlastnosti', 'zavedení funkce sinus (Věta 35)', 'l’Hospitalovo pravidlo (Věta 45)']]
 ];
 
 
@@ -6328,12 +6329,12 @@ const PROOF_RE = /^dukaz-([a-z0-9-]+)$/;
 const proofById = id => PROOFS.find(p => p.id === id);
 const plural = (n, a, b, c) => n === 1 ? a : n > 1 && n < 5 ? b : c;
 const pKind = p => { const m = p.no.match(/^(.+?)\s+(\d+\S*)$/); return m ? [m[1], m[2]] : [p.no, '']; };
-/* oficiální požadavky k ústní zkoušce (Bárta, stránka mat1_pozadavky, listopad 2026):
+/* oficiální požadavky k ústní zkoušce (Bárta, stránka mat1_pozadavky, finální verze z 18. 12. 2026):
    L = věta s lehčím důkazem, T = s obtížnějším důkazem, B = jen znění (bez důkazu), jinak mimo seznam */
 const REQ = {
   L: ['t1', 't3', 'l4', 'v6', 'v8', 'v9', 'v10', 'v11', 'v13', 'v14', 'v15', 'v16', 'l17', 'v18', 'v20', 'v21', 'd22', 'v23', 'v24', 'v28', 'v30', 'd32', 'v34', 'v36', 'v40', 'v41', 'v42', 'v43', 'l46', 't50'],
-  T: ['v7', 'v12', 'v12p', 'v19', 'v22', 'v25', 'v29', 'v31', 'v33', 'v37', 'v38', 'v39', 'v44', 'v47', 'v48', 'v49'],
-  B: ['v5', 'v27', 'd25', 'exp', 'v35', 'v45']
+  T: ['v7', 'v12', 'v19', 'v22', 'v25', 'v29', 'v31', 'v33', 'v37', 'v38', 'v39', 'v44', 'v47', 'v48', 'v49'],
+  B: ['v5', 'v12p', 'v27', 'd25', 'exp', 'v35', 'v45']
 };
 const reqOf = p => Object.keys(REQ).find(k => REQ[k].includes(p.id)) || 'X';
 const REQ_LBL = { L: 'lehčí důkaz', T: 'těžší důkaz', B: 'jen znění', X: 'mimo seznam' };
@@ -7139,7 +7140,7 @@ ${row('4. příklad · průběh funkce (15 b.)', 'Lineární člen plus arkustan
 <li><b>Bodování po krocích:</b> u limit se body dělí mezi úpravu (rozšíření, vytknutí nejrychleji rostoucího členu, přepis přes exponenciálu) a <b>zdůvodnění každé dílčí limity</b> (škála, dva policajti, věta o limitě složené funkce včetně ověření podmínky, spojitost exponenciály). Zdůvodnění dělá zhruba třetinu bodů.</li>
 <li><b>Spojitost a derivace:</b> 4 body spojitost, 2 body derivace v „obyčejných“ bodech, 4 body derivace v podezřelých bodech (jednostranné, z definice tam, kde funkce není spojitá).</li>
 <li><b>Průběh:</b> body jsou za definiční obor a symetrii, limity, obor hodnot, první derivaci s monotonií a extrémy, derivaci v bodě, kde vzorec neplatí, druhou derivaci s konvexitou a inflexí, asymptoty a graf (2 body). I neúplné řešení tedy sbírá body.</li>
-<li><b>Ústní:</b> vzorová otázka má čtyři části: definice klíčového pojmu, dvě definice a znění jedné věty, věta s lehčím důkazem, věta s obtížnějším důkazem.</li></ul></div>`, 'narrow')
+<li><b>Ústní:</b> vzorová otázka má čtyři části: definice klíčového pojmu, dvě definice a znění jedné věty, věta s lehčím důkazem, věta s obtížnějším důkazem. Od 18. 12. je zveřejněná i vzorová bonusová úloha (které implikace mezi tvrzeními platí).</li></ul></div>`, 'narrow')
   + band('', R`<h2 class="h2">Zápočtové písemky</h2>
 <p>Letošní 2. zápočtová písemka (2. 11. 2026) měla dvě skupiny po třech příkladech: rozdíl <b>třetích</b> odmocnin (jednou dělený další odmocninou, jednou vynásobený n), n-tou odmocninu ze součtu exponenciál s polynomem a zdůvodnění, že podíl jde k nule (podílové kritérium). 3. písemka má podle přednášejícího typy: podíl odmocnin či polynomů, dvakrát známé limity a složená funkce. Cvičné 3. písemky jsou proto nově o něco těžší.</p>`, 'narrow')
   + band('alt', R`<h2 class="h2">Kde najdeš zadání</h2>
@@ -7557,7 +7558,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 12. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 19. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">za ${dn} ${dayWord(dn)}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
@@ -7765,7 +7766,7 @@ function viewOral() {
 </div>
 <p class="muted small">Věty jen se zněním najdeš v Důkazech pod filtrem „Jen znění“.</p>`)
   + band('', R`<h2 class="h2">Vyzkoušej si teoretickou úlohu</h2>
-<p class="muted">Typ úlohy ze starších ročníků. Takhle může vypadat třeba bonus: rozhodnout, které implikace platí, a zdůvodnit to.</p>
+<p class="muted">Takhle vypadá bonus: rozhodnout, které implikace mezi několika tvrzeními platí, závěry zdůvodnit a dvě implikace (vybere je zkoušející) podrobně dokázat. Stejný typ má i <a href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/implikace0.pdf" target="_blank" rel="noopener">vzorová bonusová úloha přednášejícího</a> (o asymptotách). Úloha níže je vlastní, ze starší látky.</p>
 <article class="card"><p>Nechť \(f\) je definovaná na \((-1,1)\). Které implikace mezi následujícími tvrzeními platí?</p>
 <ol class="steps"><li>\(\lim_{x\to0}f(x)=3\)</li><li>\(\lim_{x\to0}|f(x)|=3\)</li><li>\(\lim_{x\to0}|f(x)|=3\) a existuje \(\delta\in(0,1)\) takové, že \(f(x)>0\) pro \(x\in P(0,\delta)\)</li><li>\(f\) je spojitá v 0 a \(f(0)=3\)</li></ol>
 <details class="inline"><summary>Řešení</summary><div>
