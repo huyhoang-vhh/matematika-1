@@ -1211,6 +1211,12 @@ summary:not(.pf-open)::after { margin-left: .3em; }
 /* úvod MAT: stejný centrovaný nadpis jako rozcestník a EKO (porota 2026-11-26) */
 .home-h { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-bottom: 8px; }
 
+/* PDF ke stažení */
+a.pill { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.pdf-dl .pdf-n { opacity: .72; font-size: .86em; }
+.pdf-dl[aria-busy="true"] { opacity: .6; cursor: progress; }
+.pdf-lead { margin: 22px 0 10px; }
+
 </style>
 
 <header class="gnav"><div class="gnav-in">
@@ -6133,7 +6139,7 @@ const FI = {
   },
   lagrange(el, st) {
     const f = x => .16 * x ** 3 - .7 * x ** 2 + 1.1 * x + .4, fp = x => .48 * x * x - 1.4 * x + 1.1, a = .1, b = 3.6, sl = (f(b) - f(a)) / (b - a), t = a + .02 + (b - a - .04) * (st.t ?? .15);
-    const F = mkFig(640, 290, [-.1, 3.8], [-.15, 2.4]); F.axes('x', 'y').path(f, a, b).line(a, f(a), b, f(b), 'ch2').dot(a, f(a), 'pt', 4.5).dot(b, f(b), 'pt', 4.5).text(a, f(a), 'a', 'middle', 'lab strong', 20).text(b, f(b), 'b', 'middle', 'lab strong', -10);
+    const F = mkFig(640, 290, [-.1, 3.8], [-.15, 3.05]); F.axes('x', 'y').path(f, a, b).line(a, f(a), b, f(b), 'ch2').dot(a, f(a), 'pt', 4.5).dot(b, f(b), 'pt', 4.5).text(a, f(a), 'a', 'middle', 'lab strong', 20).text(b, f(b), 'b', 'middle', 'lab strong', -10);
     const s = fp(t), par = Math.abs(s - sl) < .04; F.line(t - .8, f(t) - .8 * s, t + .8, f(t) + .8 * s, par ? 'tg-ok' : 'tg').dot(t, f(t), par ? 'pt-ok' : 'pt3', 6);
     el.innerHTML = F.svg('Lagrangeova věta');
     const o = el.closest('figure').querySelector('[data-fo="lagrange"]'); if (o) { o.textContent = par ? `✓ Rovnoběžná: f′(ξ) = ${sl.toFixed(2)} = směrnice sečny` : `Směrnice tečny ${s.toFixed(2)}, směrnice sečny ${sl.toFixed(2)}`; o.classList.toggle('ok', par); }
@@ -6321,6 +6327,33 @@ function vidSec(p) {
   return `<section class="pv-sec pv-vid"><span class="lbl">Výklad na přednášce</span><ul class="vidlist">${rows}</ul><p class="muted small">Záznamy přednášek ze zimního semestru 2020/21, otevřou se na YouTube rovnou ve správném čase. Číslování vět se tam místy liší.</p></section>`;
 }
 
+/* generuje pdf-src/vyrobit-pdf.sh, needitovat ručně */
+const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 32 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 77 } };
+
+/* ---------- PDF ke stažení (ústní zkouška) ---------- */
+/* Soubory vyrábí pdf-src/vyrobit-pdf.sh do pdf/. Na běžném webu je to obyčejný odkaz ke stažení,
+   uvnitř claude.ai (Artifact) se soubor předá přes schopnost „downloads“. */
+const pdfBtn = (k, label, cls = 'pill ghost') => {
+  const i = typeof PDF_INFO !== 'undefined' && PDF_INFO[k];
+  return i ? `<a class="${cls} pdf-dl" href="pdf/${i.f}" download="${i.f}" data-pdf="${k}"><span class="pdf-i"><span aria-hidden="true">↓ </span>${label}<span class="pdf-n"> · PDF, ${i.n} stran</span></span></a>` : '';
+};
+document.addEventListener('click', async e => {
+  const a = e.target.closest('a[data-pdf]');
+  if (!a || !(window.claude && typeof window.claude.use === 'function')) return;
+  e.preventDefault();
+  if (a.dataset.busy) return;
+  a.dataset.busy = '1'; a.setAttribute('aria-busy', 'true');
+  try {
+    const dl = await window.claude.use('downloads');
+    if (!dl) throw { code: 'unavailable' };
+    const r = await fetch(a.getAttribute('href'));
+    if (!r.ok) throw { code: 'fetch' };
+    await dl.save({ filename: a.getAttribute('download'), data: await r.blob() });
+  } catch (err) {
+    if (!err || err.code !== 'declined') toast('Stažení se tady nepovedlo. Stejné PDF je i na huyhoang-vhh.github.io/matematika-1', 'warn');
+  } finally { delete a.dataset.busy; a.removeAttribute('aria-busy'); }
+});
+
 /* ---------- Důkazy: osnova + samostatná stránka každého důkazu ----------
    Data (dk1–dk4.js): stmt, plain, method [..], idea, need [{t, ref}], goal,
    steps [{ g (část důkazu), h (co dělám), p (text), m (display TeX), why (proč to platí), use [id] }],
@@ -6406,7 +6439,7 @@ function viewProofs() {
   return band('dark', R`<span class="eyebrow">Ústní zkouška</span><h1 class="display"><span class="grad">Důkazy</span></h1>
 <p class="sub">Všech ${PROOFS.length} vět z přednášky, ${PROOF_TOTAL} z nich s důkazem. Každý má stejnou stavbu.</p>
 <div class="progress" style="max-width:520px;width:100%"><div class="meter"><i style="width:${100 * kc / PROOF_TOTAL}%"></i></div><span class="muted small">Umíš ${kc} z ${PROOF_TOTAL} důkazů</span></div>
-<div class="ctas"><button class="pill" data-act="randproof">Zkoušej mě z náhodné věty</button>${lp ? `<button class="pill ghost" data-ref="${lp.id}">Pokračovat: ${/\d/.test(lp.no) ? lp.no : lp.name}</button>` : ''}</div>`, 'center')
+<div class="ctas"><button class="pill" data-act="randproof">Zkoušej mě z náhodné věty</button>${lp ? `<button class="pill ghost" data-ref="${lp.id}">Pokračovat: ${/\d/.test(lp.no) ? lp.no : lp.name}</button>` : ''}${pdfBtn('dukazy', 'Stáhnout důkazy')}</div>`, 'center')
     + band('alt', R`
 <ol class="plearn" aria-label="Jak se učit důkaz">
  <li><b>Znění</b><span>Co přesně věta tvrdí a za jakých předpokladů.</span></li>
@@ -6931,7 +6964,7 @@ const DEF_GROUPS = [
   pit: R`Platí \(\arcsin y+\arccos y=\frac\pi2\). Obor hodnot je jiný než u arcsin.`, rel: ['v33'] },
 { id: 'arctg', t: 'Funkce arctg', short: 'inverze k tangentě zúžené na (−π/2, π/2)',
   def: R`<p><b>Arkustangens</b> je inverzní funkce k \(\mathrm{tg}|_{(-\pi/2,\pi/2)}\). \(D_{\mathrm{arctg}}=\mathbb R\), \(H_{\mathrm{arctg}}=(-\frac\pi2,\frac\pi2)\). Je spojitá, rostoucí a lichá.</p>`,
-  say: R`\(\arctg y\) je úhel z \((-\frac\pi2,\frac\pi2)\) s tangentou \(y\). Pro \(x\to\pm\infty\) jde k \(\pm\frac\pi2\).`,
+  say: R`\(\operatorname{arctg}y\) je úhel z \((-\frac\pi2,\frac\pi2)\) s tangentou \(y\). Pro \(x\to\pm\infty\) jde k \(\pm\frac\pi2\).`,
   ex: R`\(\mathrm{arctg}\,1=\frac\pi4\), \(\mathrm{arctg}\,0=0\), \(\lim_{x\to+\infty}\mathrm{arctg}\,x=\frac\pi2\).`,
   non: R`\(\mathrm{arctg}(\mathrm{tg}\,\pi)=0\neq\pi\).`,
   pit: R`arctg je omezená, což se hodí v limitách (omezená krát nulová). V průběhu dává vodorovné asymptoty \(y=\pm\frac\pi2\).`, rel: ['v33'] },
@@ -7014,7 +7047,7 @@ function viewKDList(kind) {
   return band('tight', R`<span class="eyebrow">Ústní zkouška · ${kind === 'pojmy' ? 'otázka 1' : 'otázka 2'}</span><h1 class="h1">${K.title}</h1>
 <p class="sub">${sub}</p>
 <div class="kprog"><div class="meter"><i id="kdMeter" style="width:${100 * k / n}%"></i></div><span class="muted small" id="kdCount">Umíš ${k} z ${n}</span></div>
-<div class="ctas"><button class="pill" data-go="ustni-karticky-${kind}">Procvičit kartičkami</button><button class="pill ghost" data-go="ustni-${other[0]}">${other[1]}</button></div>`, 'center')
+<div class="ctas"><button class="pill" data-go="ustni-karticky-${kind}">Procvičit kartičkami</button><button class="pill ghost" data-go="ustni-${other[0]}">${other[1]}</button>${pdfBtn(kind === 'pojmy' ? 'pojmy' : 'definice', 'Stáhnout celé')}</div>`, 'center')
     + band('alt', R`<div class="ktools"><input class="search" id="kq" type="search" placeholder="Hledat: ${kind === 'pojmy' ? 'spojitost, derivace…' : 'bijekce, arcsin, asymptota…'}" aria-label="Hledat"><span class="muted small">Zaškrtnutím ✓ si označ, co umíš.</span></div>
 ${body}<p class="muted small" id="kqNone" hidden>Nic nenalezeno.</p>
 <p class="muted small kfoot">Definice podle poznámek k přednášce (T. Bárta). Vysvětlení, příklady a otázky jsou sepsané vlastními slovy jako příprava.</p>`, 'narrow');
@@ -7753,7 +7786,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
 function viewOral() {
   return band('', R`<span class="eyebrow">Ústní zkouška</span><h1 class="h1">Ústní zkouška</h1>
 <p class="sub">Vylosuješ si sadu otázek, 40 minut si odpovědi bez pomůcek písemně připravíš a pak je vysvětlíš zkoušejícímu. Potřebuješ víc než 25 z 50 bodů.</p>
-<div class="ctas"><a class="more" href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html" target="_blank" rel="noopener">Oficiální seznam požadavků</a></div>`, 'center')
+<div class="ctas"><a class="more" href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html" target="_blank" rel="noopener">Oficiální seznam požadavků</a></div>
+<p class="muted small pdf-lead">Všechno k ústní jako PDF na vytištění</p>
+<div class="ctas">${pdfBtn('pojmy', 'Klíčové pojmy', 'pill sm ghost')}${pdfBtn('definice', 'Definice', 'pill sm ghost')}${pdfBtn('dukazy', 'Důkazy', 'pill sm ghost')}</div>`, 'center')
   + band('alt', oralTiles())
   + band('dark', R`<h2 class="h1">Jak vypadá zadání</h2>
 <p class="sub">Body jsou podle přednášejícího orientační. Důkaz smíš vést jakkoli, pokud je správný a používá jen věty dokázané nebo zformulované na přednášce dřív.</p>
