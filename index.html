@@ -6328,7 +6328,7 @@ function vidSec(p) {
 }
 
 /* generuje pdf-src/vyrobit-pdf.sh, needitovat ručně */
-const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 32 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 77 } };
+const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 32 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 77 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 } };
 
 /* ---------- PDF ke stažení (ústní zkouška) ---------- */
 /* Soubory vyrábí pdf-src/vyrobit-pdf.sh do pdf/. Na běžném webu je to obyčejný odkaz ke stažení,
@@ -7047,7 +7047,7 @@ function viewKDList(kind) {
   return band('tight', R`<span class="eyebrow">Ústní zkouška · ${kind === 'pojmy' ? 'otázka 1' : 'otázka 2'}</span><h1 class="h1">${K.title}</h1>
 <p class="sub">${sub}</p>
 <div class="kprog"><div class="meter"><i id="kdMeter" style="width:${100 * k / n}%"></i></div><span class="muted small" id="kdCount">Umíš ${k} z ${n}</span></div>
-<div class="ctas"><button class="pill" data-go="ustni-karticky-${kind}">Procvičit kartičkami</button><button class="pill ghost" data-go="ustni-${other[0]}">${other[1]}</button>${pdfBtn(kind === 'pojmy' ? 'pojmy' : 'definice', 'Stáhnout celé')}</div>`, 'center')
+<div class="ctas"><button class="pill" data-go="ustni-karticky-${kind}">Procvičit kartičkami</button><button class="pill ghost" data-go="ustni-${other[0]}">${other[1]}</button>${pdfBtn(kind === 'pojmy' ? 'pojmy' : 'definice', 'Stáhnout celé')}${kind === 'pojmy' ? '' : pdfBtn('seznam', 'Jen znění na tisk')}</div>`, 'center')
     + band('alt', R`<div class="ktools"><input class="search" id="kq" type="search" placeholder="Hledat: ${kind === 'pojmy' ? 'spojitost, derivace…' : 'bijekce, arcsin, asymptota…'}" aria-label="Hledat"><span class="muted small">Zaškrtnutím ✓ si označ, co umíš.</span></div>
 ${body}<p class="muted small" id="kqNone" hidden>Nic nenalezeno.</p>
 <p class="muted small kfoot">Definice podle poznámek k přednášce (T. Bárta). Vysvětlení, příklady a otázky jsou sepsané vlastními slovy jako příprava.</p>`, 'narrow');
