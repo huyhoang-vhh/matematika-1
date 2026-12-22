@@ -1237,18 +1237,19 @@ a.pill { text-decoration: none; display: inline-flex; align-items: center; justi
 .kolo-hub:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .kolo-hub:disabled { cursor: default; color: var(--ink-2); }
 .kolo-now { min-height: 1.47em; font-weight: 600; text-align: center; text-wrap: balance; }
-.kolo-r { min-width: 0; min-height: 250px; background: var(--tile); border-radius: 24px; padding: clamp(20px, 4vw, 30px); box-shadow: var(--card-edge), var(--card-sh); display: flex; flex-direction: column; gap: 14px; }
-.kolo-t { overflow-wrap: anywhere; }
-.kolo-ta { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; letter-spacing: -.01em; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; min-height: 120px; }
-.kolo-ta:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
-.kolo-ans { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; outline: none; }
+.kolo-r { min-width: 0; max-width: 500px; min-height: 96px; background: var(--tile); border-radius: 20px; padding: clamp(16px, 2.2vw, 22px); box-shadow: var(--card-edge), var(--card-sh); display: flex; flex-direction: column; gap: 10px; }
+.kolo-r .eyebrow { font-size: 14px; }
+.kolo-t { font-size: clamp(21px, 2.6vw, 25px); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.kolo-ans { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; outline: none; }
 .kolo-ans > div, .kolo-ans > p { align-self: stretch; }
 .kolo-r .kd-def { background: var(--bg-alt); box-shadow: inset 4px 0 0 var(--blue); }
 .kolo-x { font-size: 16px; line-height: 1.55; }
 .kolo-how, .kolo-steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
 .kolo-how { color: var(--ink-2); }
 .kolo-steps { font-size: 15px; line-height: 1.5; }
-.kolo-btns { gap: 10px 12px; }
+.kolo-btns { gap: 8px 10px; margin-top: 4px; }
+.kolo-r .kd-def { font-size: 16.5px; line-height: 1.55; padding: 14px 16px; border-radius: 14px; }
+.kolo-r .kd-pit { font-size: 14px; padding: 8px 12px; }
 .kolo-wait { margin: auto; }
 .kolo-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 48px 12px; }
 .kz { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; counter-reset: kz; }
@@ -7202,7 +7203,7 @@ const KOLO_SRC = {
   T: ['Těžší důkazy', 'Věta s obtížnějším důkazem']
 };
 const KOLO_MS = 4200; /* stejná doba jako transition u .kolo-rot */
-const KOLO = { ready: false, src: 'pojmy', only: false, rot: 0, tok: 0, spinning: false, pick: null, shown: false, note: '' };
+const KOLO = { ready: false, src: 'pojmy', only: false, rot: 0, tok: 0, spinning: false, pick: null, shown: false };
 function koloInit() {
   if (KOLO.ready) return;
   const s = store.get('kolo', {}) || {};
@@ -7275,12 +7276,11 @@ function koloResultHTML() {
   if (KOLO.spinning) return '<p class="muted kolo-wait">Kolo se točí…</p>';
   const it = KOLO.pick;
   if (!it) return `<h2 class="h3">Jak to funguje</h2>
-<ol class="kolo-how"><li>Roztoč kolo. Padne ti jeden pojem, definice nebo věta.</li><li>Napiš odpověď zpaměti, stejně jako u zkoušky.</li><li>Ukaž si správné znění a porovnej.</li></ol>`;
+<ol class="kolo-how"><li>Roztoč kolo. Padne ti jeden pojem, definice nebo věta.</li><li>Napiš odpověď zpaměti na papír, stejně jako u zkoušky.</li><li>Ukaž si správné znění a porovnej.</li></ol>`;
   const isP = it.kind === 'dukaz', p = isP && proofById(it.id);
   const eb = isP ? `${KOLO_SRC[reqOf(p)] ? KOLO_SRC[reqOf(p)][1] : 'Věta'} · ${p.no}` : it.kind === 'pojmy' ? 'Klíčový pojem' : `Definice · ${kdItem(it.kind, it.id).g}`;
-  return `<span class="eyebrow">${eb}</span><h2 class="h2 kolo-t">${it.t}</h2>
-<p class="muted">${isP ? 'Napiš znění věty a hlavní kroky důkazu.' : 'Napiš přesné znění definice.'} Na papír, nebo sem:</p>
-<textarea class="kolo-ta" id="koloNote" rows="5" placeholder="Tvoje odpověď (nikam se neukládá)" aria-label="Tvoje odpověď">${esc(KOLO.note)}</textarea>
+  return `<span class="eyebrow">${eb}</span><h2 class="kolo-t">${it.t}</h2>
+<p class="muted small">${isP ? 'Napiš na papír znění věty a hlavní kroky důkazu.' : 'Napiš na papír přesné znění definice.'}</p>
 ${KOLO.shown ? `<div class="kolo-ans" id="koloAns" tabindex="-1">${koloAnswer(it)}</div>
 <div class="ctas kolo-btns"><button class="pill" data-kolo="yes">Umím, točit dál</button><button class="pill ghost" data-kolo="no">Ještě ne, točit dál</button></div>`
     : `<div class="ctas kolo-btns"><button class="pill" data-kolo="show">Ukázat správné znění</button><button class="pill ghost" data-kolo="spin">Točit znovu</button></div>`}`;
@@ -7308,7 +7308,7 @@ function koloSpin() {
   if (!items.length || !el) return;
   const w = Math.floor(Math.random() * items.length), tok = ++KOLO.tok;
   KOLO.rot = koloTarget(KOLO.rot, items.length, w, .18 + Math.random() * .64);
-  KOLO.spinning = true; KOLO.pick = null; KOLO.shown = false; KOLO.note = '';
+  KOLO.spinning = true; KOLO.pick = null; KOLO.shown = false;
   koloPaintResult();
   const done = () => { if (KOLO.tok !== tok || !KOLO.spinning) return; KOLO.spinning = false; KOLO.pick = items[w]; koloPaintResult(true); };
   el.style.transform = `rotate(${KOLO.rot}deg)`;
@@ -7377,25 +7377,24 @@ function viewKolo() {
 /* --- ovládání (posluchače běží před těmi z app.js; data-go zpracuje app.js) --- */
 document.addEventListener('click', e => {
   const pre = e.target.closest('[data-kolopre]');
-  if (pre) { koloInit(); const s = pre.dataset.kolopre; if (KOLO_SRC[s] && s !== KOLO.src) { koloStop(); KOLO.src = s; KOLO.pick = null; KOLO.shown = false; KOLO.note = ''; koloSave(); } return; }
+  if (pre) { koloInit(); const s = pre.dataset.kolopre; if (KOLO_SRC[s] && s !== KOLO.src) { koloStop(); KOLO.src = s; KOLO.pick = null; KOLO.shown = false; koloSave(); } return; }
   const sc = e.target.closest('[data-kolosrc]');
-  if (sc) { const s = sc.dataset.kolosrc; if (!KOLO_SRC[s]) return; koloStop(); KOLO.src = s; KOLO.pick = null; KOLO.shown = false; KOLO.note = ''; koloSave(); koloRerender(`[data-kolosrc="${s}"]`); return; }
+  if (sc) { const s = sc.dataset.kolosrc; if (!KOLO_SRC[s]) return; koloStop(); KOLO.src = s; KOLO.pick = null; KOLO.shown = false; koloSave(); koloRerender(`[data-kolosrc="${s}"]`); return; }
   const b = e.target.closest('[data-kolo]'); if (!b) return;
   const act = b.dataset.kolo;
   if (act === 'spin') koloSpin();
-  else if (act === 'only' || act === 'all') { koloStop(); KOLO.only = act === 'only' ? !KOLO.only : false; KOLO.pick = null; KOLO.shown = false; KOLO.note = ''; koloSave(); koloRerender('[data-kolo="only"]'); }
+  else if (act === 'only' || act === 'all') { koloStop(); KOLO.only = act === 'only' ? !KOLO.only : false; KOLO.pick = null; KOLO.shown = false; koloSave(); koloRerender('[data-kolo="only"]'); }
   else if (act === 'show' && KOLO.pick) { KOLO.shown = true; koloPaintResult(); const a = document.getElementById('koloAns'); if (a) { a.focus({ preventScroll: true }); const r = a.getBoundingClientRect(); if (r.top > window.innerHeight * .8) revealEl(a); } }
   else if ((act === 'yes' || act === 'no') && KOLO.pick) {
     const it = KOLO.pick; koloMark(it, act === 'yes');
     toast(act === 'yes' ? `✓ ${it.t}: umím` : `${it.t}: zůstává mezi neumím`);
-    KOLO.pick = null; KOLO.shown = false; KOLO.note = '';
+    KOLO.pick = null; KOLO.shown = false;
     koloRerender(); /* kolo se překreslí: s filtrem „jen co neumím“ z něj položka zmizí */
     const w = document.querySelector('.kolo-w');
     if (w) { if (w.getBoundingClientRect().top < 56) revealEl(w); requestAnimationFrame(() => requestAnimationFrame(koloSpin)); }
   }
   else if (act === 'draw') { koloDraw(); koloRerender('[data-kolo="draw"]'); }
 });
-document.addEventListener('input', e => { if (e.target.id === 'koloNote') KOLO.note = e.target.value.slice(0, 4000); });
 document.addEventListener('keydown', e => {
   if (typeof state === 'undefined' || state.view !== 'ustni-kolo' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key !== ' ' && e.key !== 'Enter') return;
