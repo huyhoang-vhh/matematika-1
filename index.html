@@ -325,7 +325,7 @@ details.pf[open] > summary.pf-open::after { transform: rotate(-90deg); }
 .pv-sec { display: flex; flex-direction: column; gap: 6px; }
 .pv-sec > p { font-size: 17px; line-height: 1.65; }
 .pv-idea { background: color-mix(in srgb, var(--blue) 9%, transparent); border-radius: 14px; padding: 16px 20px; }
-.pv-idea .lbl { color: var(--blue); }
+.pv-idea .lbl { color: var(--link); }
 .need { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .need li { font-size: 14px; padding: 6px 12px; border-radius: 99px; background: var(--bg-alt); }
 .need li:has(.needref) { padding: 0; background: none; }
@@ -1215,7 +1215,81 @@ summary:not(.pf-open)::after { margin-left: .3em; }
 a.pill { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .pdf-dl .pdf-n { opacity: .72; font-size: .86em; }
 .pdf-dl[aria-busy="true"] { opacity: .6; cursor: progress; }
-.pdf-lead { margin: 22px 0 10px; }
+.pdf-lead { margin: 6px 0 0; }
+.ctas.pdf-row { gap: 8px 10px; }
+.pdf-lead + .pdf-row { margin-top: calc(10px - var(--sp-gap)); }
+
+/* =================== losovací kolo (2026-12-22) ===================
+   Točení trvá 4,2 s: je to samotná funkce stránky (vrchol), ne přechod ovládání. Ostatní prvky drží pravidlo ~250 ms.
+   Barvy výsečí jsou pevné (bílý text na všech má kontrast aspoň 4,5 : 1) a stejné ve světlém i tmavém motivu. */
+.kolo-head { display: flex; flex-direction: column; gap: 6px; }
+.kolo-set { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.kolo { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(24px, 5vw, 56px); align-items: start; }
+.kolo-l { display: flex; flex-direction: column; align-items: center; gap: 14px; position: sticky; top: 68px; }
+.kolo-w { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; }
+.kolo-rot { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--tile), 0 0 0 6px var(--line), 0 26px 50px -30px rgba(20, 30, 80, .5); transition: transform 4.2s cubic-bezier(.13, .7, .12, 1); }
+.kolo-rot svg { display: block; width: 100%; height: 100%; }
+.kolo-rot text { fill: #fff; stroke: none; font-family: var(--font); font-weight: 600; letter-spacing: 0; dominant-baseline: central; }
+.kolo-ptr { position: absolute; top: 50%; right: -14px; width: 30px; height: 26px; transform: translateY(-50%); background: var(--ink); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.kolo-hub { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; left: 50%; top: 50%; width: 21%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--tile); color: var(--ink); font-size: clamp(13px, 3.6vw, 16px); font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(0, 0, 0, .16), 0 6px 18px -6px rgba(0, 0, 0, .5); transition: transform .15s var(--ease-out); }
+.kolo-hub:not(:disabled):hover { transform: translate(-50%, -50%) scale(1.05); }
+.kolo-hub:not(:disabled):active { transform: translate(-50%, -50%) scale(.96); transition-duration: .06s; }
+.kolo-hub:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.kolo-hub:disabled { cursor: default; color: var(--ink-2); }
+.kolo-now { min-height: 1.47em; font-weight: 600; text-align: center; text-wrap: balance; }
+.kolo-r { min-width: 0; min-height: 250px; background: var(--tile); border-radius: 24px; padding: clamp(20px, 4vw, 30px); box-shadow: var(--card-edge), var(--card-sh); display: flex; flex-direction: column; gap: 14px; }
+.kolo-t { overflow-wrap: anywhere; }
+.kolo-ta { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; letter-spacing: -.01em; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; min-height: 120px; }
+.kolo-ta:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.kolo-ans { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; outline: none; }
+.kolo-ans > div, .kolo-ans > p { align-self: stretch; }
+.kolo-r .kd-def { background: var(--bg-alt); box-shadow: inset 4px 0 0 var(--blue); }
+.kolo-x { font-size: 16px; line-height: 1.55; }
+.kolo-how, .kolo-steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.kolo-how { color: var(--ink-2); }
+.kolo-steps { font-size: 15px; line-height: 1.5; }
+.kolo-btns { gap: 10px 12px; }
+.kolo-wait { margin: auto; }
+.kolo-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 48px 12px; }
+.kz { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; counter-reset: kz; }
+.kz li { counter-increment: kz; display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.kz li:last-child { border-bottom: 1px solid var(--line); }
+.kz-q { display: flex; flex-direction: column; }
+.kz-q b::before { content: counter(kz) " · "; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.kz-q small { font-size: 14px; color: var(--ink-2); }
+.kz-a { display: flex; flex-wrap: wrap; gap: 8px; }
+.kz-a .needref { white-space: normal; padding-block: 6px; line-height: 1.3; }
+@media (max-width: 860px) { .kolo { grid-template-columns: minmax(0, 1fr); } .kolo-l { position: static; } .kolo-w { max-width: 400px; } }
+@media (max-width: 560px) { .kz li { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .kolo-rot { transition: none; } .kolo-hub { transition: none; } }
+/* klávesové zkratky u tlačítek jen tam, kde je klávesnice pravděpodobná */
+@media (hover: none) { .pill kbd { display: none; } }
+
+/* =================== plynulé okraje a rozestupy (2026-12-22) ===================
+   Okraje pásů, mezery mezi bloky a vnitřní okraje karet rostou plynule se šířkou okna (clamp),
+   místo skoku na 734 px. Jedna sada proměnných pro celý web; lišty nahoře drží stejný levý okraj jako obsah. */
+:root {
+  --sp-side: clamp(16px, 3.2vw, 32px);
+  --sp-band: clamp(44px, 7vw, 84px);
+  --sp-band-tight: clamp(28px, 4.4vw, 44px);
+  --sp-gap: clamp(18px, 2.2vw, 24px);
+  --sp-card: clamp(18px, 2.4vw, 26px);
+  --sp-l: max(var(--sp-side), env(safe-area-inset-left, 0px));
+  --sp-r: max(var(--sp-side), env(safe-area-inset-right, 0px));
+}
+body { font-size: clamp(16px, 15.3px + .18vw, 17px); }
+.band { padding-block: var(--sp-band); padding-left: var(--sp-l); padding-right: var(--sp-r); }
+.band.tight { padding-block: var(--sp-band-tight); }
+.band.pp-head { padding-block: var(--sp-band-tight) clamp(20px, 3vw, 28px); }
+.band.kolo-band { padding-top: var(--sp-band-tight); }
+.inner { gap: var(--sp-gap); }
+.card { padding: var(--sp-card) calc(var(--sp-card) + 2px); }
+.gnav-in, .testbar, .pbar, .endslot { padding-left: var(--sp-l); padding-right: var(--sp-r); }
+.ctas { gap: clamp(10px, 1.6vw, 14px) clamp(12px, 2vw, 22px); }
+.tile { padding: clamp(26px, 4vw, 40px) clamp(22px, 3.4vw, 36px); }
+.step3 { padding: clamp(20px, 2.8vw, 28px); }
+.oral-fmt .step3 { padding: clamp(16px, 2.2vw, 22px); }
+@media print { .band { padding-block: 10px; } }
 
 </style>
 
@@ -6439,7 +6513,8 @@ function viewProofs() {
   return band('dark', R`<span class="eyebrow">Ústní zkouška</span><h1 class="display"><span class="grad">Důkazy</span></h1>
 <p class="sub">Všech ${PROOFS.length} vět z přednášky, ${PROOF_TOTAL} z nich s důkazem. Každý má stejnou stavbu.</p>
 <div class="progress" style="max-width:520px;width:100%"><div class="meter"><i style="width:${100 * kc / PROOF_TOTAL}%"></i></div><span class="muted small">Umíš ${kc} z ${PROOF_TOTAL} důkazů</span></div>
-<div class="ctas"><button class="pill" data-act="randproof">Zkoušej mě z náhodné věty</button>${lp ? `<button class="pill ghost" data-ref="${lp.id}">Pokračovat: ${/\d/.test(lp.no) ? lp.no : lp.name}</button>` : ''}${pdfBtn('dukazy', 'Stáhnout důkazy')}</div>`, 'center')
+<div class="ctas"><button class="pill" data-act="randproof">Zkoušej mě z náhodné věty</button><button class="pill ghost" data-go="ustni-kolo" data-kolopre="L">Losovací kolo</button>${lp ? `<button class="pill ghost" data-ref="${lp.id}">Pokračovat: ${/\d/.test(lp.no) ? lp.no : lp.name}</button>` : ''}</div>
+<div class="ctas pdf-row">${pdfBtn('dukazy', 'Stáhnout důkazy', 'pill sm ghost')}</div>`, 'center')
     + band('alt', R`
 <ol class="plearn" aria-label="Jak se učit důkaz">
  <li><b>Znění</b><span>Co přesně věta tvrdí a za jakých předpokladů.</span></li>
@@ -7037,7 +7112,6 @@ function kdCard(kind, it, i, known) {
 
 function viewKDList(kind) {
   const K = KD[kind], known = kdKnown(kind), n = K.list.length, k = Object.keys(known).length;
-  const other = kind === 'pojmy' ? ['definice', 'Definice'] : ['pojmy', 'Klíčové pojmy'];
   let body;
   if (kind === 'pojmy') body = `<div class="kgrid">${K.list.map((it, i) => kdCard(kind, it, i, known)).join('')}</div>`;
   else { let i = 0; body = DEF_GROUPS.map(([g, items]) => `<section class="kgroup"><header class="row-h"><h2 class="h3">${g}</h2><span class="muted small">${items.filter(it => known[it.id]).length} / ${items.length} umím</span></header><div class="kgrid">${items.map(it => kdCard(kind, it, i++, known)).join('')}</div></section>`).join(''); }
@@ -7047,7 +7121,8 @@ function viewKDList(kind) {
   return band('tight', R`<span class="eyebrow">Ústní zkouška · ${kind === 'pojmy' ? 'otázka 1' : 'otázka 2'}</span><h1 class="h1">${K.title}</h1>
 <p class="sub">${sub}</p>
 <div class="kprog"><div class="meter"><i id="kdMeter" style="width:${100 * k / n}%"></i></div><span class="muted small" id="kdCount">Umíš ${k} z ${n}</span></div>
-<div class="ctas"><button class="pill" data-go="ustni-karticky-${kind}">Procvičit kartičkami</button><button class="pill ghost" data-go="ustni-${other[0]}">${other[1]}</button>${pdfBtn(kind === 'pojmy' ? 'pojmy' : 'definice', 'Stáhnout celé')}${kind === 'pojmy' ? '' : pdfBtn('seznam', 'Jen znění na tisk')}</div>`, 'center')
+<div class="ctas"><button class="pill" data-go="ustni-karticky-${kind}">Procvičit kartičkami</button><button class="pill ghost" data-go="ustni-kolo" data-kolopre="${kind}">Losovací kolo</button></div>
+<div class="ctas pdf-row">${pdfBtn(kind === 'pojmy' ? 'pojmy' : 'definice', 'Stáhnout celé', 'pill sm ghost')}${kind === 'pojmy' ? '' : pdfBtn('seznam', 'Jen znění na tisk', 'pill sm ghost')}</div>`, 'center')
     + band('alt', R`<div class="ktools"><input class="search" id="kq" type="search" placeholder="Hledat: ${kind === 'pojmy' ? 'spojitost, derivace…' : 'bijekce, arcsin, asymptota…'}" aria-label="Hledat"><span class="muted small">Zaškrtnutím ✓ si označ, co umíš.</span></div>
 ${body}<p class="muted small" id="kqNone" hidden>Nic nenalezeno.</p>
 <p class="muted small kfoot">Definice podle poznámek k přednášce (T. Bárta). Vysvětlení, příklady a otázky jsou sepsané vlastními slovy jako příprava.</p>`, 'narrow');
@@ -7114,6 +7189,236 @@ ${oralTile('dukazy', 'Otázky 3 a 4 · 13 + 23 b.', 'Důkazy', `${REQ.L.length} 
 ${oralTile('ustni-pojmy', 'Otázka 1 · neznalost = F', 'Klíčové pojmy', '14 pojmů: definice, vysvětlení, příklady a doplňující otázky.', kdCount('pojmy'), KEYS.length, 'umíš')}
 ${oralTile('ustni-definice', 'Otázka 2 · 14 b.', 'Definice', '45 definic s vysvětlením, příkladem a protipříkladem.', kdCount('definice'), DEFS.length, 'umíš')}
 </div>`;
+}
+
+/* ---------- Ústní: losovací kolo ----------
+   Na kole jsou klíčové pojmy, definice nebo věty. Roztočíš, padne jedna položka, napíšeš ji zpaměti
+   a porovnáš se správným zněním. „Celé zadání“ vylosuje otázky 1–4 naráz jako u zkoušky.
+   Stav kola je v KOLO (jen v paměti), volba zdroje a filtru v úložišti 'kolo', vylosované zadání v 'koloSet'. */
+const KOLO_SRC = {
+  pojmy: ['Klíčové pojmy', 'Klíčový pojem'],
+  definice: ['Definice', 'Definice'],
+  L: ['Lehčí důkazy', 'Věta s lehčím důkazem'],
+  T: ['Těžší důkazy', 'Věta s obtížnějším důkazem']
+};
+const KOLO_MS = 4200; /* stejná doba jako transition u .kolo-rot */
+const KOLO = { ready: false, src: 'pojmy', only: false, rot: 0, tok: 0, spinning: false, pick: null, shown: false, note: '' };
+function koloInit() {
+  if (KOLO.ready) return;
+  const s = store.get('kolo', {}) || {};
+  if (KOLO_SRC[s.src]) KOLO.src = s.src;
+  KOLO.only = !!s.only; KOLO.ready = true;
+}
+const koloSave = () => store.set('kolo', { src: KOLO.src, only: KOLO.only });
+const koloPlain = s => String(s).replace(/<[^>]+>/g, '');
+function koloAll(src) {
+  if (src === 'pojmy' || src === 'definice') return KD[src].list.map(it => ({ kind: src, id: it.id, t: it.t }));
+  return REQ[src].map(proofById).filter(Boolean).map(p => ({ kind: 'dukaz', id: p.id, t: p.name, no: p.no }));
+}
+function koloItems() {
+  const all = koloAll(KOLO.src);
+  if (!KOLO.only) return all;
+  const kd = { pojmy: kdKnown('pojmy'), definice: kdKnown('definice') }, kn = knownSet();
+  return all.filter(it => it.kind === 'dukaz' ? !kn[it.id] : !kd[it.kind][it.id]);
+}
+const koloName = it => it.kind === 'dukaz' ? `${it.no} · ${it.t}` : it.t;
+
+/* --- kreslení kola: výseč i má úhel [i·a, (i+1)·a] od osy x po směru hodin, ručička je vpravo (úhel 0) --- */
+const KOLO_COL = ['#0071e3', '#6741d9', '#b64400', '#3f4250'];
+function koloLines(t, max, two) {
+  t = koloPlain(t);
+  const cut = s => s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s;
+  if (t.length <= max || !two) return [cut(t)];
+  const w = t.split(' '); let a = w.shift();
+  while (w.length && (a + ' ' + w[0]).length <= max) a += ' ' + w.shift();
+  return w.length ? [cut(a), cut(w.join(' '))] : [cut(a)];
+}
+function koloSVG(items) {
+  const n = items.length, R = 196, a = 360 / n, rad = d => d * Math.PI / 180;
+  const pt = d => `${(R * Math.cos(rad(d))).toFixed(2)} ${(R * Math.sin(rad(d))).toFixed(2)}`;
+  const k = n % 4 === 1 ? 3 : 4; /* sousední výseče (ani první s poslední) nemají stejnou barvu */
+  const col = i => KOLO_COL[n > 1 && i === n - 1 && i % k === 0 ? 1 : i % k];
+  const two = n <= 20;
+  const fs = two ? Math.min(n <= 8 ? 14 : 11.5, 2 * Math.PI * 70 / n / 2.4) : Math.min(10, 2 * Math.PI * 80 / n / 1.25);
+  const max = Math.floor(126 / (fs * .56));
+  const seg = items.map((it, i) => {
+    const shape = n === 1 ? `<circle r="${R}" fill="${col(0)}"/>` : `<path d="M0 0L${pt(i * a)}A${R} ${R} 0 0 1 ${pt((i + 1) * a)}Z" fill="${col(i)}"/>`;
+    const lines = koloLines(it.t, max, two);
+    const txt = lines.map((l, j) => `<text x="178" y="${((j - (lines.length - 1) / 2) * fs * 1.16).toFixed(2)}" text-anchor="end" font-size="${fs.toFixed(2)}">${esc(l)}</text>`).join('');
+    return `${shape}<g transform="rotate(${(n === 1 ? 0 : (i + .5) * a).toFixed(3)})">${txt}</g>`;
+  }).join('');
+  return `<svg viewBox="-200 -200 400 400" aria-hidden="true" focusable="false"><g stroke="#fff" stroke-opacity=".3" stroke-width="1">${seg}</g></svg>`;
+}
+/* která výseč je pod ručičkou při natočení rot (stupně po směru hodin) */
+const koloAt = (rot, n) => Math.floor((((-rot) % 360 + 360) % 360) / (360 / n)) % n;
+/* cílové natočení: aspoň 5 otáček od současného a ručička uvnitř výseče w (f = poloha ve výseči 0–1) */
+function koloTarget(cur, n, w, f) {
+  const a = 360 / n, want = ((-(w + f) * a) % 360 + 360) % 360, base = cur + 1800;
+  return base + ((want - base) % 360 + 360) % 360;
+}
+
+/* --- panel vpravo: návod, čekání, vylosovaná položka, správné znění --- */
+function koloAnswer(it) {
+  if (it.kind === 'dukaz') {
+    const p = proofById(it.id), heads = (p.steps || []).map(s => s.h).filter(Boolean);
+    return `<div class="kd-def"><span class="lbl">Znění</span>${p.stmt}</div>
+${p.idea ? `<p class="kolo-x"><b>Hlavní myšlenka:</b> ${p.idea}</p>` : ''}
+${heads.length ? `<div><span class="lbl">Kostra důkazu</span><ol class="kolo-steps">${heads.map(h => `<li>${h}</li>`).join('')}</ol></div>` : ''}
+<button class="more" data-ref="${p.id}">Celý důkaz krok za krokem</button>`;
+  }
+  const d = kdItem(it.kind, it.id);
+  return `<div class="kd-def"><span class="lbl">Správné znění</span>${d.def}</div>
+<p class="kd-pit"><b>Pozor:</b> ${d.pit}</p>
+<button class="more" data-go="ustni-${it.kind}-${d.id}">Vysvětlení a příklady</button>`;
+}
+function koloResultHTML() {
+  if (KOLO.spinning) return '<p class="muted kolo-wait">Kolo se točí…</p>';
+  const it = KOLO.pick;
+  if (!it) return `<h2 class="h3">Jak to funguje</h2>
+<ol class="kolo-how"><li>Roztoč kolo. Padne ti jeden pojem, definice nebo věta.</li><li>Napiš odpověď zpaměti, stejně jako u zkoušky.</li><li>Ukaž si správné znění a porovnej.</li></ol>`;
+  const isP = it.kind === 'dukaz', p = isP && proofById(it.id);
+  const eb = isP ? `${KOLO_SRC[reqOf(p)] ? KOLO_SRC[reqOf(p)][1] : 'Věta'} · ${p.no}` : it.kind === 'pojmy' ? 'Klíčový pojem' : `Definice · ${kdItem(it.kind, it.id).g}`;
+  return `<span class="eyebrow">${eb}</span><h2 class="h2 kolo-t">${it.t}</h2>
+<p class="muted">${isP ? 'Napiš znění věty a hlavní kroky důkazu.' : 'Napiš přesné znění definice.'} Na papír, nebo sem:</p>
+<textarea class="kolo-ta" id="koloNote" rows="5" placeholder="Tvoje odpověď (nikam se neukládá)" aria-label="Tvoje odpověď">${esc(KOLO.note)}</textarea>
+${KOLO.shown ? `<div class="kolo-ans" id="koloAns" tabindex="-1">${koloAnswer(it)}</div>
+<div class="ctas kolo-btns"><button class="pill" data-kolo="yes">Umím, točit dál</button><button class="pill ghost" data-kolo="no">Ještě ne, točit dál</button></div>`
+    : `<div class="ctas kolo-btns"><button class="pill" data-kolo="show">Ukázat správné znění</button><button class="pill ghost" data-kolo="spin">Točit znovu</button></div>`}`;
+}
+function koloPaintResult(reveal) {
+  const box = document.getElementById('koloRes'); if (!box) return;
+  box.innerHTML = koloResultHTML(); typeset(box);
+  document.querySelectorAll('[data-kolo="spin"]').forEach(b => { b.disabled = KOLO.spinning; });
+  const now = document.getElementById('koloNow'); if (now && KOLO.pick) now.textContent = koloName(KOLO.pick);
+  if (reveal) { const r = box.getBoundingClientRect(); if (r.top > window.innerHeight * .72) revealEl(box); }
+}
+
+/* --- točení --- */
+function koloTick(tok, items) {
+  if (KOLO.tok !== tok || !KOLO.spinning) return;
+  const el = document.getElementById('koloRot'), now = document.getElementById('koloNow');
+  if (!el || !now) return;
+  const m = getComputedStyle(el).transform.match(/matrix\(([^)]+)\)/);
+  if (m) { const [a, b] = m[1].split(',').map(Number), it = items[koloAt(Math.atan2(b, a) * 180 / Math.PI, items.length)]; if (it && now.dataset.id !== it.id) { now.dataset.id = it.id; now.textContent = koloName(it); } }
+  requestAnimationFrame(() => koloTick(tok, items));
+}
+function koloSpin() {
+  if (KOLO.spinning) return;
+  const items = koloItems(), el = document.getElementById('koloRot');
+  if (!items.length || !el) return;
+  const w = Math.floor(Math.random() * items.length), tok = ++KOLO.tok;
+  KOLO.rot = koloTarget(KOLO.rot, items.length, w, .18 + Math.random() * .64);
+  KOLO.spinning = true; KOLO.pick = null; KOLO.shown = false; KOLO.note = '';
+  koloPaintResult();
+  const done = () => { if (KOLO.tok !== tok || !KOLO.spinning) return; KOLO.spinning = false; KOLO.pick = items[w]; koloPaintResult(true); };
+  el.style.transform = `rotate(${KOLO.rot}deg)`;
+  if (reduceMotion()) { done(); return; }
+  el.addEventListener('transitionend', done, { once: true });
+  setTimeout(done, KOLO_MS + 300); /* pojistka: panel na pozadí přechod nedokončí */
+  requestAnimationFrame(() => koloTick(tok, items));
+}
+function koloStop() { KOLO.tok++; KOLO.spinning = false; }
+function koloRerender(focusSel) {
+  const y = window.scrollY; render(); window.scrollTo({ top: y });
+  if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+}
+function koloMark(it, val) {
+  if (it.kind === 'dukaz') { const k = knownSet(); k[it.id] = val; store.set('known', k); }
+  else kdSet(it.kind, it.id, val);
+}
+
+/* --- celé zadání: otázky 1–4 jako u zkoušky --- */
+function koloDraw() {
+  const pick = a => a[Math.floor(Math.random() * a.length)], ok = id => !!proofById(id);
+  const d1 = pick(DEFS).id, d2 = pick(DEFS.filter(x => x.id !== d1)).id;
+  const l = pick(REQ.L.filter(ok)), t = pick(REQ.T.filter(ok));
+  const v = pick([...REQ.L, ...REQ.T, ...REQ.B].filter(id => ok(id) && id !== l && id !== t));
+  store.set('koloSet', { k: pick(KEYS).id, d: [d1, d2], v, l, t });
+}
+function koloSet() {
+  const s = store.get('koloSet', null);
+  if (!s || !Array.isArray(s.d)) return null;
+  const k = kdItem('pojmy', s.k), d = s.d.map(id => kdItem('definice', id)), v = proofById(s.v), l = proofById(s.l), t = proofById(s.t);
+  return k && d.length === 2 && d.every(Boolean) && v && l && t ? { k, d, v, l, t } : null; /* z úložiště jen ověřená id */
+}
+function koloSetHTML() {
+  const s = koloSet();
+  const kd = (kind, it) => `<button class="needref" data-go="ustni-${kind}-${it.id}">${it.t} ›</button>`;
+  const pf = p => `<button class="needref" data-ref="${p.id}">${p.no} · ${p.name} ›</button>`;
+  const row = (q, pts, a) => `<li><span class="kz-q"><b>${q}</b><small>${pts}</small></span><span class="kz-a">${a}</span></li>`;
+  return `<h2 class="h2">Celé zadání nanečisto</h2>
+<p class="muted">U zkoušky si vylosuješ všechny otázky najednou a máš 40 minut na písemnou přípravu bez pomůcek. Tady dostaneš stejně složenou sadu.</p>
+${s ? `<ol class="kz">
+${row('Klíčový pojem', 'bez bodů, neznalost = F', kd('pojmy', s.k))}
+${row('Dvě definice a znění věty', '14 bodů', kd('definice', s.d[0]) + kd('definice', s.d[1]) + pf(s.v))}
+${row('Věta s lehčím důkazem', '13 bodů', pf(s.l))}
+${row('Věta s obtížnějším důkazem', '23 bodů', pf(s.t))}
+</ol>
+<p class="muted small">Odpovědi piš na papír a správné znění si otevři až po 40 minutách. Bonusová úloha se losuje zvlášť.</p>` : ''}
+<div class="ctas"><button class="pill${s ? ' ghost' : ''}" data-kolo="draw">${s ? 'Vylosovat jiné zadání' : 'Vylosovat zadání'}</button></div>`;
+}
+
+function viewKolo() {
+  koloInit();
+  if (!KOLO.spinning) KOLO.rot = ((KOLO.rot % 360) + 360) % 360;
+  const items = koloItems(), all = koloAll(KOLO.src).length;
+  const chips = Object.entries(KOLO_SRC).map(([k, [l]]) => `<button class="chip" data-kolosrc="${k}" aria-pressed="${KOLO.src === k}">${l} (${koloAll(k).length})</button>`).join('');
+  const left = items.length ? `<div class="kolo-w"><div class="kolo-rot" id="koloRot" style="transform:rotate(${KOLO.rot}deg)">${koloSVG(items)}</div><span class="kolo-ptr" aria-hidden="true"></span><button type="button" class="kolo-hub" data-kolo="spin" aria-label="Roztočit kolo"${KOLO.spinning ? ' disabled' : ''}>Točit</button></div>
+<p class="kolo-now" id="koloNow" aria-hidden="true">${KOLO.pick ? koloName(KOLO.pick) : `Na kole: ${items.length}${items.length < all ? ` z ${all}` : ''}`}</p>
+<button type="button" class="pill kolo-go" data-kolo="spin"${KOLO.spinning ? ' disabled' : ''}>Roztočit kolo <kbd>mezerník</kbd></button>`
+    : `<div class="kolo-empty"><h2 class="h3">Tohle kolo už umíš celé</h2><p class="muted">Všech ${all} položek máš označených jako „umím“.</p><button class="pill" data-kolo="all">Točit ze všech</button></div>`;
+  return band('alt kolo-band', `<header class="kolo-head"><span class="eyebrow">Ústní zkouška</span><h1 class="h2">Losovací kolo</h1>
+<p class="muted">Roztoč kolo, napiš zpaměti, co padlo, a porovnej se správným zněním.</p></header>
+<div class="kolo-set"><div class="chips" role="group" aria-label="Co je na kole">${chips}</div><button class="chip" data-kolo="only" aria-pressed="${KOLO.only}">Jen co ještě neumím</button></div>
+<div class="kolo"><div class="kolo-l">${left}</div><div class="kolo-r" id="koloRes" aria-live="polite">${koloResultHTML()}</div></div>`)
+    + band('', koloSetHTML(), 'narrow');
+}
+
+/* --- ovládání (posluchače běží před těmi z app.js; data-go zpracuje app.js) --- */
+document.addEventListener('click', e => {
+  const pre = e.target.closest('[data-kolopre]');
+  if (pre) { koloInit(); const s = pre.dataset.kolopre; if (KOLO_SRC[s] && s !== KOLO.src) { koloStop(); KOLO.src = s; KOLO.pick = null; KOLO.shown = false; KOLO.note = ''; koloSave(); } return; }
+  const sc = e.target.closest('[data-kolosrc]');
+  if (sc) { const s = sc.dataset.kolosrc; if (!KOLO_SRC[s]) return; koloStop(); KOLO.src = s; KOLO.pick = null; KOLO.shown = false; KOLO.note = ''; koloSave(); koloRerender(`[data-kolosrc="${s}"]`); return; }
+  const b = e.target.closest('[data-kolo]'); if (!b) return;
+  const act = b.dataset.kolo;
+  if (act === 'spin') koloSpin();
+  else if (act === 'only' || act === 'all') { koloStop(); KOLO.only = act === 'only' ? !KOLO.only : false; KOLO.pick = null; KOLO.shown = false; KOLO.note = ''; koloSave(); koloRerender('[data-kolo="only"]'); }
+  else if (act === 'show' && KOLO.pick) { KOLO.shown = true; koloPaintResult(); const a = document.getElementById('koloAns'); if (a) { a.focus({ preventScroll: true }); const r = a.getBoundingClientRect(); if (r.top > window.innerHeight * .8) revealEl(a); } }
+  else if ((act === 'yes' || act === 'no') && KOLO.pick) {
+    const it = KOLO.pick; koloMark(it, act === 'yes');
+    toast(act === 'yes' ? `✓ ${it.t}: umím` : `${it.t}: zůstává mezi neumím`);
+    KOLO.pick = null; KOLO.shown = false; KOLO.note = '';
+    koloRerender(); /* kolo se překreslí: s filtrem „jen co neumím“ z něj položka zmizí */
+    const w = document.querySelector('.kolo-w');
+    if (w) { if (w.getBoundingClientRect().top < 56) revealEl(w); requestAnimationFrame(() => requestAnimationFrame(koloSpin)); }
+  }
+  else if (act === 'draw') { koloDraw(); koloRerender('[data-kolo="draw"]'); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'koloNote') KOLO.note = e.target.value.slice(0, 4000); });
+document.addEventListener('keydown', e => {
+  if (typeof state === 'undefined' || state.view !== 'ustni-kolo' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  if (e.target.closest && e.target.closest('input, textarea, select, button, a, summary, [contenteditable]')) return;
+  const ov = document.getElementById('srch'); if (ov && !ov.hidden) return;
+  e.preventDefault(); koloSpin();
+});
+
+/* kontrola pro selfTest: každý zdroj má položky, výseče sedí a cílové natočení trefí vylosovanou výseč */
+function koloSelfTest() {
+  const bad = [];
+  for (const src of Object.keys(KOLO_SRC)) {
+    const it = koloAll(src), svg = koloSVG(it);
+    if (!it.length) bad.push(src + ': prázdné');
+    if ((svg.match(/<path /g) || []).length !== it.length) bad.push(src + ': počet výsečí');
+    if (/NaN|undefined/.test(svg)) bad.push(src + ': NaN v kole');
+    for (let w = 0; w < it.length; w++) for (const f of [.18, .5, .82]) for (const cur of [0, 123.4, 359.9]) if (koloAt(koloTarget(cur, it.length, w, f), it.length) !== w) bad.push(`${src}: cíl ${w}`);
+  }
+  for (const n of [1, 2, 3, 5, 13, 14, 15, 30, 45]) {
+    const svg = koloSVG(Array.from({ length: n }, (_, i) => ({ id: 'x' + i, t: 'Položka ' + i }))), cols = [...svg.matchAll(/fill="(#[0-9a-f]+)"/g)].map(m => m[1]);
+    for (let i = 0; i < n && n > 1; i++) if (cols[i] === cols[(i + 1) % n]) bad.push(`barvy n=${n} i=${i}`);
+  }
+  return bad;
 }
 
 /* ---------- Tahák k tisku, Skutečné písemky, hledání přes celý web, „Co dál“ na úvodu ---------- */
@@ -7202,7 +7507,7 @@ function searchIndex() {
   Object.entries(PLABEL).forEach(([tk, l]) => { const [g, sl] = topicSec(tk); out.push({ k: 'Příklady', t: l, d: `${g.l} · ${sl}`, go: 'priklady-' + tk }); });
   [['pisemky-zk', 'Písemná zkouška', 'cvičné zkouškové písemky'], ['pisemky-p3', '3. zápočtová písemka', 'cvičné písemky'], ['pisemky-p2', '2. zápočtová písemka', 'cvičné písemky'],
    ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'známé limity, derivace, postupy'], ['pisemky-archiv', 'Skutečné písemky z minulosti', 'archivy a jak se liší'],
-   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
+   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
   out.forEach(o => { o.ft = fold(o.t); o.fd = fold(o.d); });
   return SEARCH_IDX = out;
 }
@@ -7417,7 +7722,8 @@ const NAV = [
     ['ustni', 'Přehled ústní zkoušky', 'Jak zkouška probíhá, body a ukázka otázky'],
     ['dukazy', 'Důkazy', `${PROOFS.length} vět krok za krokem · umíš ${knownCount()} z ${PROOF_TOTAL}`],
     ['ustni-pojmy', 'Klíčové pojmy', `14 pojmů, bez nich je F · umíš ${kdCount('pojmy')} z ${KEYS.length}`],
-    ['ustni-definice', 'Definice', `45 definic s příklady · umíš ${kdCount('definice')} z ${DEFS.length}`]] },
+    ['ustni-definice', 'Definice', `45 definic s příklady · umíš ${kdCount('definice')} z ${DEFS.length}`],
+    ['ustni-kolo', 'Losovací kolo', 'Náhodný pojem, definice nebo věta a celé zadání nanečisto']] },
   { id: 'priklady', l: 'Příklady', groups: true },
   { id: 'pisemky', l: 'Písemky', sub: () => [
     ['pisemky', 'Všechny písemky a výsledky', 'Přehled, průměry a grafy'],
@@ -7474,6 +7780,7 @@ function viewTitle(v) {
   if (v === 'domu') return null;
   const kd = v.match(KD_RE); if (kd) { const it = kd[2] && kdItem(kd[1], kd[2]); return it ? `${it.t} · ${KD[kd[1]].title}` : KD[kd[1]].title; }
   const kc = v.match(KC_RE); if (kc) return 'Kartičky · ' + KD[kc[1]].title;
+  if (v === 'ustni-kolo') return 'Losovací kolo';
   if (v.startsWith('priklady')) return 'Příklady · ' + (PLABEL[v.split('-')[1] || state.topic] || '');
   if (v === 'dukazy') return 'Důkazy';
   const pk = v.match(/^pisemky-(p2|p3|zk)$/); if (pk) return 'Písemky · ' + TESTDEF[pk[1]].title;
@@ -7550,7 +7857,7 @@ function examPanel() {
   const prep = `<div class="hp-rows">${row('pisemky-zk', 'Zkouškové písemky', doneCount('zk'), TESTDEF.zk.n, 'napsáno')}${row('dukazy', 'Důkazy', known, PROOF_TOTAL, 'umíš')}${row('ustni-pojmy', 'Klíčové pojmy', kp, KEYS.length, 'umíš')}${row('ustni-definice', 'Definice', kd, DEFS.length, 'umíš')}</div>
 ${zs.n ? `<p class="hp-stat">Průměr zkouškových písemek: <b>${fmt1(zs.avg)}</b> z 50 b. (na úspěch víc než 25)</p>` : ''}
 ${btns}
-<div class="hp-links"><button type="button" class="more" data-go="priklady-zk">Příklady ke zkoušce</button><button type="button" class="more" data-go="pisemky-tahak">Tahák</button><button type="button" class="more" data-go="ustni">Jak probíhá ústní</button></div>`;
+<div class="hp-links"><button type="button" class="more" data-go="priklady-zk">Příklady ke zkoušce</button><button type="button" class="more" data-go="pisemky-tahak">Tahák</button><button type="button" class="more" data-go="ustni-kolo">Losovací kolo</button><button type="button" class="more" data-go="ustni">Jak probíhá ústní</button></div>`;
   const top = what => `<div class="hp-top"><span class="hp-tag o">Zkouška</span><span class="hp-what">${what}</span></div>`;
   if (!ch || (ch !== '?' && daysTo(ch) < -1)) {
     const note = ch && ch !== '?' ? `Tvůj termín ${fmtS(dOf(ch))} už proběhl. Jestli jdeš znovu, vyber další.` : '';
@@ -7784,11 +8091,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
 /* ---------- Důkazy ---------- */
 /* ---------- Ústní ---------- */
 function viewOral() {
-  return band('', R`<span class="eyebrow">Ústní zkouška</span><h1 class="h1">Ústní zkouška</h1>
+  return band('', R`<span class="eyebrow">Zkouška · druhá část</span><h1 class="h1">Ústní zkouška</h1>
 <p class="sub">Vylosuješ si sadu otázek, 40 minut si odpovědi bez pomůcek písemně připravíš a pak je vysvětlíš zkoušejícímu. Potřebuješ víc než 25 z 50 bodů.</p>
-<div class="ctas"><a class="more" href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html" target="_blank" rel="noopener">Oficiální seznam požadavků</a></div>
-<p class="muted small pdf-lead">Všechno k ústní jako PDF na vytištění</p>
-<div class="ctas">${pdfBtn('pojmy', 'Klíčové pojmy', 'pill sm ghost')}${pdfBtn('definice', 'Definice', 'pill sm ghost')}${pdfBtn('dukazy', 'Důkazy', 'pill sm ghost')}</div>`, 'center')
+<div class="ctas"><button class="pill" data-go="ustni-kolo">Losovací kolo</button><a class="more" href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html" target="_blank" rel="noopener">Oficiální seznam požadavků</a></div>
+<p class="muted small pdf-lead">PDF na vytištění</p>
+<div class="ctas pdf-row">${pdfBtn('pojmy', 'Klíčové pojmy', 'pill sm ghost')}${pdfBtn('definice', 'Definice', 'pill sm ghost')}${pdfBtn('dukazy', 'Důkazy', 'pill sm ghost')}</div>`, 'center')
   + band('alt', oralTiles())
   + band('dark', R`<h2 class="h1">Jak vypadá zadání</h2>
 <p class="sub">Body jsou podle přednášejícího orientační. Důkaz smíš vést jakkoli, pokud je správný a používá jen věty dokázané nebo zformulované na přednášce dřív.</p>
@@ -7837,6 +8144,7 @@ function render() {
   else if (v === 'dukazy') html = viewProofs();
   else if (PROOF_RE.test(v) && proofById(v.match(PROOF_RE)[1])) html = viewProof(proofById(v.match(PROOF_RE)[1]));
   else if (v === 'ustni') html = viewOral();
+  else if (v === 'ustni-kolo') html = viewKolo();
   else if (KD_RE.test(v)) { const m = v.match(KD_RE), it = m[2] && kdItem(m[1], m[2]); html = it ? viewKDItem(m[1], it) : viewKDList(m[1]); }
   else if (KC_RE.test(v)) html = viewKDCards(v.match(KC_RE)[1]);
   else if (v === 'nahodna') html = viewTest(state.randomKind, 0, state.randomSeed ?? (state.randomSeed = Math.floor(Math.random() * 1e9)));
@@ -8114,6 +8422,7 @@ window.selfTest = function (seeds = 60) {
     else ok = Math.abs(got - exp) <= 2e-2 * Math.max(1, Math.abs(exp));
     if (!ok || !p.sol) bad.push({ id, s, exp, got, sol: !!p.sol });
   }
+  for (const k of koloSelfTest()) bad.push({ id: 'kolo', k });
   return { checked: Object.keys(FAM).length * seeds, bad: bad.slice(0, 20), nBad: bad.length };
 };
 
