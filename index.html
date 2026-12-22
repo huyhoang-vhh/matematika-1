@@ -1293,6 +1293,20 @@ body { font-size: clamp(16px, 15.3px + .18vw, 17px); }
 .oral-fmt .step3 { padding: clamp(16px, 2.2vw, 22px); }
 @media print { .band { padding-block: 10px; } }
 
+/* --- dokumenty k vytisknutí (2026-12-22) --- */
+.tisk-g { display: flex; flex-direction: column; gap: 8px; }
+.tisk-g + .tisk-g { margin-top: clamp(14px, 2.4vw, 24px); }
+.tisk-l { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; }
+.tisk-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.tisk-l li:last-child { border-bottom: 1px solid var(--line); }
+.tisk-t { display: flex; flex-direction: column; gap: 2px; }
+.tisk-t b { font-size: 17px; letter-spacing: -.01em; }
+.tisk-t small { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 560px) { .tisk-l li { grid-template-columns: minmax(0, 1fr); } .tisk-a { justify-self: start; } }
+/* tablet: sedm položek menu se musí vejít vedle hledání a přepínače vzhledu */
+@media (min-width: 735px) and (max-width: 920px) { .gnav-in { gap: 2px; } .gnav .nv-b { padding: 0 8px; gap: 4px; } .gnav .brand { margin-right: 2px; padding-right: 6px; } }
+@media (min-width: 735px) and (max-width: 800px) { .gnav .nv-b { padding: 0 6px; font-size: 13px; } .gnav .brand { gap: 8px; padding-right: 2px; } }
+
 </style>
 
 <header class="gnav"><div class="gnav-in">
@@ -6404,7 +6418,7 @@ function vidSec(p) {
 }
 
 /* generuje pdf-src/vyrobit-pdf.sh, needitovat ručně */
-const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 32 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 77 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 } };
+const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 32 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 77 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 6 } };
 
 /* ---------- PDF ke stažení (ústní zkouška) ---------- */
 /* Soubory vyrábí pdf-src/vyrobit-pdf.sh do pdf/. Na běžném webu je to obyčejný odkaz ke stažení,
@@ -6429,6 +6443,23 @@ document.addEventListener('click', async e => {
     if (!err || err.code !== 'declined') toast('Stažení se tady nepovedlo. Stejné PDF je i na huyhoang-vhh.github.io/matematika-1', 'warn');
   } finally { delete a.dataset.busy; a.removeAttribute('aria-busy'); }
 });
+
+/* ---------- stránka „Dokumenty k vytisknutí“ (#tisk) ---------- */
+function viewTisk() {
+  const nV = PROOFS.filter(p => reqOf(p) !== 'X').length;
+  const row = (t, d, btn) => `<li><span class="tisk-t"><b>${t}</b><small>${d}</small></span><span class="tisk-a">${btn}</span></li>`;
+  const pdf = (k, t, d) => PDF_INFO[k] ? row(t, d, pdfBtn(k, 'Stáhnout', 'pill sm ghost')) : '';
+  return band('', `<span class="eyebrow">Ke stažení</span><h1 class="h1">Dokumenty k vytisknutí</h1>
+<p class="sub">Všechna PDF k ústní zkoušce a tahák na písemnou na jednom místě.</p>`, 'center')
+    + band('alt', `<section class="tisk-g"><h2 class="h3">Jen znění · na černobílý tisk</h2>
+<p class="muted">Vlevo název, vpravo přesné znění a čtvereček na odškrtnutí. Bez barev, ať to vytiskne každá tiskárna.</p>
+<ul class="tisk-l">${pdf('seznam', 'Definice · jen znění', `Všech ${DEFS.length} definic z požadavků pod sebou.`)}${pdf('vety', 'Věty · jen znění', `Všech ${nV} vět z požadavků pod sebou. U každé je napsáno, jestli se dokazuje.`)}</ul></section>
+<section class="tisk-g"><h2 class="h3">S vysvětlením</h2>
+<p class="muted">Delší dokumenty na učení: znění, vysvětlení vlastními slovy, příklady a obrázky.</p>
+<ul class="tisk-l">${pdf('pojmy', 'Klíčové pojmy', `${KEYS.length} pojmů k otázce 1. Kdo je neumí, končí s F.`)}${pdf('definice', 'Definice', `${DEFS.length} definic s příkladem a protipříkladem.`)}${pdf('dukazy', 'Důkazy', `${nV} vět: znění, hlavní myšlenka a důkaz krok za krokem.`)}</ul></section>
+<section class="tisk-g"><h2 class="h3">Písemná zkouška</h2>
+<ul class="tisk-l">${row('Tahák na písemnou zkoušku', 'Známé limity, derivace a postupy. Tiskne se přímo z prohlížeče.', '<button type="button" class="pill sm ghost" data-go="pisemky-tahak">Otevřít tahák</button>')}</ul></section>`, 'narrow');
+}
 
 /* ---------- Důkazy: osnova + samostatná stránka každého důkazu ----------
    Data (dk1–dk4.js): stmt, plain, method [..], idea, need [{t, ref}], goal,
@@ -6516,7 +6547,7 @@ function viewProofs() {
 <p class="sub">Všech ${PROOFS.length} vět z přednášky, ${PROOF_TOTAL} z nich s důkazem. Každý má stejnou stavbu.</p>
 <div class="progress" style="max-width:520px;width:100%"><div class="meter"><i style="width:${100 * kc / PROOF_TOTAL}%"></i></div><span class="muted small">Umíš ${kc} z ${PROOF_TOTAL} důkazů</span></div>
 <div class="ctas"><button class="pill" data-act="randproof">Zkoušej mě z náhodné věty</button><button class="pill ghost" data-go="ustni-kolo" data-kolopre="L">Losovací kolo</button>${lp ? `<button class="pill ghost" data-ref="${lp.id}">Pokračovat: ${/\d/.test(lp.no) ? lp.no : lp.name}</button>` : ''}</div>
-<div class="ctas pdf-row">${pdfBtn('dukazy', 'Stáhnout důkazy', 'pill sm ghost')}</div>`, 'center')
+<div class="ctas pdf-row">${pdfBtn('dukazy', 'Stáhnout důkazy', 'pill sm ghost')}${pdfBtn('vety', 'Jen znění vět na tisk', 'pill sm ghost')}</div>`, 'center')
     + band('alt', R`
 <ol class="plearn" aria-label="Jak se učit důkaz">
  <li><b>Znění</b><span>Co přesně věta tvrdí a za jakých předpokladů.</span></li>
@@ -7508,7 +7539,7 @@ function searchIndex() {
   Object.entries(PLABEL).forEach(([tk, l]) => { const [g, sl] = topicSec(tk); out.push({ k: 'Příklady', t: l, d: `${g.l} · ${sl}`, go: 'priklady-' + tk }); });
   [['pisemky-zk', 'Písemná zkouška', 'cvičné zkouškové písemky'], ['pisemky-p3', '3. zápočtová písemka', 'cvičné písemky'], ['pisemky-p2', '2. zápočtová písemka', 'cvičné písemky'],
    ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'známé limity, derivace, postupy'], ['pisemky-archiv', 'Skutečné písemky z minulosti', 'archivy a jak se liší'],
-   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
+   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto'], ['tisk', 'Dokumenty k vytisknutí', 'PDF ke stažení: definice, věty, klíčové pojmy, důkazy, tahák']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
   out.forEach(o => { o.ft = fold(o.t); o.fd = fold(o.d); });
   return SEARCH_IDX = out;
 }
@@ -7733,7 +7764,7 @@ const NAV = [
     ['pisemky-p2', '2. zápočtová písemka', `${TESTDEF.p2.n} písemek + ${TESTDEF.h2.n} extra těžkých · hotovo ${doneCount('p2') + doneCount('h2')}`],
     ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'Známé limity, derivace a postupy k tisku'],
     ['pisemky-archiv', 'Skutečné písemky z minulosti', 'Kde najdeš zadání a čím se liší od cvičných']] },
-  { id: 'teorie', l: 'Teorie' }, { id: 'terminy', l: 'Termíny' }
+  { id: 'teorie', l: 'Teorie' }, { id: 'terminy', l: 'Termíny' }, { id: 'tisk', l: 'K tisku' }
 ];
 const state = { view: 'domu', batch: store.get('batch', 0), randomSeed: null, randomKind: 'p2', topic: store.get('topic', 'odm'), pch: 'all', pq: '', quiz: store.get('quiz', false) };
 const $view = document.getElementById('view');
@@ -7782,6 +7813,7 @@ function viewTitle(v) {
   const kd = v.match(KD_RE); if (kd) { const it = kd[2] && kdItem(kd[1], kd[2]); return it ? `${it.t} · ${KD[kd[1]].title}` : KD[kd[1]].title; }
   const kc = v.match(KC_RE); if (kc) return 'Kartičky · ' + KD[kc[1]].title;
   if (v === 'ustni-kolo') return 'Losovací kolo';
+  if (v === 'tisk') return 'Dokumenty k vytisknutí';
   if (v.startsWith('priklady')) return 'Příklady · ' + (PLABEL[v.split('-')[1] || state.topic] || '');
   if (v === 'dukazy') return 'Důkazy';
   const pk = v.match(/^pisemky-(p2|p3|zk)$/); if (pk) return 'Písemky · ' + TESTDEF[pk[1]].title;
@@ -8096,7 +8128,7 @@ function viewOral() {
 <p class="sub">Vylosuješ si sadu otázek, 40 minut si odpovědi bez pomůcek písemně připravíš a pak je vysvětlíš zkoušejícímu. Potřebuješ víc než 25 z 50 bodů.</p>
 <div class="ctas"><button class="pill" data-go="ustni-kolo">Losovací kolo</button><a class="more" href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html" target="_blank" rel="noopener">Oficiální seznam požadavků</a></div>
 <p class="muted small pdf-lead">PDF na vytištění</p>
-<div class="ctas pdf-row">${pdfBtn('pojmy', 'Klíčové pojmy', 'pill sm ghost')}${pdfBtn('definice', 'Definice', 'pill sm ghost')}${pdfBtn('dukazy', 'Důkazy', 'pill sm ghost')}</div>`, 'center')
+<div class="ctas pdf-row">${pdfBtn('pojmy', 'Klíčové pojmy', 'pill sm ghost')}${pdfBtn('definice', 'Definice', 'pill sm ghost')}${pdfBtn('dukazy', 'Důkazy', 'pill sm ghost')}<button type="button" class="pill sm ghost" data-go="tisk">Všechny dokumenty</button></div>`, 'center')
   + band('alt', oralTiles())
   + band('dark', R`<h2 class="h1">Jak vypadá zadání</h2>
 <p class="sub">Body jsou podle přednášejícího orientační. Důkaz smíš vést jakkoli, pokud je správný a používá jen věty dokázané nebo zformulované na přednášce dřív.</p>
@@ -8146,6 +8178,7 @@ function render() {
   else if (PROOF_RE.test(v) && proofById(v.match(PROOF_RE)[1])) html = viewProof(proofById(v.match(PROOF_RE)[1]));
   else if (v === 'ustni') html = viewOral();
   else if (v === 'ustni-kolo') html = viewKolo();
+  else if (v === 'tisk') html = viewTisk();
   else if (KD_RE.test(v)) { const m = v.match(KD_RE), it = m[2] && kdItem(m[1], m[2]); html = it ? viewKDItem(m[1], it) : viewKDList(m[1]); }
   else if (KC_RE.test(v)) html = viewKDCards(v.match(KC_RE)[1]);
   else if (v === 'nahodna') html = viewTest(state.randomKind, 0, state.randomSeed ?? (state.randomSeed = Math.floor(Math.random() * 1e9)));
