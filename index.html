@@ -1132,13 +1132,73 @@ kbd { font: 600 11px var(--font); padding: 2px 6px; border-radius: 6px; backgrou
 .ns-txt b { font-size: 16px; }
 .ns-txt small { font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
 @media (max-width: 560px) { .nextstep { flex-wrap: wrap; } .nextstep .pill { width: 100%; } }
-.tk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.tk-box { background: var(--tile); border-radius: 16px; padding: 16px 18px; box-shadow: var(--card-edge), var(--card-sh); min-width: 0; font-size: 15px; line-height: 1.55; overflow-x: auto; }
-.tk-box p + p { margin-top: 6px; }
-.tk-h { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 8px; color: var(--link); }
-.tk-note { font-size: 13px; color: var(--ink-2); }
-.tk .steps { margin: 0; padding-left: 20px; }
-@media (max-width: 760px) { .tk { grid-template-columns: minmax(0, 1fr); } }
+/* --- tahák (tahak.js): jeden příklad = jeden pás; bez karet, řádky dělí jen tenké linky --- */
+.tk-nav { justify-content: center; margin-top: 6px; }
+.tk-nav .chip b { color: var(--link); margin-right: 6px; }
+.tk-band { padding-block: clamp(36px, 5vw, 60px); }
+.tk-sec { display: flex; flex-direction: column; gap: clamp(26px, 3.2vw, 36px); min-width: 0; }
+.tk-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.tk-no { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--btn, #0071e3); color: #fff; font-size: 24px; font-weight: 700; }
+.tk-hd h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.025em; }
+.tk-pts { font-size: 17px; color: var(--ink-2); }
+.tk-hd .more { margin-left: auto; min-height: 24px; }
+.tk-b { min-width: 0; }
+.tk-b > h3 { font-size: 21px; line-height: 1.2; letter-spacing: -.015em; margin-bottom: 12px; }
+.tk-b + .tk-n { margin-top: -14px; }
+.tk-n { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin-top: 12px; }
+.tk-n b { color: var(--ink); }
+.tk-post ol { list-style: none; margin: 0; padding: 0; counter-reset: tk; display: flex; flex-direction: column; gap: 10px; }
+.tk-post li { counter-increment: tk; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; font-size: 17px; line-height: 1.5; }
+.tk-post li::before { content: counter(tk); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: var(--link); box-shadow: inset 0 0 0 1px var(--line); font-variant-numeric: tabular-nums; }
+.tk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tk-grid li { background: var(--tile); padding: 12px 8px; min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 17px; text-align: center; min-width: 0; }
+.tk-grid small { font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.tk-rows { margin: 0; border-bottom: 1px solid var(--line); }
+.tk-rows > div { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.tk-rows > div.r3 { grid-template-columns: minmax(0, 210px) minmax(0, 280px) minmax(0, 1fr); }
+.tk-nw { white-space: nowrap; }
+.tk-rows.tk-kv > div { grid-template-columns: minmax(0, 104px) minmax(0, 1fr); gap: 6px 16px; padding: 10px 0; }
+.tk-kv dd + dd { grid-column: 2; }
+.tk-rows dt { font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; }
+.tk-kv dt { font-size: 15px; font-weight: 400; color: var(--ink-2); }
+.tk-rows dd { margin: 0; font-size: 17px; line-height: 1.6; min-width: 0; }
+.tk-f { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 4px; }
+.tk-f.tk-fs { gap: 10px 32px; }
+.tk-rows dd > .tk-f:not(:only-child) { margin: 6px 0; }
+.tk-pit ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.5; }
+.tk-pit > h3 { color: var(--new); }
+.tk-t { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tk-t th, .tk-t td { text-align: left; font-weight: 400; padding: 9px 12px 9px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.tk-t tr:last-child > * { border-bottom: 1px solid var(--line); }
+.tk-t thead th { font-size: 14px; color: var(--ink-2); border-top: 0; padding-top: 0; }
+.tk-t thead + tbody tr:first-child > * { border-top-color: var(--ink-2); }
+.tk-t tbody th { font-size: 16px; color: var(--ink); }
+.tk-t:not(.tk-zt) td:last-child { color: var(--ink-2); font-size: 15px; }
+.tk-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; align-items: start; }
+.tk-2 > div { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.tk-hod .tk-t:not(.tk-zt) :is(td, thead th), .tk-zt td { text-align: center; color: var(--ink); font-size: 16px; padding-right: 4px; }
+.tk-zt { margin-top: 12px; }
+.tk-zt td + td { border-left: 1px solid var(--line); }
+.tk-zt td { line-height: 1.5; padding-inline: 4px; }
+.tk-graf { display: block; width: 100%; max-width: 560px; height: auto; margin: 18px auto 0; }
+.tk-graf text { font-size: 12px; fill: var(--ink); }
+.tk-graf circle { fill: var(--link); }
+.tk-ga { stroke: var(--ink-2); stroke-width: 1; }
+.tk-gd { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.tk-gc { fill: none; stroke: var(--link); stroke-width: 2.4; stroke-linecap: round; }
+/* jen obrazovka: papír A4 je užší než 760 px a dostal by mobilní rozložení */
+@media screen and (max-width: 760px) {
+  .tk-graf text { font-size: 15px; }
+  .tk-rows > div, .tk-rows > div.r3 { grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
+  .tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tk-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tk-2 { grid-template-columns: minmax(0, 1fr); }
+  .tk-rows.tk-kv > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tk-kv dd + dd { grid-column: auto; }
+  .tk-hd h2 { flex: 1 1 calc(100% - 60px); }
+  .tk-pts { margin-left: 58px; }
+  .tk-zt td { font-size: 14px; }
+}
 .ar { display: flex; flex-direction: column; gap: 10px; }
 .ar-row { background: var(--tile); border-radius: 16px; padding: 16px 18px; box-shadow: var(--card-edge), var(--card-sh); }
 .ar-row h3 { margin-bottom: 6px; }
@@ -1152,11 +1212,10 @@ kbd { font: 600 11px var(--font); padding: 2px 6px; border-radius: 6px; backgrou
   .band { padding-block: 10px !important; background: #fff !important; }
   .band .sub { font-size: 14px; }
   .card { box-shadow: none !important; border: 1px solid #999; break-inside: avoid; min-height: 7cm; margin-bottom: 8px; }
-  .tk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .tk-box { box-shadow: none !important; border: 1px solid #999; break-inside: avoid; font-size: 11px; padding: 8px 10px; overflow: visible; }
-  .tk-h { font-size: 12px; margin-bottom: 4px; color: #000; }
   .grad { -webkit-text-fill-color: #000; color: #000; background: none; }
   .fx .rv { opacity: 1 !important; transform: none !important; }
+  /* MathJax obtahuje znaky tenkou linkou, na papíře by z ní bylo tučné písmo */
+  mjx-container[jax="SVG"] :is(path[data-c], use[data-c], g) { stroke-width: 0 !important; }
 }
 
 /* přepínač IES ▾ (ies-nav.js) */
@@ -1317,6 +1376,67 @@ body { font-size: clamp(16px, 15.3px + .18vw, 17px); }
 /* tablet: sedm položek menu se musí vejít vedle hledání a přepínače vzhledu */
 @media (min-width: 735px) and (max-width: 920px) { .gnav-in { gap: 2px; } .gnav .nv-b { padding: 0 8px; gap: 4px; } .gnav .brand { margin-right: 2px; padding-right: 6px; } }
 @media (min-width: 735px) and (max-width: 800px) { .gnav .nv-b { padding: 0 6px; font-size: 13px; } .gnav .brand { gap: 8px; padding-right: 2px; } }
+
+@page tahak { size: A4; margin: 11mm 13mm 9mm; }
+@media print {
+.tk-sec { page: tahak; }
+/* Tisk taháku (A4, černobíle). Stejný soubor používá web (@media print, build.py) i PDF (pdf-src/build.py).
+   Bez barev a podbarvení: důraz dělá tučné písmo a černé linky. Každý příklad začíná na nové straně. */
+.tk-band { padding: 0 !important; background: none !important; }
+.tk-band > .inner { max-width: none; gap: 0; display: block; }
+.tk-sec { display: block; break-before: page; color: #000; font-size: 9.6pt; line-height: 1.38; }
+.tk-first, .tk-band:first-of-type .tk-sec { break-before: auto; }
+.tk-hd { display: flex; align-items: center; gap: 8pt; padding-bottom: 6pt; border-bottom: 1.4pt solid #000; margin: 0; }
+.tk-no { width: 22pt; height: 22pt; border-radius: 5pt; display: grid; place-items: center; background: none; border: 1.4pt solid #000; color: #000; font-size: 14pt; font-weight: 700; line-height: 1; }
+.tk-hd h2 { font-size: 19pt; letter-spacing: -.02em; line-height: 1.1; font-weight: 700; margin: 0; }
+.tk-pts { margin-left: auto; font-size: 10.5pt; font-weight: 600; color: #000; }
+.tk-b { margin-top: 8pt; break-inside: avoid; }
+.tk-b > h3 { font-size: 11.2pt; font-weight: 700; line-height: 1.2; margin: 0 0 3.5pt; color: #000 !important; }
+.tk-b + .tk-n { margin-top: 3pt; }
+.tk-n { font-size: 9pt; line-height: 1.4; color: #000; margin: 4pt 0 0; }
+.tk-post ol { list-style: none; margin: 0; padding: 0; counter-reset: tk; display: block; }
+.tk-post li { counter-increment: tk; display: grid; grid-template-columns: 11pt minmax(0, 1fr); gap: 2pt; font-size: inherit; line-height: inherit; padding: .6pt 0; }
+.tk-post li::before { content: counter(tk) "."; width: auto; height: auto; display: block; border-radius: 0; box-shadow: none; font-size: inherit; font-weight: 700; color: #000; }
+.tk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; background: none; border: .8pt solid #000; border-radius: 4pt; overflow: visible; }
+.tk-grid li { background: none; min-height: 0; padding: 3pt 2pt; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5pt; font-size: 9.8pt; text-align: center; border-right: .5pt solid #8a8a8a; }
+.tk-grid li:nth-child(5n) { border-right: 0; }
+.tk-grid li:nth-child(n+6) { border-top: .5pt solid #8a8a8a; }
+.tk-grid small { font-size: 8pt; line-height: 1.2; color: #000; }
+.tk-rows { margin: 0; border: 0; border-top: .8pt solid #000; }
+.tk-rows > div { display: grid; grid-template-columns: 38mm minmax(0, 1fr); gap: 0 9pt; padding: 2.5pt 0; border-top: 0; border-bottom: .5pt solid #8a8a8a; align-items: baseline; break-inside: avoid; }
+.tk-rows > div.r3 { grid-template-columns: 38mm 56mm minmax(0, 1fr); }
+.tk-rows.tk-kv > div { grid-template-columns: 24mm minmax(0, 1fr); gap: 2pt 6pt; padding: 2.6pt 0; }
+.tk-kv dd + dd { grid-column: 2; }
+.tk-rows > div:last-child { border-bottom: 0; }
+.tk-rows dt { font-size: inherit; font-weight: 700; line-height: 1.35; }
+.tk-kv dt { font-weight: 400; color: #000; }
+.tk-nw { white-space: nowrap; }
+.tk-rows dd { margin: 0; font-size: inherit; line-height: inherit; }
+.tk-f { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2pt 3pt; }
+.tk-f.tk-fs { gap: 2pt 16pt; }
+dd > .tk-f:not(:only-child) { margin: 1.5pt 0; }
+.tk-pit { border: .8pt solid #000; border-radius: 4pt; padding: 4pt 8pt; }
+.tk-pit ul { margin: 0; padding-left: 11pt; display: block; font-size: inherit; line-height: inherit; }
+.tk-pit li { padding: .8pt 0; }
+.tk-t { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+.tk-t th, .tk-t td { text-align: left; font-weight: 400; padding: 2.6pt 5pt 2.6pt 0; border: 0; border-top: .5pt solid #8a8a8a; vertical-align: middle; color: #000 !important; }
+.tk-t tr:last-child > * { border-bottom: 0; }
+.tk-t thead th { font-size: 8.4pt; font-weight: 600; border-top: 0; padding-top: 0; }
+.tk-t tbody tr:first-child > * { border-top: .8pt solid #000; }
+.tk-t tbody th { font-size: inherit; }
+.tk-t:not(.tk-zt) td:last-child { font-size: 9pt; }
+.tk-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18pt; align-items: start; }
+.tk-2 > div { display: block; }
+.tk-hod .tk-t:not(.tk-zt) :is(td, thead th), .tk-zt td { text-align: center; font-size: 9.6pt; padding-inline: 2pt; }
+.tk-zt { margin-top: 4pt; }
+.tk-zt td + td { border-left: .5pt solid #8a8a8a; }
+.tk-graf { display: block; width: 118mm; max-width: 100%; height: auto; margin: 6pt auto 0; }
+.tk-graf text { font-size: 11.5px; fill: #000; }
+.tk-graf circle { fill: #000; }
+.tk-ga { stroke: #000; stroke-width: .8; }
+.tk-gd { stroke: #000; stroke-width: .8; stroke-dasharray: 3 3; }
+.tk-gc { fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; }
+}
 
 </style>
 
@@ -6487,9 +6607,9 @@ function vidSec(p) {
 }
 
 /* generuje pdf-src/vyrobit-pdf.sh, needitovat ručně */
-const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 83 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 6 } };
+const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 83 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 6 }, tahak: { f: 'matematika-1-tahak.pdf', n: 5 } };
 
-/* ---------- PDF ke stažení (ústní zkouška) ---------- */
+/* ---------- PDF ke stažení ---------- */
 /* Soubory vyrábí pdf-src/vyrobit-pdf.sh do pdf/. Na běžném webu je to obyčejný odkaz ke stažení,
    uvnitř claude.ai (Artifact) se soubor předá přes schopnost „downloads“. */
 const pdfBtn = (k, label, cls = 'pill ghost') => {
@@ -6527,7 +6647,8 @@ function viewTisk() {
 <p class="muted">Delší dokumenty na učení: znění, vysvětlení vlastními slovy, příklady a obrázky.</p>
 <ul class="tisk-l">${pdf('pojmy', 'Klíčové pojmy', `${KEYS.length} pojmů k otázce 1. Kdo je neumí, končí s F.`)}${pdf('definice', 'Definice', `${DEFS.length} definic s příkladem a protipříkladem.`)}${pdf('dukazy', 'Důkazy', `${nV} vět: znění, hlavní myšlenka a u ${PROOFS.filter(p => reqOf(p) !== 'X' && !p.nop).length} z nich důkaz krok za krokem.`)}</ul></section>
 <section class="tisk-g"><h2 class="h3">Písemná zkouška</h2>
-<ul class="tisk-l">${row('Tahák na písemnou zkoušku', 'Známé limity, derivace a postupy. Tiskne se přímo z prohlížeče.', '<button type="button" class="pill sm ghost" data-go="pisemky-tahak">Otevřít tahák</button>')}</ul></section>`, 'narrow');
+<p class="muted">Černobíle, jeden příklad zkoušky na jedné straně. U písemné části ho smíš mít s sebou.</p>
+<ul class="tisk-l">${pdf('tahak', 'Tahák na písemnou zkoušku', 'Postupy ke všem čtyřem příkladům, známé limity, derivace a goniometrické vzorce.')}</ul></section>`, 'narrow');
 }
 
 /* ---------- Důkazy: osnova + samostatná stránka každého důkazu ----------
@@ -7577,43 +7698,206 @@ function koloSelfTest() {
   return bad;
 }
 
-/* ---------- Tahák k tisku, Skutečné písemky, hledání přes celý web, „Co dál“ na úvodu ---------- */
+/* ---------- Tahák na písemnou zkoušku: jeden zdroj pro web (#pisemky-tahak) i pro PDF (pdf-src/pdf-app.js, docTahak) ----------
+   Jeden příklad zkoušky = jeden oddíl = jedna strana A4. V každém oddílu jsou bloky ve stejném pořadí:
+   postup → vzorce → co vidíš a co s tím → co k tomu napsat → pozor. Pátý oddíl jsou vzorce.
+   Vzhled: style.css (.tk-…), tisk a PDF: tahak-tisk.css (společný). Nová látka se doplňuje sem.
+   Řádek tabulky: [co vidím, co udělám, vzorec]; bez třetí položky zabere druhá celou šířku.
+   Dlouhý vzorec se píše po kouscích (tkF('levá strana', '{}=pravá strana')), aby se na mobilu zalomil sám. */
+const tkM = s => String.raw`\(\displaystyle ${s}\)`;
+const tkF = (...p) => `<p class="tk-f">${p.map(tkM).join(' ')}</p>`;
+/* několik samostatných vzorců vedle sebe */
+const tkFs = (...p) => tkF(...p).replace('"tk-f"', '"tk-f tk-fs"');
+const tkSteps = (h, items) => `<section class="tk-b tk-post"><h3>${h}</h3><ol>${items.map(x => `<li><span>${x}</span></li>`).join('')}</ol></section>`;
+const tkRows = (h, rows, cls = '') => `<section class="tk-b ${cls}"><h3>${h}</h3><dl class="tk-rows">${rows.map(([a, b, f]) => `<div${f ? ' class="r3"' : ''}><dt>${a}</dt><dd>${b}</dd>${f ? `<dd>${f}</dd>` : ''}</div>`).join('')}</dl></section>`;
+const tkGrid = (h, cells, note = '', n = 5) => `<section class="tk-b"><h3>${h}</h3><ul class="tk-grid n${n}">${cells.map(c => Array.isArray(c) ? `<li>${tkM(c[0])}<small>${c[1]}</small></li>` : `<li>${tkM(c)}</li>`).join('')}</ul>${note ? `<p class="tk-n">${note}</p>` : ''}</section>`;
+const tkPit = items => `<section class="tk-b tk-pit"><h3>Pozor</h3><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
+/* dvojice popisek – vzorec (na mobilu popisek nad vzorcem); jeden popisek může mít víc vzorců */
+const tkKv = (h, rows) => `<section class="tk-b"><h3>${h}</h3><dl class="tk-rows tk-kv">${rows.map(([a, ...f]) => `<div><dt>${a}</dt>${f.map(x => `<dd>${tkM(x)}</dd>`).join('')}</div>`).join('')}</dl></section>`;
+const tkTable = (h, head, rows, cls = '') => `<section class="tk-b ${cls}"><h3>${h}</h3><table class="tk-t"><thead><tr>${head.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></section>`;
 
-/* ===== Tahák na písemnou zkoušku (literatura je u písemné části povolená) ===== */
+/* graf k tabulce znamének: f(x) = x e^(-x) s maximem, inflexí a asymptotou y = 0 */
+function tkGraf() {
+  const X = x => +(60 + (x + .55) * 62).toFixed(1), Y = y => +(62 - y * 118).toFixed(1), f = x => x * Math.exp(-x);
+  let d = ''; for (let i = 0; i <= 120; i++) { const x = -.42 + i * 7.02 / 120; d += (i ? 'L' : 'M') + X(x) + ' ' + Y(f(x)); }
+  const pt = (x, t) => `<line class="tk-gd" x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(f(x))}"/><circle cx="${X(x)}" cy="${Y(f(x))}" r="3.4"/><text x="${X(x)}" y="${Y(f(x)) - 9}" text-anchor="middle">${t}</text><text x="${X(x)}" y="${Y(0) + 15}" text-anchor="middle">${x}</text>`;
+  return `<svg class="tk-graf" viewBox="0 0 520 142" role="img" aria-label="Graf funkce x krát e na minus x: roste do bodu 1, kde je maximum, potom klesá, v bodě 2 má inflexi a vpravo se blíží k nule."><line class="tk-ga" x1="20" y1="${Y(0)}" x2="508" y2="${Y(0)}"/><line class="tk-ga" x1="${X(0)}" y1="6" x2="${X(0)}" y2="136"/><path class="tk-gc" d="${d}"/>${pt(1, 'maximum')}${pt(2, 'inflexe')}<text x="${X(5.4)}" y="${Y(0) + 15}" text-anchor="middle">asymptota y = 0</text></svg>`;
+}
+
+const TAHAK = [
+  { id: 'posloupnost', n: '1', chip: 'Posloupnosti', t: 'Limita posloupnosti', pts: '10 bodů', topic: 'zk', html: () => [
+    tkSteps('Postup', [
+      R`Najdi nejrychleji rostoucí člen, zvlášť v čitateli a zvlášť ve jmenovateli.`,
+      R`Neurčitý výraz \(\infty-\infty\), \(0\cdot\infty\), \(\frac\infty\infty\) nebo \(1^\infty\) nejdřív uprav podle tabulky.`,
+      R`Vytkni nejrychlejší člen a zkrať.`,
+      R`Ke každé dílčí limitě napiš důvod a spoj je aritmetikou limit.`]),
+    tkGrid('Limity, které můžeš použít rovnou', [
+      [R`\sqrt[n]{a}\to1`, R`\(a>0\)`], [R`\sqrt[n]{n}\to1`, R`i \(\sqrt[n]{n^k}\to1\)`], [R`\left(1+\tfrac1n\right)^n\to e`, R`typ \(1^\infty\)`], [R`q^n\to0`, R`\(|q|\lt1\)`], [R`q^n\to+\infty`, R`\(q>1\)`]],
+      R`<b>Růstová škála</b> pro \(a>0\), \(q>1\): \(\ \ln n\ \ll\ n^a\ \ll\ q^n\ \ll\ n!\ \ll\ n^n\). Podíl pomalejšího a rychlejšího členu jde k 0.`),
+    tkRows('Co vidíš a co s tím', [
+      [R`Podíl s \(n^a\), \(q^n\), \(n!\)`, R`Vytkni nejrychlejší nahoře i dole.`, tkF(R`\frac{3^n+n^2}{4^n-n}`, R`{}=\left(\frac34\right)^{\!n}\cdot\frac{1+\frac{n^2}{3^n}}{1-\frac{n}{4^n}}\to0\cdot1=0`)],
+      [R`Rozdíl odmocnin`, tkFs(R`\sqrt a-\sqrt b=\frac{a-b}{\sqrt a+\sqrt b}`, R`\sqrt[3]a-\sqrt[3]b=\frac{a-b}{\sqrt[3]{a^2}+\sqrt[3]{ab}+\sqrt[3]{b^2}}`)],
+      [R`Druhá minus třetí odmocnina`, R`Obě rostou jako \(n\): odečti a přičti \(n\) a počítej dvě limity.`, tkF(R`\sqrt A-\sqrt[3]B=\left(\sqrt A-n\right)-\left(\sqrt[3]B-n\right)`)],
+      [R`\(\sqrt[n]{S_n}\), kde \(S_n\) je součet`, R`\(q\) je největší základ, \(c,C>0\) konstanty. Dva policajti dají limitu \(q\).`, tkF(R`c\,q^n\le S_n\le C\,n^kq^n\ \Rightarrow`, R`\sqrt[n]{c}\;q\le\sqrt[n]{S_n}\le\sqrt[n]{C}\left(\sqrt[n]{n}\right)^{k}q`)],
+      [R`Typ \(1^\infty\)`, R`Základ napiš jako \(1+u_n\), kde \(u_n\to0\), \(u_n\neq0\). Stačí limita \(b_nu_n\).`, tkF(R`(1+u_n)^{b_n}=\exp\left(b_nu_n\cdot\frac{\ln(1+u_n)}{u_n}\right)`, R`{}\to e^{\lim b_nu_n}`)],
+      [R`\(n\left(\sqrt[n]a-1\right)\)`, R`\(\sqrt[n]a=e^{y_n}\), kde \(y_n=\frac{\ln a}n\to0\). Podobně \(\sqrt[n]n=e^{y_n}\) s \(y_n=\frac{\ln n}n\).`, tkF(R`n\left(\sqrt[n]a-1\right)=\ln a\cdot\frac{e^{y_n}-1}{y_n}\to\ln a`)],
+      [R`\(\sin\frac1n\), \(\ln\left(1+\frac1n\right)\), \(\mathrm{arctg}\,\frac1n\)`, R`Heineho věta: \(x_n=\frac1n\to0\), \(x_n\neq0\), a známá limita funkce.`, tkF(R`n\sin\frac1n=\frac{\sin x_n}{x_n}\to1`)],
+      [R`Celá část \([x]\)`, R`Dva policajti: \(x-1\lt[x]\le x\).`],
+      [R`\((-1)^n\), \(\sin n\)`, R`Omezená krát nulová je 0. Neexistenci ukážou dvě vybrané posloupnosti s různou limitou.`]]),
+    tkRows('Co k tomu napsat', [
+      [tkM(R`\frac{n^a}{q^n}\to0`), R`Podílové kritérium: \(\displaystyle\frac{a_{n+1}}{a_n}=\left(1+\frac1n\right)^{\!a}\cdot\frac1q\to\frac1q\lt1\)`],
+      [tkM(R`\frac{q^n}{n!}\to0`), R`Podílové kritérium: \(\displaystyle\frac{a_{n+1}}{a_n}=\frac{q}{n+1}\to0\lt1\)`],
+      [tkM(R`\frac{n!}{n^n}\to0`), R`Dva policajti: \(\displaystyle0\lt\frac{n!}{n^n}=\frac1n\cdot\frac2n\cdots\frac nn\le\frac1n\)`],
+      [tkM(R`\frac{\ln n}{n^a}\to0`), R`Podílové kritérium vyjde 1 a nerozhodne. Dva policajti: \(\displaystyle0\le\frac{\ln n}{n^a}\le\frac2a\cdot\frac1{n^{a/2}}\)`]], 'tk-why'),
+    tkPit([
+      R`Základy nejdřív uprav: \(3^{2n}=9^n\) je víc než \(2^{3n}=8^n\).`,
+      R`Jen „podle škály“ nestačí, zdůvodnění má zhruba třetinu bodů.`,
+      R`Policajti potřebují dva odhady se <b>stejnou</b> limitou.`])] },
+
+  { id: 'limita', n: '2', chip: 'Limita funkce', t: 'Limita funkce', pts: '15 bodů', topic: 'zfl', html: () => [
+    tkSteps('Postup', [
+      R`Dosaď a urči typ. Neurčité jsou \(\frac00\), \(\frac\infty\infty\), \(0\cdot\infty\), \(\infty-\infty\), \(1^\infty\), \(0^0\), \(\infty^0\).`,
+      R`Uprav výraz tak, aby v něm byly známé limity se stejným \(u\) nahoře i dole: \(\frac{\sin5x}{2x}=\frac{\sin5x}{5x}\cdot\frac52\).`,
+      R`Ověř, že \(u\to0\) a \(u\neq0\) na nějakém \(P(c,\delta)\).`,
+      R`Spoj dílčí limity aritmetikou limit. Ke každé napiš, která věta ji dovoluje.`]),
+    tkGrid(R`Známé limity pro \(u\to0\)`, [
+      R`\frac{\sin u}u\to1`, R`\frac{\mathrm{tg}\,u}u\to1`, R`\frac{1-\cos u}{u^2}\to\frac12`, R`\frac{\arcsin u}u\to1`, R`\frac{\mathrm{arctg}\,u}u\to1`,
+      R`\frac{e^u-1}u\to1`, R`\frac{\ln(1+u)}u\to1`, R`\frac{(1+u)^a-1}u\to a`, R`\frac{a^u-1}u\to\ln a`, R`(1+u)^{\frac1u}\to e`]),
+    tkGrid(R`Limity v nekonečnu a u nuly (\(a>0\), \(q>1\))`, [
+      [R`\frac{\ln x}{x^a}\to0`, R`\(x\to+\infty\)`], [R`\frac{x^a}{q^x}\to0`, R`\(x\to+\infty\)`], [R`x^a\ln x\to0`, R`\(x\to0^+\)`], [R`e^x\to0`, R`\(x\to-\infty\)`], [R`\mathrm{arctg}\,x\to\pm\frac\pi2`, R`\(x\to\pm\infty\)`]]),
+    tkRows('Co vidíš a co s tím', [
+      [R`Typ \(1^\infty\), \(0^0\), \(\infty^0\)`, R`\(f^g=e^{g\ln f}\), počítej limitu exponentu. Když \(f\to1\), napiš \(f=1+w\).`, tkF(R`(1+w)^g=\exp\left(g\,w\cdot\frac{\ln(1+w)}w\right)`, R`{}\to e^{\lim g\,w}`)],
+      [R`Rozdíl goniometrických funkcí`, tkFs(R`\cos u-\cos v=-2\sin\frac{u+v}2\,\sin\frac{u-v}2`, R`\sin u-\sin v=2\cos\frac{u+v}2\,\sin\frac{u-v}2`) + tkFs(R`\mathrm{tg}\,u-\mathrm{tg}\,v=\frac{\sin(u-v)}{\cos u\,\cos v}`, R`\mathrm{tg}\,u-\sin u=\frac{\sin u\,(1-\cos u)}{\cos u}`)],
+      [R`Rozdíl exponenciál nebo logaritmů`, tkFs(R`e^u-e^v=e^v\left(e^{u-v}-1\right)`, R`\ln u-\ln v=\ln\left(1+\frac{u-v}v\right)`) + R`Nebo přičti a odečti 1: \(e^u-\cos v=(e^u-1)+(1-\cos v)\).`],
+      [R`Odmocniny`, R`Rozdíl rozšiř vzorcem z 1. příkladu. Pro \(x\to-\infty\) je \(\sqrt{x^2}=|x|=-x\).`],
+      [R`Logaritmus součtu`, R`Pro \(x\to+\infty\) vytkni nejrychlejší člen: \(\ln(e^x+x)=x+\ln\left(1+\frac x{e^x}\right)\).`],
+      [R`\(\mathrm{arctg}\,u\), \(u\to+\infty\)`, R`\(\mathrm{arctg}\,u=\frac\pi2-\mathrm{arctg}\,\frac1u\), \(\ \mathrm{arccotg}\,u=\mathrm{arctg}\,\frac1u\ \) (pro \(u>0\))`],
+      [R`Bod \(a\neq0\), třeba \(\frac\pi2\)`, R`Polož \(t=x-a\to0\). Pomůže \(\cos u=\sin\left(\frac\pi2-u\right)\).`],
+      [R`\(\frac A0\), \(A\neq0\)`, R`Podle znaménka jmenovatele vyjde \(+\infty\) nebo \(-\infty\), každou stranu počítej zvlášť.`],
+      [R`\(\sin\frac1x\), \(x\to0\)`, R`Omezená krát nulová vyjde 0. Neexistenci ukážou dvě posloupnosti (Heineho věta).`]], 'tk-dense'),
+    tkRows('Co k tomu napsat', [
+      [R`Známá limita s \(u(x)\)`, R`„\(u\to0\) a \(u\neq0\) na \(P(c,\delta)\), platí podmínka (P) věty o limitě složené funkce.“`],
+      [R`\(e^{\ldots}\), \(\ln\), \(\sqrt{\phantom{x}}\) zvenku`, R`„Vnější funkce je v limitě vnitřní funkce spojitá, platí podmínka (S).“`],
+      [R`l’Hospital`, R`„Typ \(\frac00\)“ nebo „\(|g|\to\infty\)“, dále \(g'\neq0\) na \(P(c,\delta)\) a \(\lim\frac{f'}{g'}\) existuje. Pak \(\lim\frac fg=\lim\frac{f'}{g'}\).`]], 'tk-why'),
+    tkPit([
+      R`\(\frac{\sin x}x\to1\) platí jen pro \(x\to0\). V nekonečnu jde k 0.`,
+      R`\(1^\infty\) není 1.`,
+      R`Rozdíl nesmíš rozdělit na dvě limity, když vyjde \(\infty-\infty\).`])] },
+
+  { id: 'derivace', n: '3', chip: 'Spojitost a derivace', t: 'Spojitost a derivace', pts: '10 bodů', topic: 'der', html: () => [
+    tkSteps('Postup', [
+      R`Urči \(D_f\) a sepiš <b>podezřelé body</b>: změna předpisu, nula uvnitř \(|\cdot|\), \(\mathrm{sgn}\) nebo odmocniny, celé číslo uvnitř \([\,\cdot\,]\).`,
+      R`Mimo ně je \(f\) spojitá, protože je složená z elementárních funkcí. Derivuj podle vzorců.`,
+      R`V podezřelém bodě \(a\) porovnej \(\lim_{x\to a^-}f(x)\), \(f(a)\) a \(\lim_{x\to a^+}f(x)\). Jsou-li stejné, je \(f\) v \(a\) spojitá.`,
+      R`Spočítej \(f'_-(a)\) a \(f'_+(a)\). Derivace \(f'(a)\) existuje, právě když se rovnají.`]),
+    tkRows('Jak spočítat derivaci v podezřelém bodě', [
+      [R`\(f\) je v \(a\) zprava spojitá`, R`Limita derivace (Věta 44), pokud existuje.`, tkF(R`f'_+(a)=\lim_{x\to a^+}f'(x)`)],
+      [R`\(f\) zprava spojitá není nebo limita derivace neexistuje`, R`Z definice.`, tkF(R`f'_+(a)=\lim_{x\to a^+}\frac{f(x)-f(a)}{x-a}`)],
+      [R`\(f\) má v \(a\) skok`, R`Vlastní derivaci tam nemá (Věta 36). Jednostranné derivace přesto dopočítej z definice. Na straně, kde je skok, vyjde \(+\infty\) nebo \(-\infty\).`]], 'tk-n1'),
+    `<p class="tk-n">Zleva je všechno stejné, jen s \\(x\\to a^-\\).</p>`,
+    tkRows('Co vidíš a co s tím', [
+      [R`\(|g(x)|\)`, R`Kde \(g\ge0\), piš \(g(x)\). Kde \(g<0\), piš \(-g(x)\). Podezřelé jsou kořeny \(g\).`],
+      [R`\(\mathrm{sgn}\,g(x)\)`, R`Mezi kořeny \(g\) dosaď konstantu \(1\) nebo \(-1\), v kořeni 0.`],
+      [R`\([g(x)]\)`, R`Tam, kde \(k\le g(x)\lt k+1\), dosaď konstantu \(k\). Samotná \([x]\) má v celém čísle \(k\) zleva limitu \(k-1\), zprava \(k=[k]\).`],
+      [R`\(\min\), \(\max\)`, R`Najdi, kde se obě funkce rovnají (podezřelé body), a přepiš na předpis po částech.`],
+      [R`\(x^k\sin\frac1x\), \(f(0)=0\)`, R`Pro \(k\ge1\) je v 0 spojitá (omezená krát nulová). Z definice \(f'(0)=\lim_{x\to0}x^{k-1}\sin\frac1x\): pro \(k\ge2\) vyjde 0, pro \(k=1\) neexistuje.`],
+      [R`\(\sqrt{g(x)}\), \(\sqrt[3]{g(x)}\)`, R`V kořeni \(g\) vzorec dělí nulou. Použij limitu derivace nebo definici, může vyjít \(\pm\infty\).`],
+      [R`Parametry \(a\), \(b\)`, R`Dvě rovnice: nejdřív rovnost limit (spojitost), potom \(f'_-=f'_+\).`]]),
+    tkRows('Co k tomu napsat', [
+      [R`Limita derivace`, R`„\(f\) je v \(a\) zprava spojitá, na \((a,a+\eta)\) má vlastní derivaci a \(\lim_{x\to a^+}f'(x)=A\), proto \(f'_+(a)=A\) (Věta 44).“`],
+      [R`Bod nespojitosti`, R`„\(f\) není v \(a\) spojitá, proto tam nemá vlastní derivaci (Věta 36).“`],
+      [R`Závěr`, R`„\(f'_-(a)\neq f'_+(a)\), proto \(f'(a)\) neexistuje.“`]], 'tk-why'),
+    tkPit([
+      R`Bez spojitosti Větu 44 použít nejde: \(\mathrm{sgn}\,x\) má mimo nulu derivaci 0, v nule ale \(+\infty\).`,
+      R`Ze spojitosti derivace neplyne: \(|x|\) v 0.`,
+      R`Body ve vzorové písemce: 4 za spojitost, 2 za derivaci mimo podezřelé body, 4 za derivaci v nich.`])] },
+
+  { id: 'prubeh', n: '4', chip: 'Průběh funkce', t: 'Průběh funkce', pts: '15 bodů', topic: 'pr', html: () => [
+    tkRows('Postup', [
+      [R`1. Definiční obor`, R`Jmenovatel \(\neq0\), v logaritmu \(>0\), pod sudou odmocninou \(\ge0\), v \(\arcsin\) a \(\arccos\) číslo z \(\langle-1,1\rangle\). Napiš, kde je \(f\) spojitá, průsečíky s osami a znaménko. Sudá: \(f(-x)=f(x)\), lichá: \(f(-x)=-f(x)\).`],
+      [R`2. Limity`, R`V \(\pm\infty\) a v každém kraji a díře \(D_f\) zprava i zleva. Vyjde-li v \(c\) nevlastní limita, blíží se graf svislé přímce \(x=c\).`],
+      [R`3. První derivace`, R`\(f'\) uprav na součin nebo podíl. Najdi, kde \(f'=0\) a kde \(f'\) neexistuje, a mezi těmito body urči znaménko. Vyjde monotonie a lokální extrémy.`],
+      [R`4. Problémové body`, R`Kde vzorec pro \(f'\) neplatí (kraj \(D_f\), \(|\cdot|\), odmocnina z nuly), spočítej jednostranné derivace jako ve 3. příkladu.`],
+      [R`5. Druhá derivace`, R`\(f''\) uprav na součin nebo podíl a urči znaménko. Vyjde konvexita, konkávnost a inflexe.`],
+      [R`6. Asymptoty`, R`Zvlášť v \(+\infty\) a zvlášť v \(-\infty\). Přímka \(y=kx+q\) existuje, jen když jsou obě limity vlastní.`, tkFs(R`k=\lim\frac{f(x)}x`, R`q=\lim\left(f(x)-kx\right)`)],
+      [R`7. Obor hodnot a graf`, R`\(H_f\) slož z limit a hodnot v extrémech. Rozhodni o globálních extrémech. Graf musí souhlasit se vším, co jsi spočítal.`]], 'tk-num'),
+    tkRows('Co ze znaménka plyne', [
+      [R`\(f'>0\), \(\ f'\lt0\)`, R`Na intervalu, kde je \(f\) spojitá, roste, resp. klesá (Věta 43).`],
+      [R`\(f'\) mění znaménko v \(a\)`, R`Je-li \(f\) v \(a\) spojitá: z \(+\) na \(-\) lokální maximum, z \(-\) na \(+\) lokální minimum.`],
+      [R`\(f''>0\), \(\ f''\lt0\)`, R`Na intervalu je ryze konvexní \(\cup\), resp. ryze konkávní \(\cap\) (Věta 47).`],
+      [R`\(f''\) mění znaménko v \(a\)`, R`Je-li \(f'\) na okolí \(a\) spojitá, je \(a\) inflexní bod (Věta 49).`],
+      [R`\(f\) spojitá na \(J\)`, R`Je-li \(J\) interval, je \(f(J)\) také interval (Věta 30). Odtud obor hodnot.`]], 'tk-why'),
+    `<section class="tk-b tk-znam"><h3>Vzor tabulky znamének</h3><p class="tk-n">\\(f(x)=x\\,e^{-x}\\), \\(\\ f'(x)=(1-x)\\,e^{-x}\\), \\(\\ f''(x)=(x-2)\\,e^{-x}\\)</p><table class="tk-t tk-zt"><tbody>${[
+      [R`\(x\)`, R`\((-\infty,1)\)`, R`\(1\)`, R`\((1,2)\)`, R`\(2\)`, R`\((2,+\infty)\)`],
+      [R`\(f'\)`, '+', '0', '−', '−', '−'],
+      [R`\(f''\)`, '−', '−', '−', '0', '+'],
+      [R`\(f\)`, R`roste \(\cap\)`, R`max. \(\frac1e\)`, R`klesá \(\cap\)`, R`inflexe \(\frac2{e^2}\)`, R`klesá \(\cup\)`]].map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>${tkGraf()}</section>`,
+    tkPit([
+      R`Monotonii a konvexitu piš po intervalech, ne na sjednocení. \(\frac1x\) klesá na \((-\infty,0)\) a na \((0,+\infty)\), ne na \(D_f\).`,
+      R`\(f'(a)=0\) na extrém nestačí (\(x^3\) v 0), \(f''(a)=0\) na inflexi také ne (\(x^4\) v 0). Rozhoduje změna znaménka.`,
+      R`Bod mimo \(D_f\) není extrém ani inflexe.`])] },
+
+  { id: 'vzorce', n: '5', chip: 'Vzorce', t: 'Vzorce', pts: 'ke všem příkladům', html: () => [
+    `<div class="tk-2">${tkTable('Derivace', [R`\(f(x)\)`, R`\(f'(x)\)`, 'platí pro'], [
+      [R`\(x^a\)`, tkM(R`a\,x^{a-1}`), R`\(x>0\), pro \(a\in\mathbb N\) všude`],
+      [R`\(\sqrt x\)`, tkM(R`\frac1{2\sqrt x}`), R`\(x>0\)`],
+      [R`\(\sqrt[3]x\)`, tkM(R`\frac1{3\sqrt[3]{x^2}}`), R`\(x\neq0\)`],
+      [R`\(e^x\)`, tkM(R`e^x`), R`\(\mathbb R\)`],
+      [R`\(a^x\)`, tkM(R`a^x\ln a`), R`\(\mathbb R\), \(a>0\)`],
+      [R`\(\ln x\), \(\ln|x|\)`, tkM(R`\frac1x`), R`\(x>0\), resp. \(x\neq0\)`],
+      [R`\(\sin x\)`, tkM(R`\cos x`), R`\(\mathbb R\)`],
+      [R`\(\cos x\)`, tkM(R`-\sin x`), R`\(\mathbb R\)`],
+      [R`\(\mathrm{tg}\,x\)`, tkM(R`\frac1{\cos^2x}`), R`\(\cos x\neq0\)`],
+      [R`\(\mathrm{cotg}\,x\)`, tkM(R`-\frac1{\sin^2x}`), R`\(\sin x\neq0\)`],
+      [R`\(\arcsin x\)`, tkM(R`\frac1{\sqrt{1-x^2}}`), R`\((-1,1)\)`],
+      [R`\(\arccos x\)`, tkM(R`-\frac1{\sqrt{1-x^2}}`), R`\((-1,1)\)`],
+      [R`\(\mathrm{arctg}\,x\)`, tkM(R`\frac1{1+x^2}`), R`\(\mathbb R\)`],
+      [R`\(\mathrm{arccotg}\,x\)`, tkM(R`-\frac1{1+x^2}`), R`\(\mathbb R\)`]], 'tk-der')}<div>${
+    tkKv('Pravidla pro derivování', [
+      ['Součin', R`(fg)'=f'g+fg'`],
+      ['Podíl', R`\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}`],
+      ['Složená', R`\big(f(g)\big)'=f'(g)\cdot g'`],
+      [R`\(f^g\), \(f>0\)`, R`(f^g)'=f^g\left(g'\ln f+g\,\frac{f'}f\right)`]])}${
+    tkKv(R`Mocniny a logaritmy (\(a,x,y>0\))`, [
+      ['Mocnina', R`a^b=e^{b\ln a}`],
+      ['Součin', R`\ln(xy)=\ln x+\ln y`],
+      ['Podíl', R`\ln\frac xy=\ln x-\ln y`],
+      ['Exponent', R`\ln x^b=b\ln x`]])}${
+    tkKv('Rozklady', [
+      ['Druhé mocniny', R`a^2-b^2=(a-b)(a+b)`],
+      ['Třetí mocniny', R`a^3-b^3=(a-b)(a^2+ab+b^2)`],
+      ['Binom', R`(a+b)^3=a^3+3a^2b+3ab^2+b^3`]])}</div></div>`,
+    tkTable('Hodnoty goniometrických funkcí', ['', R`\(0\)`, R`\(\frac\pi6\)`, R`\(\frac\pi4\)`, R`\(\frac\pi3\)`, R`\(\frac\pi2\)`, R`\(\pi\)`], [
+      [R`\(\sin\)`, R`\(0\)`, R`\(\frac12\)`, R`\(\frac{\sqrt2}2\)`, R`\(\frac{\sqrt3}2\)`, R`\(1\)`, R`\(0\)`],
+      [R`\(\cos\)`, R`\(1\)`, R`\(\frac{\sqrt3}2\)`, R`\(\frac{\sqrt2}2\)`, R`\(\frac12\)`, R`\(0\)`, R`\(-1\)`],
+      [R`\(\mathrm{tg}\)`, R`\(0\)`, R`\(\frac{\sqrt3}3\)`, R`\(1\)`, R`\(\sqrt3\)`, '–', R`\(0\)`]], 'tk-hod'),
+    `<div class="tk-2">${tkKv('Goniometrické vzorce', [
+      ['Jednička', R`\sin^2u+\cos^2u=1`],
+      ['Součet', R`\sin(u\pm v)=\sin u\cos v\pm\cos u\sin v`, R`\cos(u\pm v)=\cos u\cos v\mp\sin u\sin v`],
+      ['Dvojnásobek', R`\sin2u=2\sin u\cos u`, R`\cos2u=\cos^2u-\sin^2u`],
+      ['Posun', R`\sin(u+\pi)=-\sin u`, R`\cos(u+\pi)=-\cos u`]])}${
+    tkTable('Cyklometrické funkce', ['', R`\(D_f\)`, R`\(H_f\)`, ''], [
+      [R`\(\arcsin\)`, R`\(\langle-1,1\rangle\)`, R`\(\langle-\frac\pi2,\frac\pi2\rangle\)`, 'roste'],
+      [R`\(\arccos\)`, R`\(\langle-1,1\rangle\)`, R`\(\langle0,\pi\rangle\)`, 'klesá'],
+      [R`\(\mathrm{arctg}\)`, R`\(\mathbb R\)`, R`\((-\frac\pi2,\frac\pi2)\)`, 'roste'],
+      [R`\(\mathrm{arccotg}\)`, R`\(\mathbb R\)`, R`\((0,\pi)\)`, 'klesá']]).replace('</section>', `<p class="tk-n">\\(\\arcsin x+\\arccos x=\\frac\\pi2\\), \\(\\ \\mathrm{arctg}\\,x+\\mathrm{arccotg}\\,x=\\frac\\pi2\\)</p></section>`)}</div>`] },
+];
+/* jednopísmenná předložka nebo spojka nesmí zůstat na konci řádku, tečka a čárka se nesmí odtrhnout od vzorce */
+const tkTie = h => h.split(/(\\\([\s\S]*?\\\)|<[^>]+>)/).map((x, i) => i % 2 ? x : x.replace(/(^|[\s(])([ksvzaiouKSVZAIOU])\s+/g, '$1$2&nbsp;')).join('').replace(/(\\\((?:(?!\\\))[\s\S])*\\\))([.,;:!?“)]+)/g, '<span class="tk-nw">$1$2</span>');
+/* opts.link: na webu odkaz na příklady k procvičení */
+const tahakSec = (s, opts = {}) => `<article class="tk-sec" id="tk-${s.id}"><header class="tk-hd"><span class="tk-no" aria-hidden="true">${s.n}</span><h2>${s.n < 5 ? `<span class="vh">${s.n}. příklad: </span>` : ''}${s.t}</h2><span class="tk-pts">${s.pts}</span>${opts.link && s.topic ? `<button type="button" class="more no-print" data-go="priklady-${s.topic}">Procvičit příklady</button>` : ''}</header>${tkTie(s.html().join(''))}</article>`;
+
+/* ---------- Tahák, Skutečné písemky, hledání přes celý web, „Co dál“ na úvodu ---------- */
+
+/* ===== Tahák na písemnou zkoušku (literatura je u písemné části povolená) =====
+   Obsah je v tahak.js (společný s PDF), tady je jen stránka kolem něj. */
 function viewTahak() {
-  const box = (t, html) => `<section class="tk-box"><h2 class="tk-h">${t}</h2>${html}</section>`;
-  return band('tight no-print-bg', R`<span class="eyebrow">Písemná zkouška · literatura je povolená</span><h1 class="h1">Tahák</h1>
-<p class="sub">Všechno podstatné na pár stránkách: známé limity, věty, které se citují, derivace a postup na všechny čtyři příklady. Vytiskni si ho a vezmi na písemnou zkoušku.</p>
-<div class="ctas no-print"><button class="pill" data-act="print">Vytisknout tahák</button><button class="pill ghost" data-go="pisemky-zk">Zkouškové písemky</button></div>`, 'center')
-  + band('alt', R`<div class="tk">
-${box('Známé limity (x → 0)', R`<p>\(\dfrac{\sin x}{x}\to1\), \(\dfrac{\mathrm{tg}\,x}{x}\to1\), \(\dfrac{1-\cos x}{x^2}\to\dfrac12\), \(\dfrac{\arcsin x}{x}\to1\), \(\dfrac{\mathrm{arctg}\,x}{x}\to1\)</p>
-<p>\(\dfrac{e^x-1}{x}\to1\), \(\dfrac{\ln(1+x)}{x}\to1\), \(\dfrac{(1+x)^a-1}{x}\to a\), \((1+x)^{1/x}\to e\)</p>
-<p class="tk-note">Místo \(x\) smí být libovolná vnitřní funkce \(u(x)\to0\), která je na \(P(c,\delta)\) nenulová (věta o limitě složené funkce, podmínka P).</p>`)}
-${box('Posloupnosti', R`<p>\(\sqrt[n]{a}\to1\ (a>0)\), \(\sqrt[n]{n}\to1\), \(\left(1+\tfrac1n\right)^n\to e\), \(q^n\to0\ (|q|\lt1)\)</p>
-<p><b>Růstová škála:</b> \(\ln n\ll n^a\ll q^n\ll n!\ll n^n\) \((a>0\), \(q>1)\). Zdůvodnění: podílové kritérium \(\lim\frac{a_{n+1}}{a_n}\lt1\Rightarrow a_n\to0\) pro \(a_n>0\). U \(\ln n\ll n^a\) vychází podíl 1, tam použij policajty: \(0\le\frac{\ln n}{n^a}\le\frac2a\,n^{-a/2}\).</p>
-<p><b>Rozdíl odmocnin:</b> \(\sqrt a-\sqrt b=\frac{a-b}{\sqrt a+\sqrt b}\), \(\sqrt[3]a-\sqrt[3]b=\frac{a-b}{\sqrt[3]{a^2}+\sqrt[3]{ab}+\sqrt[3]{b^2}}\). <b>n-tá odmocnina:</b> pro součet \(k\) mocnin \(q_i^n\) \((q_i>0)\) s největším základem \(q\) dva policajti \(q\le\sqrt[n]{\text{součet}}\le\sqrt[n]{k}\cdot q\).</p>`)}
-${box('Věty, které se citují při výpočtu', R`<ul class="plain">
-<li><b>AL</b> (aritmetika limit): platí, je-li výsledek definovaný. Neurčité: \(\infty-\infty\), \(0\cdot\infty\), \(\frac00\), \(\frac\infty\infty\), \(1^\infty\), \(0^0\), \(\infty^0\).</li>
-<li><b>Dělení nulou:</b> \(\frac{A}{0^+}=\pm\infty\) podle znaménka \(A\neq0\); zjisti znaménko jmenovatele zprava i zleva.</li>
-<li><b>Limita složené funkce:</b> \(\lim f(g(x))=B\), je-li \(g\to A\), \(f\to B\) a (P) \(g\neq A\) na \(P(c,\delta)\), nebo (S) \(f\) je spojitá v \(A\).</li>
-<li><b>Dva policajti, omezená × nulová, Heine</b> (neexistence: dvě posloupnosti s různou limitou).</li>
-<li><b>\(f^g=e^{g\ln f}\):</b> spočítej limitu exponentu a napiš, že \(\exp\) je spojitá (podmínka S).</li>
-<li><b>l'Hospital:</b> typ \(\frac00\) nebo \(\frac{\cdot}{\pm\infty}\), existuje \(\lim\frac{f'}{g'}\); pak \(\lim\frac fg=\lim\frac{f'}{g'}\).</li>
-<li><b>Konvexita (Věta 47):</b> \(f''>0\) na intervalu ⇒ ryze konvexní („\(\cup\)“), \(f''\lt0\) ⇒ ryze konkávní („\(\cap\)“). Píše se po intervalech.</li>
-<li><b>Inflexe (Věty 48, 49):</b> kandidáti jsou body, kde \(f''=0\) nebo \(f''\) neexistuje. Inflexní bod je ten, kde \(f''\) mění znaménko a \(f'\) je vlastní a spojitá. Bod mimo \(D_f\) inflexní není.</li></ul>`)}
-${box('Derivace', R`<p>\((x^a)'=ax^{a-1}\), \((e^x)'=e^x\), \((a^x)'=a^x\ln a\), \((\ln x)'=\frac1x\)</p>
-<p>\((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), \((\mathrm{tg}\,x)'=\frac1{\cos^2x}\), \((\mathrm{cotg}\,x)'=-\frac1{\sin^2x}\)</p>
-<p>\((\arcsin x)'=\frac1{\sqrt{1-x^2}}\), \((\arccos x)'=-\frac1{\sqrt{1-x^2}}\), \((\mathrm{arctg}\,x)'=\frac1{1+x^2}\), \((\mathrm{arccotg}\,x)'=-\frac1{1+x^2}\)</p>
-<p>\((fg)'=f'g+fg'\), \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\), \((f(g))'=f'(g)\,g'\), \((f^g)'=f^g\left(g'\ln f+g\frac{f'}{f}\right)\)</p>`)}
-${box('Goniometrie', R`<p>\(\sin\frac\pi6=\frac12\), \(\sin\frac\pi4=\frac{\sqrt2}2\), \(\sin\frac\pi3=\frac{\sqrt3}2\); \(\mathrm{tg}\,\frac\pi4=1\); \(\mathrm{arctg}\,1=\frac\pi4\), \(\lim_{x\to\pm\infty}\mathrm{arctg}\,x=\pm\frac\pi2\)</p>
-<p>\(\sin(u\pm v)=\sin u\cos v\pm\cos u\sin v\), \(\cos u-\cos v=-2\sin\frac{u+v}2\sin\frac{u-v}2\)</p>
-<p>\(\mathrm{tg}\,u-\mathrm{tg}\,v=\frac{\sin(u-v)}{\cos u\cos v}\), \(\cos u=\sin\left(\frac\pi2-u\right)\), \(\mathrm{arctg}\,y=\frac\pi2-\mathrm{arctg}\,\frac1y\ (y>0)\)</p>`)}
-${box('1. příklad · limita posloupnosti (10 b.)', R`<ol class="steps"><li>Najdi nejrychleji rostoucí člen v každé části a vytkni ho.</li><li>Rozdíl odmocnin rozšiř (vzorec výš), u n-té odmocniny použij dva policajty.</li><li>Každou dílčí limitu zdůvodni: AL, škála (podílové kritérium), \(\sqrt[n]{\cdot}\to1\).</li></ol>`)}
-${box('2. příklad · limita funkce (15 b.)', R`<ol class="steps"><li>Urči typ výrazu. U \(1^\infty\), \(0^0\), \(\infty^0\) přepiš na \(e^{g\ln f}\).</li><li>Převeď na známé limity se stejnou vnitřní funkcí nahoře i dole; ověř podmínku P.</li><li>Rozdíl goniometrických funkcí převeď vzorcem na součin. U \(\infty\cdot0\) vytkni dominantní člen.</li><li>Na konci napiš, která věta dovoluje každý krok.</li></ol>`)}
-${box('3. příklad · spojitost a derivace (10 b.)', R`<ol class="steps"><li>Mimo „podezřelé“ body: elementární funkce, spojitá, derivace podle vzorců.</li><li>V podezřelém bodě (změna předpisu, \(|\cdot|\), \(\mathrm{sgn}\), celá část): nejdřív spojitost, bez ní vlastní derivace není (Věta 36).</li><li>Jednostranné derivace z definice nebo Větou 44 (spojitost + limita derivace).</li></ol>`)}
-${box('4. příklad · průběh funkce (15 b.)', R`<ol class="steps"><li>\(D_f\), sudost/lichost, znaménko, spojitost.</li><li>Limity v krajních bodech \(D_f\).</li><li>\(f'\): monotonie, lokální extrémy, jednostranné derivace v okrajích.</li><li>\(f''\): konvexita, konkávnost, inflexe.</li><li>Asymptoty zvlášť v \(+\infty\) a \(-\infty\): \(k=\lim\frac{f}{x}\), \(q=\lim(f-kx)\).</li><li>Obor hodnot a graf, který odpovídá výpočtům.</li></ol>`)}
-</div>
-<p class="muted small no-print">Sepsáno vlastními slovy podle přednášky. Ověř si u přednášejícího, co přesně smíš mít u zkoušky s sebou (podle podmínek libovolnou literaturu, ale žádnou elektroniku).</p>`, 'narrow');
+  return band('tight no-print', R`<span class="eyebrow">Písemná zkouška · literatura je povolená</span><h1 class="h1">Tahák</h1>
+<p class="sub">Jeden příklad zkoušky na jedné straně, vždy ve stejném pořadí: postup, vzorce, co s čím udělat a co k tomu napsat.</p>
+<div class="ctas">${pdfBtn('tahak', 'Stáhnout tahák', 'pill')}<button type="button" class="pill ghost" data-act="print-tahak">Vytisknout</button></div>
+<nav class="chips tk-nav" aria-label="Části taháku">${TAHAK.map(s => `<button type="button" class="chip" data-jump="tk-${s.id}"><b>${s.n}</b> ${s.chip}</button>`).join('')}</nav>`, 'center')
+  + TAHAK.map((s, i) => band(i % 2 ? 'tk-band' : 'tk-band alt', tahakSec(s, { link: true }))).join('')
+  + band('tight no-print', `<p class="muted small">Sepsáno vlastními slovy podle přednášky a vzorové písemky. U zkoušky smíš mít libovolnou literaturu, ale žádnou elektroniku, proto si tahák vytiskni.</p>`, 'narrow');
 }
 
 /* ===== Skutečné písemky z minulosti ===== */
@@ -7662,7 +7946,7 @@ function searchIndex() {
   });
   Object.entries(PLABEL).forEach(([tk, l]) => { const [g, sl] = topicSec(tk); out.push({ k: 'Příklady', t: l, d: `${g.l} · ${sl}`, go: 'priklady-' + tk }); });
   [['pisemky-zk', 'Písemná zkouška', 'cvičné zkouškové písemky'], ['pisemky-p3', '3. zápočtová písemka', 'cvičné písemky'], ['pisemky-p2', '2. zápočtová písemka', 'cvičné písemky'],
-   ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'známé limity, derivace, postupy'], ['pisemky-archiv', 'Skutečné písemky z minulosti', 'archivy a jak se liší'],
+   ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'postupy, známé limity, derivace, goniometrické vzorce, PDF k tisku'], ['pisemky-archiv', 'Skutečné písemky z minulosti', 'archivy a jak se liší'],
    ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto'], ['tisk', 'Dokumenty k vytisknutí', 'PDF ke stažení: definice, věty, klíčové pojmy, důkazy, tahák']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
   out.forEach(o => { o.ft = fold(o.t); o.fd = fold(o.d); });
   return SEARCH_IDX = out;
@@ -7886,7 +8170,7 @@ const NAV = [
     ['pisemky-zk', 'Písemná zkouška', `${TESTDEF.zk.n} písemek, 4 příklady na 120 minut · hotovo ${doneCount('zk')}`],
     ['pisemky-p3', '3. zápočtová písemka', `${TESTDEF.p3.n} písemek + ${TESTDEF.h3.n} extra těžkých · hotovo ${doneCount('p3') + doneCount('h3')}`],
     ['pisemky-p2', '2. zápočtová písemka', `${TESTDEF.p2.n} písemek + ${TESTDEF.h2.n} extra těžkých · hotovo ${doneCount('p2') + doneCount('h2')}`],
-    ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'Známé limity, derivace a postupy k tisku'],
+    ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'Postupy, známé limity a vzorce, i jako PDF'],
     ['pisemky-archiv', 'Skutečné písemky z minulosti', 'Kde najdeš zadání a čím se liší od cvičných']] },
   { id: 'teorie', l: 'Teorie' }, { id: 'terminy', l: 'Termíny' }, { id: 'tisk', l: 'K tisku' }
 ];
@@ -8372,9 +8656,17 @@ function endTest(timeUp = false) {
 function revealEl(el) {
   const bar = document.querySelector('.testbar, .pbar') || document.querySelector('.gnav');
   el.style.scrollMarginTop = ((bar ? bar.getBoundingClientRect().bottom : 60) + 12) + 'px';
-  const smooth = !reduceMotion();
+  // plynule jen blízko; daleký cíl hned, jinak by posun trval dlouho
+  const smooth = !reduceMotion() && Math.abs(el.getBoundingClientRect().top) < window.innerHeight * 1.5;
   el.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
-  if (smooth) setTimeout(() => { const r = el.getBoundingClientRect(); if (r.top > window.innerHeight * .5 || r.bottom < 0) el.scrollIntoView({ block: 'start' }); }, 700);
+  if (!smooth) return;
+  // pojistka až po doběhnutí posunu (okamžitý skok uprostřed plynulého by cíl přejel)
+  let last = -1, n = 0;
+  const check = () => {
+    if (window.scrollY !== last && n++ < 12) { last = window.scrollY; setTimeout(check, 120); return; }
+    const r = el.getBoundingClientRect(); if (r.top > window.innerHeight * .5 || r.bottom < 0) el.scrollIntoView({ block: 'start' });
+  };
+  setTimeout(check, 400);
 }
 /* rozbalí výsledky i řešení a posune stránku na první řešení, aby bylo vidět, že se rozbalilo */
 function showSolutions(btn) {
@@ -8436,6 +8728,8 @@ document.addEventListener('click', e => {
   const act = a.dataset.act;
   if (act === 'fc-flip' || act === 'fc-yes' || act === 'fc-no' || act === 'fc-all') { fcAct(act); return; }
   if (act === 'print') { document.querySelectorAll('#view details').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = false; }); window.print(); return; }
+  /* v Artifactu okno vloženého webu tisknout nemusí umět, tam se místo tisku stáhne PDF */
+  if (act === 'print-tahak') { const pdf = document.querySelector('#view a[data-pdf="tahak"]'); if (pdf && window.claude && typeof window.claude.use === 'function') pdf.click(); else window.print(); return; }
   if (act === 'search') { openSearch(); return; }
   if (act === 'wdone' || act === 'wshow') { store.set('wDone', act === 'wdone'); const y = scrollY; render(); scrollTo(0, y); if (act === 'wdone') toast('Zápočet skrytý. Vrátíš ho tlačítkem „Zobrazit i zápočet“.'); return; }
   if (act === 'exam-set' || act === 'exam-custom' || act === 'exam-change') {
