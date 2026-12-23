@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Neoficiální studijní web k Matematice I na IES FSV UK: důkazy, pojmy, generované příklady, cvičné písemky a termíny."><meta name="theme-color" content="#0071e3"><meta property="og:type" content="website"><meta property="og:title" content="Matematika I · IES"><meta property="og:description" content="Neoficiální studijní web k Matematice I na IES FSV UK: důkazy, pojmy, generované příklady, cvičné písemky a termíny."><meta property="og:url" content="https://huyhoang-vhh.github.io/matematika-1/"><meta property="og:image" content="https://huyhoang-vhh.github.io/matematika-1/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="cs_CZ"><link rel="canonical" href="https://huyhoang-vhh.github.io/matematika-1/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%230071e3%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27-apple-system,Helvetica,Arial%27 font-size=%2734%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EM%3C/text%3E%3C/svg%3E"></head><body>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Neoficiální studijní web k Matematice I na IES FSV UK: důkazy, pojmy, generované příklady, cvičné písemky a termíny."><meta name="theme-color" content="#0071e3"><meta property="og:type" content="website"><meta property="og:title" content="Matematika I · IES"><meta property="og:description" content="Neoficiální studijní web k Matematice I na IES FSV UK: důkazy, pojmy, generované příklady, cvičné písemky a termíny."><meta property="og:url" content="https://huyhoang-vhh.github.io/matematika-1/"><meta property="og:image" content="https://huyhoang-vhh.github.io/matematika-1/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="cs_CZ"><link rel="canonical" href="https://huyhoang-vhh.github.io/matematika-1/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 130 130%27 width=%27130%27 height=%27130%27%3E%3ClinearGradient id=%27a%27 x1=%27.1%27 y1=%270%27 x2=%27.9%27 y2=%271%27%3E%3Cstop stop-color=%27%231a86f5%27/%3E%3Cstop offset=%27.5%27 stop-color=%27%231668ee%27/%3E%3Cstop offset=%271%27 stop-color=%27%235a3be8%27/%3E%3C/linearGradient%3E%3CradialGradient id=%27b%27 cx=%27.95%27 cy=%27.05%27 r=%27.6%27%3E%3Cstop stop-color=%27%2335bdf8%27/%3E%3Cstop offset=%271%27 stop-color=%27%2335bdf8%27 stop-opacity=%270%27/%3E%3C/radialGradient%3E%3Crect width=%27130%27 height=%27130%27 rx=%2729%27 fill=%27url(%23a)%27/%3E%3Crect width=%27130%27 height=%27130%27 rx=%2729%27 fill=%27url(%23b)%27/%3E%3Cpath fill=%27%23fff%27 d=%27M11.5 49h10v42h-10zM21.5 39h32v10h-32zM43.5 49h10v42h-10zM28 49h9v24h-9zM59 49h10v42h-10zM69 39h17v10h-17zM76 49h10v42h-10zM69 67h7v10h-7zM91.5 39h27v10h-27zM100 49h10v42h-10z%27/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="icon-180.png"></head><body>
 <title>MATEMATIKA I</title>
 <meta name="claude:search" content="Neoficiální studijní web k předmětu Matematika I na IES FSV UK. Obsahuje teorii po kapitolách, důkazy vět krok za krokem, klíčové pojmy a definice k ústní zkoušce, generované příklady s řešením, cvičné zápočtové a zkouškové písemky a přehled termínů. Jednostránková aplikace ve světlém i tmavém vzhledu; studijní materiály, sbírka úloh a tahák z matematické analýzy.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -791,28 +791,16 @@ html[data-vt="back"]::view-transition-new(root) { animation-name: fx-in-back; }
 .brand { display: inline-flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; margin-left: -4px; border-radius: 12px; font-size: 15px; transition: background-color .25s; }
 .brand:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .brand:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.bm { position: relative; flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: var(--ink);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 7%, var(--bg)) 0%, var(--bg) 100%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent), 0 1px 2px rgba(0, 0, 0, .08);
-  transition: box-shadow .3s, transform .3s var(--ease-out, ease); }
-.bm svg { width: 24px; height: 24px; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-.bm-cur { stroke-width: 2.1; }
-.bm-tan { stroke-width: 1.3; opacity: .4; }
-.bm-dot { fill: var(--blue); stroke: none; }
+/* logo: dlaždice ve stylu E-klubu, vlastní hranatá písmena (zdroj ROZCESTNIK/loga/loga.py) */
+:root { --lg-mat: radial-gradient(circle at 95% 5%, #35bdf8, transparent 60%), linear-gradient(141deg, #1a86f5 8%, #1668ee 50%, #5a3be8 92%); --lg-eko: radial-gradient(circle at 95% 5%, #fbac1c, transparent 60%), linear-gradient(141deg, #f77a0a 8%, #f4560e 50%, #ee2f4b 92%); --lg-ies: radial-gradient(circle at 95% 5%, #b05cff, transparent 60%), linear-gradient(141deg, #2468f2 8%, #7a3ce0 50%, #f2542d 92%); }
+.bm { flex: none; width: 34px; height: 34px; border-radius: 8px; overflow: hidden; background: var(--lg-mat); transition: transform .2s var(--ease-out, ease); }
+.bm svg { display: block; width: 100%; height: 100%; fill: #fff; }
 .bt { display: flex; flex-direction: column; line-height: 1.08; text-align: left; }
 .bt b { font-size: 15px; font-weight: 650; letter-spacing: -.015em; }
 .bt small { font-size: 10.5px; font-weight: 500; letter-spacing: .01em; color: var(--ink-2); }
-@media (hover: hover) {
-  .brand:hover .bm { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent), 0 2px 8px rgba(0, 0, 0, .12); }
-  .brand:hover .bm-cur { animation: bm-draw .8s var(--ease-out, ease) both; }
-  .brand:hover .bm-dot { animation: bm-pop .45s .4s var(--ease-out, ease) both; }
-}
 .brand:active .bm { transform: scale(.95); transition-duration: .12s; }
-@keyframes bm-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
-@keyframes bm-pop { 0% { transform: scale(0); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
-.bm-dot { transform-box: fill-box; transform-origin: center; }
 @media (max-width: 734px) { .brand { margin-left: -4px; } }
-@media (prefers-reduced-motion: reduce) { .bm, .brand { transition: none; } .brand:hover .bm-cur, .brand:hover .bm-dot { animation: none; } .brand:hover .bm { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bm, .brand { transition: none; } }
 
 /* =================== karty: obrys a jemný stín (ve světlém motivu; ve tmavém průhledné) =================== */
 .band:not(.alt):not(.dark) { --tile: var(--tile-on-bg); }
@@ -1441,7 +1429,7 @@ dd > .tk-f:not(:only-child) { margin: 1.5pt 0; }
 </style>
 
 <header class="gnav"><div class="gnav-in">
-  <button class="brand" type="button" data-go="domu" title="Na úvodní stránku" aria-label="Matematika I – úvodní stránka"><span class="bm" aria-hidden="true"><svg viewBox="0 1.75 32 32"><path class="bm-tan" d="M8.5 11h15"/><path class="bm-cur" pathLength="1" d="M4.5 24.5C9.5 24.5 10.8 11 16 11s6.5 13.5 11.5 13.5"/><circle class="bm-dot" cx="16" cy="11" r="2.1"/></svg></span><span class="bt"><b>Matematika I</b><small>IES FSV UK</small></span></button>
+  <button class="brand" type="button" data-go="domu" title="Na úvodní stránku" aria-label="Matematika I – úvodní stránka"><span class="bm" aria-hidden="true"><svg viewBox="0 0 130 130" aria-hidden="true"><path d="M11.5 49h10v42h-10zM21.5 39h32v10h-32zM43.5 49h10v42h-10zM28 49h9v24h-9zM59 49h10v42h-10zM69 39h17v10h-17zM76 49h10v42h-10zM69 67h7v10h-7zM91.5 39h27v10h-27zM100 49h10v42h-10z"/></svg></span><span class="bt"><b>Matematika I</b><small>IES FSV UK</small></span></button>
   <nav class="links" id="links" aria-label="Sekce"></nav>
   <button class="theme srch-btn" type="button" data-act="search" aria-label="Hledat na webu (klávesa /)" title="Hledat (/ nebo Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <button class="theme" id="themeBtn" type="button"></button>
