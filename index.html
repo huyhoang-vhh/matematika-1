@@ -5176,6 +5176,7 @@ const EVENTS = [
 const LINKS = [
   ['Tomáš Bárta – stránka předmětu (přednášky, písemky, zkouška)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1.html'],
   ['Josef Hlahulek – cvičení, animace, tahák', 'https://josefhlahulek.github.io/cviceni.html'],
+  ['Josef Hlahulek – věty z přednášky s interaktivními animacemi (hodí se k ústní)', 'https://josefhlahulek.github.io/vety.html'],
   ['Požadavky k ústní zkoušce (oficiální seznam)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html'],
   ['Podmínky zkoušky a hodnocení', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_podminkyZK.html'],
   ['Vzorová zkoušková písemka s řešením a bodováním (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_0.pdf'],
@@ -8327,7 +8328,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 19. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 26. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">${dn === 0 ? 'dnes' : `za ${dn} ${dayWord(dn)}`}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
