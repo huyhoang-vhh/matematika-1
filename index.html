@@ -1441,6 +1441,53 @@ button.linkbtn:focus-visible { outline: 2px solid var(--blue); border-radius: 4p
   .ld-pap { border: 1px solid #999; }
 }
 
+/* ===== učení: dnešní plán, kartičky, trénink, teorie po částech ===== */
+.dnes { width: 100%; box-sizing: border-box; text-align: left; background: var(--tile); border-radius: 28px; padding: 26px 28px 20px; box-shadow: var(--card-edge), var(--card-sh); display: flex; flex-direction: column; gap: 14px; }
+.dnes-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dnes-h p { margin: 4px 0 0; }
+.dnes-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.dnes-l button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 9px 12px; border-radius: 14px; }
+.dnes-l button:hover { background: color-mix(in srgb, var(--blue) 7%, transparent); }
+.dnes-l button:focus-visible, .thl button:focus-visible { outline: 2px solid var(--blue); }
+.dnes-l .hp-pt b { font-size: 17px; }
+.dnes-l .hp-pt small { font-size: 14px; }
+.dnes-c { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--line); }
+.dnes-l .ok .dnes-c { background: var(--btn, #0071e3); color: #fff; box-shadow: none; }
+.dnes-l .ok .hp-pt b { color: var(--ink-2); font-weight: 500; }
+.dnes-n { flex: none; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dnes > p { margin: 0; padding-inline: 12px; }
+.otiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fc-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fc-g .pill { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 9px 8px; line-height: 1.25; border-radius: 18px; }
+.fc-g small { font-size: 12.5px; font-weight: 400; }
+.fc-hook { font-size: 19px; font-weight: 600; line-height: 1.4; margin: 0; }
+.fc-steps { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; }
+.fcard .stmt-m { overflow-x: auto; overflow-y: hidden; }
+.fcard > .kd-def { width: 100%; box-sizing: border-box; text-align: left; }
+.fc-keys { margin: 0; }
+@media (hover: none) { .fc-keys { display: none; } }
+.tr-card { padding: 30px; gap: 16px; }
+.tr-b { justify-content: center; margin: 0; }
+.tr-q { text-align: center; margin: 0; }
+.tr-ans { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.tr-ans .ans { font-size: 19px; max-width: 100%; overflow-x: auto; }
+.ppts { display: inline-flex; align-items: center; gap: 8px; align-self: flex-end; font-size: 15px; color: var(--ink-2); }
+.ppts input { width: 64px; min-height: 36px; box-sizing: border-box; font: inherit; color: var(--ink); text-align: center; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; }
+.ploss { display: flex; flex-direction: column; gap: 2px; }
+.ploss .hp-row { padding-inline: 0; }
+.thl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.thl ol { list-style: none; margin: 0 -10px; padding: 0; display: flex; flex-direction: column; }
+.thl button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 12px; font-size: 16px; line-height: 1.35; }
+.thl button:hover { background: color-mix(in srgb, var(--blue) 7%, transparent); }
+.thl .linkbtn, .th-pr .linkbtn { width: auto; }
+.th-pr { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.th-pr .ctas { justify-content: flex-start; margin: 0; }
+.th-m { margin: 8px 0; }
+.pp-head .chips .chip { white-space: normal; padding-block: 7px; line-height: 1.25; text-align: left; }
+@media (max-width: 760px) { .thl, .otiles.four { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .dnes { padding: 20px 14px 16px; border-radius: 22px; } .dnes-h { padding-inline: 6px; } .dnes-h .pill { width: 100%; box-sizing: border-box; } .dnes-l button { padding-inline: 6px; gap: 12px; } .dnes > p { padding-inline: 6px; } .tr-card { padding: 20px 16px; } .tr-b .pill { flex: 1 1 100%; } .fcard { padding: 24px 16px; } }
+.rgrid { align-items: start; }
+
 @page tahak { size: A4; margin: 11mm 13mm 9mm; }
 @media print {
 .tk-sec { page: tahak; }
@@ -7436,13 +7483,12 @@ const KD = {
   definice: { list: DEFS, title: 'Definice', key: 'dKnown', legacy: it => it.leg }
 };
 const KD_RE = /^ustni-(pojmy|definice)(?:-([a-z0-9-]+))?$/;
-const KC_RE = /^ustni-karticky-(pojmy|definice)$/;
 function kdKnown(kind) {
   const st = store.get(KD[kind].key, {}), leg = store.get('oral2', {}), out = {};
   for (const it of KD[kind].list) { const v = it.id in st ? st[it.id] : leg[KD[kind].legacy(it)]; if (v) out[it.id] = true; }
   return out;
 }
-function kdSet(kind, id, val) { const st = store.get(KD[kind].key, {}); st[id] = val; store.set(KD[kind].key, st); }
+function kdSet(kind, id, val, fromCards = false) { const st = store.get(KD[kind].key, {}); st[id] = val; store.set(KD[kind].key, st); if (!fromCards) srsMark(kind, id, val); }
 const kdCount = kind => Object.keys(kdKnown(kind)).length;
 const kdItem = (kind, id) => KD[kind].list.find(it => it.id === id);
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
@@ -7494,32 +7540,6 @@ ${tabs.map(t => `<div class="kd-panel" role="tabpanel" data-panel="${t[0]}"${t[0
 ${rel ? `<div class="kd-rel"><span class="lbl">Souvisí s větami</span><div class="needs">${rel}</div></div>` : ''}
 <nav class="pp-next kd-next" aria-label="Předchozí a další">${nb(prev, 'p')}${nb(next, 'n')}</nav>
 </div>`, 'narrow');
-}
-
-/* kartičky: nejdřív to, co ještě neumíš */
-function fcStart(kind, all) {
-  const known = kdKnown(kind);
-  let q = KD[kind].list.filter(it => all || !known[it.id]).map(it => it.id);
-  if (!q.length) q = KD[kind].list.map(it => it.id);
-  state.fc = { kind, q, total: q.length, flip: false };
-}
-function viewKDCards(kind) {
-  const K = KD[kind];
-  if (!state.fc || state.fc.kind !== kind) fcStart(kind);
-  const fc = state.fc, done = fc.total - fc.q.length;
-  const head = R`<span class="eyebrow">Kartičky · ${K.title}</span>
-<div class="kprog"><div class="meter"><i style="width:${100 * done / fc.total}%"></i></div><span class="muted small">${fc.q.length ? `${plural(fc.q.length, 'Zbývá', 'Zbývají', 'Zbývá')} ${fc.q.length} z ${fc.total}` : 'Hotovo'}</span></div>`;
-  if (!fc.q.length) return band('', R`${head}<div class="fcard fdone"><h1 class="h2">Hotovo</h1><p class="muted">Všechny kartičky v tomhle kole jsou označené jako „umím“.</p>
-<div class="ctas"><button class="pill" data-act="fc-all">Projít znovu všechny</button><button class="more" data-go="ustni-${kind}">Zpět na ${K.title.toLowerCase()}</button></div></div>`, 'center narrow');
-  const it = kdItem(kind, fc.q[0]);
-  const back = fc.flip ? `<div class="kd-def">${it.def}</div><p class="fc-say">${it.say}</p>
-<div class="ctas fc-btns"><button class="pill ghost" data-act="fc-no">Ještě ne <kbd>←</kbd></button><button class="pill" data-act="fc-yes">Umím ✓ <kbd>→</kbd></button></div>
-<button class="more" data-go="ustni-${kind}-${it.id}">Celé vysvětlení s příklady</button>`
-    : `<p class="muted">Řekni si definici nahlas, nebo ji napiš na papír. Pak kartu otoč.</p>
-<div class="ctas"><button class="pill" data-act="fc-flip">Otočit kartu <kbd>mezerník</kbd></button></div>`;
-  return band('', R`${head}
-<div class="fcard${fc.flip ? ' flipped' : ''}"><span class="eyebrow">${kind === 'pojmy' ? 'Klíčový pojem' : it.g}</span><h1 class="h2">${it.t}</h1>${back}</div>
-<button class="more" data-go="ustni-${kind}">Ukončit a zpět na seznam</button>`, 'center narrow');
 }
 
 /* přehled ústní zkoušky */
@@ -7667,7 +7687,7 @@ function koloRerender(focusSel) {
   if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
 }
 function koloMark(it, val) {
-  if (it.kind === 'dukaz') { const k = knownSet(); k[it.id] = val; store.set('known', k); }
+  if (it.kind === 'dukaz') { const k = knownSet(); k[it.id] = val; store.set('known', k); srsMark('dukazy', it.id, val); }
   else kdSet(it.kind, it.id, val);
 }
 
@@ -8832,6 +8852,341 @@ document.addEventListener('click', e => {
   if (f) { state.lidF = f.dataset.lidf; const y = scrollY; render(); scrollTo(0, y); }
 });
 
+/* ---------- Učení: dnešní plán, kartičky s opakováním, trénink příkladů po jednom ----------
+   Kartičky: balíčky pojmy, definice, vety (znění) a dukazy (kostra). Klíč karty je "druh:id".
+   store 'srs'  = { klíč: { b: přihrádka 0–5, due: den dalšího opakování, t: den posledního zkoušení } }
+   store 'plan' = plán na dnešní den (sestaví se jednou denně a během dne se nemění)
+   store 'den'  = co jsem dnes udělal: { d, pr: { téma: počet příkladů }, go: { navštívené stránky } }
+   store 'fam'  = úspěšnost podle typu příkladu: { id: { n, ok, s: kolikrát po sobě vyšlo } } */
+const DECKS = {
+  pojmy: { t: 'Klíčové pojmy', one: 'Klíčový pojem', eb: 'Otázka 1 · neznalost = F', d: 'Přesná definice. Bez nich je ústní automaticky F.', ask: 'Napiš přesnou definici, nebo ji řekni nahlas. Pak kartu otoč.' },
+  definice: { t: 'Definice', one: 'Definice', eb: 'Otázka 2 · 3 b. za znění', d: 'Všech 45 definic z požadavků.', ask: 'Napiš přesnou definici, nebo ji řekni nahlas. Pak kartu otoč.' },
+  vety: { t: 'Znění vět', one: 'Znění věty', eb: 'Otázky 2 až 4 · 3 b. za znění', d: 'Předpoklady a tvrzení každé věty ze seznamu ke zkoušce.', ask: 'Napiš předpoklady a tvrzení věty. Pak kartu otoč.' },
+  dukazy: { t: 'Kostry důkazů', one: 'Kostra důkazu', eb: 'Otázky 3 a 4 · 10 a 20 b.', d: 'Hlavní myšlenka a kroky. Celý důkaz pak napiš na papír.', ask: 'Napiš na papír hlavní myšlenku a kroky důkazu. Pak kartu otoč.' }
+};
+const FC_SIZE = 10;
+const deckIds = kind => kind === 'vety' ? PROOFS.filter(p => reqOf(p) !== 'X').map(p => p.id) : kind === 'dukazy' ? lidList().map(p => p.id) : KD[kind].list.map(it => it.id);
+const deckKnown = kind => kind === 'vety' ? store.get('vKnown', {}) : kind === 'dukazy' ? knownSet() : kdKnown(kind);
+function deckSet(kind, id, val) {
+  if (kind === 'vety' || kind === 'dukazy') { const k = kind === 'vety' ? 'vKnown' : 'known', s = store.get(k, {}); s[id] = val; store.set(k, s); }
+  else kdSet(kind, id, val, true);
+}
+const deckCount = kind => { const k = deckKnown(kind); return deckIds(kind).filter(id => k[id]).length; };
+
+/* --- opakování s rozestupy --- */
+const SRS_DAYS = [0, 1, 3, 7, 14, 30];
+const isoToday = () => isoOf(today());
+const isoPlus = n => isoOf(dOf(isoToday(), n));
+const srsAll = () => store.get('srs', {});
+function srsNext(rec, g) {
+  const b = rec ? rec.b : 0;
+  if (g === 0) return { b: 0, n: 1 };
+  if (g === 1) return { b: Math.max(1, Math.min(b, 2)), n: 1 };
+  const nb = !rec ? 2 : rec.t === isoToday() && rec.g === 2 ? b : Math.min(5, b + 1);
+  return { b: nb, n: SRS_DAYS[nb] };
+}
+function srsGrade(key, g) {
+  const s = srsAll(), i = key.indexOf(':'), nx = srsNext(s[key], g);
+  s[key] = { b: nx.b, due: isoPlus(nx.n), t: isoToday(), g }; store.set('srs', s);
+  if (g !== 1) deckSet(key.slice(0, i), key.slice(i + 1), g === 2);
+}
+/* tlačítko „Umím“ kdekoli na webu: zařadí kartu do opakování, odškrtnutí ji z něj vyřadí */
+function srsMark(kind, id, val) {
+  const s = srsAll(), key = kind + ':' + id;
+  if (!val) delete s[key];
+  else if (!s[key] || !s[key].b) s[key] = { b: 2, due: isoPlus(3), t: isoToday(), g: 2 };
+  store.set('srs', s);
+}
+/* co je dnes na řadě: karty s prošlým datem a věci odškrtnuté dřív, než web opakování uměl */
+function srsDue(kinds = Object.keys(DECKS)) {
+  const s = srsAll(), t = isoToday(), out = [];
+  kinds.forEach((kind, o) => { const kn = deckKnown(kind); for (const id of deckIds(kind)) { const r = s[kind + ':' + id]; if (r ? r.due <= t : kn[id]) out.push([r ? r.due : '', o, kind + ':' + id]); } });
+  return out.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1])).map(x => x[2]);
+}
+function srsNew(kind) { const s = srsAll(), kn = deckKnown(kind); return deckIds(kind).filter(id => !kn[id] && !s[kind + ':' + id]).map(id => kind + ':' + id); }
+
+/* --- dnešní záznam --- */
+function denGet() { const d = store.get('den', null); return d && d.d === isoToday() ? d : { d: isoToday(), pr: {}, go: {} }; }
+function denGo(token) { if (token === 'ustni-kolo' || token === 'pisemky-tahak') { const d = denGet(); d.go[token] = 1; store.set('den', d); } }
+
+/* --- úspěšnost podle témat: z tréninku a z bodů za jednotlivé příklady v písemkách --- */
+const TEST_PARTS = {
+  zk: [['Limita posloupnosti', 'zk'], ['Limita funkce', 'zfl'], ['Spojitost a derivace', 'der'], ['Průběh funkce', 'pr']],
+  p2: [['Rozdíl odmocnin', 'odm'], ['n-tá odmocnina', 'nte'], ['Růstová škála', 'skala']],
+  p3: [['1. příklad', 'fl'], ['2. příklad', 'fl'], ['3. příklad', 'fl']]
+};
+TEST_PARTS.h2 = TEST_PARTS.p2; TEST_PARTS.h3 = TEST_PARTS.p3;
+function allParts(kind) {
+  const T = TESTDEF[kind], out = [];
+  for (let i = 1; i <= T.n; i++) { const r = store.get(T.key(i), {}); if (r.parts) out.push(r.parts); }
+  for (const r of Object.values(store.get('rnd', {}))) if (r.kind === kind && r.parts) out.push(r.parts);
+  return out;
+}
+function partStats(kind) {
+  const P = allParts(kind), T = TESTDEF[kind];
+  return TEST_PARTS[kind].map(([t, tk], j) => { const v = P.map(p => p[j]).filter(x => typeof x === 'number'); return { t, tk, max: T.pts[j], n: v.length, avg: v.length ? v.reduce((a, x) => a + x, 0) / v.length : 0 }; });
+}
+function partsHTML(kind) {
+  const S = partStats(kind).filter(s => s.n); if (!S.length) return '';
+  const worst = S.slice().sort((a, b) => a.avg / a.max - b.avg / b.max)[0];
+  return `<div class="ploss"><b class="small">Průměr podle příkladů</b>${S.map(s => `<button type="button" class="hp-row" data-go="trenink-${s.tk}"><span class="hp-rt"><b>${s.t}</b><small>${fmt1(s.avg)} z ${s.max} b.</small></span><span class="meter"><i style="width:${100 * s.avg / s.max}%"></i></span><span class="hp-go" aria-hidden="true">›</span></button>`).join('')}
+${worst.avg < worst.max ? `<span class="muted small">Nejvíc ztrácíš tady: ${worst.t}. Kliknutím ho začneš trénovat.</span>` : ''}</div>`;
+}
+function topicStat(tk) {
+  const f = store.get('fam', {}); let n = 0, ok = 0, got = 0, max = 0;
+  for (const id of famIds(tk)) if (f[id]) { n += f[id].n; ok += f[id].ok; }
+  for (const kind of ['p2', 'p3', 'zk']) for (const s of partStats(kind)) if (s.tk === tk && s.n) { got += s.avg; max += s.max; }
+  const r = []; if (n) r.push(ok / n); if (max) r.push(got / max);
+  return { n, rate: r.length ? r.reduce((a, x) => a + x, 0) / r.length : -1 };
+}
+const topicMastered = tk => { const f = store.get('fam', {}); return famIds(tk).filter(id => f[id] && f[id].s >= 2).length; };
+
+/* ---------- dnešní plán ---------- */
+function planTarget() {
+  const ch = store.get('examDate', null), first = EXAM_TERMS().find(e => daysTo(e.d) >= 0);
+  if (ch && ch !== '?' && daysTo(ch) >= -1) return { d: ch, own: true };
+  return first ? { d: first.d, own: false } : null;
+}
+function planZapocet() { const e = EVENTS.find(x => daysTo(x.d) >= 0 && !/^Zkouška/.test(x.what)); return e && !store.get('wDone', false) && daysTo(e.d) <= 14 ? e : null; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+/* nové karty: nejdřív klíčové pojmy, pak střídavě definice a znění vět */
+function newCards() { const a = srsNew('definice'), b = srsNew('vety'), out = srsNew('pojmy'); while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); } return out; }
+const proofsLeft = () => { const k = knownSet(), s = srsAll(); return lidList().filter(p => !k[p.id] && !s['dukazy:' + p.id]).map(p => p.id); };
+function lastTestDays(kinds) { const t = Math.max(0, ...kinds.flatMap(k => allResults(k).map(r => r.t))); return t ? Math.round((today() - new Date(t).setHours(0, 0, 0, 0)) / 864e5) : 99; }
+function planBuild(extra = 0) {
+  const T = planTarget(), W = planZapocet(), items = [], dl = T ? daysTo(T.d) : 30, work = Math.max(1, dl - 2);
+  const due = srsDue(['pojmy', 'definice', 'vety']).slice(0, 20).concat(srsDue(['dukazy']).slice(0, 3));
+  if (T && dl <= 1) {
+    items.push({ k: 'rep', keys: [...new Set(deckIds('pojmy').map(id => 'pojmy:' + id).concat(due))] });
+    if (dl === 1) items.push({ k: 'go', v: 'pisemky-tahak' });
+    if (dl >= 0) items.push({ k: 'go', v: 'ustni-kolo' });
+  } else {
+    if (due.length) items.push({ k: 'rep', keys: due });
+    const nw = newCards(), pl = proofsLeft();
+    if (W && !extra) {
+      const kind = kindOf(W), dn = daysTo(W.d);
+      if (lastTestDays([kind, 'h' + kind.slice(1)]) >= (dn <= 3 ? 1 : 2)) items.push({ k: 'test', v: `${kind}-${pad(firstOpenTest(kind))}` });
+      else items.push({ k: 'pr', tk: kind === 'p2' ? 'odm' : 'fl', n: 5 });
+    } else if (doneCount('zk') < TESTDEF.zk.n && lastTestDays(['zk']) >= 3) items.push({ k: 'test', v: `zk-${pad(firstOpenTest('zk'))}` });
+    else {
+      const tk = ['zk', 'zfl', 'der', 'pr'].map(k => [k, topicStat(k)]).sort((a, b) => a[1].rate - b[1].rate || a[1].n - b[1].n)[0][0];
+      items.push({ k: 'pr', tk, n: 3 });
+    }
+    if (nw.length) items.push({ k: 'new', keys: nw.slice(0, clamp(Math.ceil(nw.length / work), Math.min(5, nw.length), 25)) });
+    if (pl.length) items.push({ k: 'dk', ids: pl.slice(0, clamp(Math.ceil(pl.length / work), 1, 4)) });
+  }
+  const den = denGet(); items.forEach(it => { if (it.k === 'pr') it.from = den.pr[it.tk] || 0; });
+  const p = { day: isoToday(), d: T ? T.d : '', w: W ? W.d : '', items }; store.set('plan', p); return p;
+}
+/* plán z úložiště musí mít jen známé položky (záloha se dá nahrát z cizího souboru) */
+const keyOk = k => { const [kind, id] = String(k).split(':'); return !!DECKS[kind] && deckIds(kind).includes(id); };
+function planOk(it) {
+  if (!it) return false;
+  if (it.k === 'rep' || it.k === 'new') return Array.isArray(it.keys) && it.keys.length > 0 && it.keys.every(keyOk);
+  if (it.k === 'dk') return Array.isArray(it.ids) && it.ids.length > 0 && it.ids.every(id => LID[id] && proofById(id));
+  if (it.k === 'pr') return !!TOPIC_FAMS[it.tk] && it.n > 0 && it.from >= 0;
+  if (it.k === 'test') { const m = String(it.v).match(TEST_RE); return !!m && +m[2] >= 1 && +m[2] <= TESTDEF[m[1]].n; }
+  return it.k === 'go' && (it.v === 'ustni-kolo' || it.v === 'pisemky-tahak');
+}
+function planToday() {
+  const p = store.get('plan', null), T = planTarget(), W = planZapocet();
+  return p && Array.isArray(p.items) && p.items.every(planOk) && p.day === isoToday() && p.d === (T ? T.d : '') && p.w === (W ? W.d : '') ? p : planBuild();
+}
+const gradedToday = key => { const r = srsAll()[key]; return !!r && r.t === isoToday(); };
+function planDone(it) {
+  if (it.keys) return [it.keys.filter(gradedToday).length, it.keys.length];
+  if (it.k === 'dk') { const k = knownSet(); return [it.ids.filter(id => k[id] || gradedToday('dukazy:' + id)).length, it.ids.length]; }
+  if (it.k === 'pr') return [Math.min(it.n, (denGet().pr[it.tk] || 0) - it.from), it.n];
+  if (it.k === 'test') { const m = it.v.match(TEST_RE); return [m && store.get(TESTDEF[m[1]].key(+m[2]), {}).done ? 1 : 0, 1]; }
+  return [denGet().go[it.v] ? 1 : 0, 1];
+}
+function planRow(it) {
+  const [a, n] = planDone(it), ok = a >= n;
+  let t, d, go;
+  if (it.k === 'rep') { t = 'Zopakuj, co už umíš'; d = `${n} ${plural(n, 'kartička', 'kartičky', 'kartiček')}, kterým dnes vypršel čas`; go = 'karticky-opakovani'; if (planTarget() && daysTo(planTarget().d) <= 1) { t = 'Projdi všechny klíčové pojmy'; d = 'Bez nich je ústní automaticky F'; } }
+  else if (it.k === 'new') { const c = {}; it.keys.forEach(k => { const x = k.split(':')[0]; c[x] = (c[x] || 0) + 1; }); t = 'Nauč se nové kartičky'; d = [['pojmy', 'klíčový pojem', 'klíčové pojmy', 'klíčových pojmů'], ['definice', 'definice', 'definice', 'definic'], ['vety', 'znění věty', 'znění vět', 'znění vět']].filter(x => c[x[0]]).map(([k, ...w]) => `${c[k]} ${plural(c[k], ...w)}`).join(', '); go = 'karticky-nove'; }
+  else if (it.k === 'dk') { const k = knownSet(), nx = it.ids.find(id => !k[id] && !gradedToday('dukazy:' + id)) || it.ids[0]; t = n === 1 ? 'Nauč se důkaz' : `Nauč se ${n} důkazy`; d = it.ids.map(id => { const p = proofById(id); return p.name; }).join(' · '); go = 'lidsky-' + nx; }
+  else if (it.k === 'pr') { t = `Spočítej ${it.n} ${plural(it.n, 'příklad', 'příklady', 'příkladů')}`; const s = topicStat(it.tk); d = PLABEL[it.tk] + (s.rate >= 0 ? ` · zatím ti vychází ${Math.round(100 * s.rate)} %` : ''); go = 'trenink-' + it.tk; }
+  else if (it.k === 'test') { const m = it.v.match(TEST_RE), T = TESTDEF[m[1]]; t = 'Napiš písemku na čas'; d = `${T.title} č. ${+m[2]} · ${T.min} minut`; go = it.v; }
+  else { [t, d] = it.v === 'ustni-kolo' ? ['Vylosuj si celé zadání ústní', 'Připrav si ho písemně za 40 minut, bez pomůcek.'] : ['Projdi tahák na písemnou', 'Na písemnou si můžeš vzít vytištěné materiály.']; go = it.v; }
+  return { t, d, go, a, n, ok };
+}
+const dm = d => `${d.getDate()}. ${d.getMonth() + 1}.`;
+function planHTML() {
+  const p = planToday(), T = planTarget();
+  if (!T && !p.items.length) return '';
+  const rows = p.items.map(planRow), ok = rows.filter(r => r.ok).length, nx = rows.find(r => !r.ok), any = rows.some(r => r.a > 0);
+  const nw = newCards().length, pl = proofsLeft().length, iN = p.items.find(i => i.k === 'new'), iD = p.items.find(i => i.k === 'dk');
+  const ends = Math.max(iN ? Math.ceil(nw / iN.keys.length) : 0, iD ? Math.ceil(pl / iD.ids.length) : 0);
+  const pace = ends > 1 ? `Tímhle tempem máš všechny pojmy, definice, věty a důkazy jednou projité do ${dm(dOf(isoToday(), ends))}` + (T ? ` Zkouška je ${dm(dOf(T.d))}` : '') : '';
+  return `<section class="dnes" aria-labelledby="dnesH"><div class="dnes-h"><div><h2 class="h2" id="dnesH">${nx ? 'Dnešní plán' : 'Dnešní plán máš hotový'}</h2><p class="muted small">${ok} z ${rows.length} hotovo${T && !T.own ? ` · počítá se s nejbližším termínem ${fmtS(dOf(T.d))}, svůj si vyber níž` : ''}</p></div>
+${nx ? `<button type="button" class="pill" data-go="${nx.go}">${any || ok ? 'Pokračovat' : 'Začít'}</button>` : '<button type="button" class="pill ghost" data-act="plan-more">Přidat další porci</button>'}</div>
+<ol class="dnes-l">${rows.map(r => `<li class="${r.ok ? 'ok' : ''}"><button type="button" data-go="${r.go}"><span class="dnes-c" aria-hidden="true">${r.ok ? '✓' : ''}</span><span class="hp-pt"><b>${r.t}</b><small>${r.d}</small></span><span class="dnes-n">${r.ok ? '<span class="vh">hotovo</span>' : r.n > 1 ? `${r.a} / ${r.n}` : ''}</span><span class="hp-go" aria-hidden="true">›</span></button></li>`).join('')}</ol>
+${pace ? `<p class="muted small">${pace}</p>` : ''}</section>`;
+}
+
+/* ---------- kartičky ---------- */
+const KC_RE = /^(?:ustni-karticky-(pojmy|definice|vety|dukazy)|karticky-(opakovani|nove))$/;
+const kcSrc = v => { const m = v.match(KC_RE); return m ? m[1] || m[2] : null; };
+function fcQueue(src, all) {
+  if (src === 'opakovani' || src === 'nove') {
+    const it = planToday().items.find(i => i.k === (src === 'nove' ? 'new' : 'rep')), left = it ? it.keys.filter(k => !gradedToday(k)) : [];
+    if (left.length) return left;
+    return src === 'nove' ? newCards().slice(0, FC_SIZE) : srsDue().slice(0, 2 * FC_SIZE);
+  }
+  const key = id => src + ':' + id;
+  if (all) return deckIds(src).map(key);
+  const kn = deckKnown(src), s = srsAll(), due = srsDue([src]), rest = deckIds(src).map(key).filter(k => !due.includes(k) && !kn[k.slice(src.length + 1)] && !(s[k] && s[k].t === isoToday()));
+  return due.concat(rest).slice(0, FC_SIZE);
+}
+function fcStart(src, all) { const q = fcQueue(src, all); state.fc = { src, q, total: q.length, flip: false, n: [0, 0, 0], seen: {} }; }
+const stmtHTML = p => p.stmt.replace(/\\\[([\s\S]*?)\\\]/g, (_, t) => mathBox('stmt-m', t));
+function fcFace(key) {
+  const i = key.indexOf(':'), kind = key.slice(0, i), id = key.slice(i + 1), D = DECKS[kind]; /* druh a číslo věty jdou do štítku, název do nadpisu */
+  if (kind === 'pojmy' || kind === 'definice') { const it = kdItem(kind, id); return { D, t: it.t, back: `<div class="kd-def">${it.def}</div><p class="fc-say">${it.say}</p>`, go: `ustni-${kind}-${id}`, more: 'Vysvětlení s příklady' }; }
+  const p = proofById(id), t = p.name;
+  if (kind === 'vety') return { D, t, no: p.no, back: `<div class="kd-def">${stmtHTML(p)}</div>${p.plain ? `<p class="fc-say">${p.plain}</p>` : ''}`, go: (LID[id] ? 'lidsky-' : 'dukaz-') + id, more: LID[id] ? 'Důkaz lidsky' : 'Celá stránka věty' };
+  const L = LID[id];
+  return { D, t, no: p.no, front: `<div class="kd-def">${stmtHTML(p)}</div>`, back: `<p class="fc-hook">${L.hook}</p><ol class="fc-steps">${L.parts.flatMap(x => x[2]).map(r => `<li><b>${r.q}</b> ${r.s}</li>`).join('')}</ol>`, go: 'lidsky-' + id, more: 'Celý důkaz lidsky' };
+}
+const inDays = n => n === 1 ? 'zítra' : `za ${n} ${dayWord(n)}`;
+function viewCards(src) {
+  if (!state.fc || state.fc.src !== src) fcStart(src);
+  const fc = state.fc, own = DECKS[src], name = own ? own.t : src === 'nove' ? 'Nové kartičky' : 'Opakování', done = fc.total - fc.q.length;
+  const back = own ? ['karticky', 'Zpět na kartičky'] : ['domu', 'Zpět na dnešní plán'];
+  if (!fc.q.length) {
+    const s = fc.n, more = own ? fcQueue(src).length : 0;
+    return band('', R`<span class="eyebrow">Kartičky · ${name}</span><div class="fcard fdone"><h1 class="h2">${fc.total ? 'Hotovo' : 'Teď tu nic nečeká'}</h1>
+<p class="muted">${fc.total ? `Napoprvé: umím ${s[2]}, s chybou ${s[1]}, nevím ${s[0]}. Karty se vrátí samy, až bude čas je zopakovat.` : 'Karty k opakování se objeví samy podle toho, jak ti šly minule.'}</p>
+<div class="ctas">${more ? `<button class="pill" data-act="fc-next">Dalších ${more}</button>` : own ? '<button class="pill" data-act="fc-all">Projít znovu všechny</button>' : ''}<button class="pill${own ? ' ghost' : ''}" data-go="${back[0]}">${back[1]}</button></div></div>`, 'center narrow');
+  }
+  const key = fc.q[0], f = fcFace(key), r = srsAll()[key], nx = g => inDays(srsNext(r, g).n);
+  return band('tight', R`<div class="kprog"><div class="meter"><i style="width:${100 * done / fc.total}%"></i></div><span class="muted small">${name} · ${done + 1} z ${fc.total}</span></div>
+<div class="fcard${fc.flip ? ' flipped' : ''}"><span class="eyebrow">${f.D.one}${f.no ? ' · ' + f.no : ''}</span><h1 class="h2">${f.t}</h1>${fc.flip ? R`${f.back}
+<div class="fc-g" role="group" aria-label="Jak ti to šlo?"><button class="pill ghost" data-act="fc-g" data-g="0"><b>Nevím</b><small>ještě dnes</small></button><button class="pill ghost" data-act="fc-g" data-g="1"><b>S chybou</b><small>${nx(1)}</small></button><button class="pill" data-act="fc-g" data-g="2"><b>Umím</b><small>${nx(2)}</small></button></div>
+<button class="more" data-go="${f.go}">${f.more}</button>` : R`${f.front || ''}<p class="muted">${f.D.ask}</p><div class="ctas"><button class="pill" data-act="fc-flip">Otočit kartu</button></div>`}</div>
+<p class="muted small fc-keys">${fc.flip ? 'Klávesy: 1 nevím, 2 s chybou, 3 umím' : 'Klávesa: mezerník'}</p>
+<button class="more" data-go="${back[0]}">Ukončit</button>`, 'center narrow');
+}
+function fcAct(act, g) {
+  const fc = state.fc; if (!fc) return;
+  if (act === 'fc-all') fcStart(fc.src, true);
+  else if (act === 'fc-next') fcStart(fc.src);
+  else if (act === 'fc-flip') fc.flip = true;
+  else if (act === 'fc-g' && fc.q.length) { const key = fc.q.shift(); srsGrade(key, g); if (!fc.seen[key]) { fc.n[g]++; fc.seen[key] = 1; } if (g === 0) fc.q.splice(Math.min(3, fc.q.length), 0, key); fc.flip = false; }
+  render(); window.scrollTo({ top: 0 });
+}
+function viewDecks() {
+  const due = srsDue().length;
+  return band('tight', R`<span class="eyebrow">Ústní zkouška</span><h1 class="h1">Kartičky</h1>
+<p class="sub">Co umíš, vrátí se za pár dní. Co neumíš, vrátí se hned a znovu zítra.</p>
+<div class="ctas">${due ? `<button class="pill" data-go="karticky-opakovani">Zopakovat ${due} ${plural(due, 'kartičku', 'kartičky', 'kartiček')}</button>` : ''}<button class="pill${due ? ' ghost' : ''}" data-go="karticky-nove">Nové kartičky</button></div>`, 'center')
+    + band('alt', `<div class="otiles four">${Object.keys(DECKS).map(k => oralTile('ustni-karticky-' + k, DECKS[k].eb, DECKS[k].t, DECKS[k].d, deckCount(k), deckIds(k).length, 'umíš')).join('')}</div>`);
+}
+
+/* ---------- trénink příkladů po jednom ---------- */
+const TR_RE = /^trenink-(odm|nte|skala|fl|cvf|zk|zfl|der|pr)$/;
+const topicPicker = (tk, pre) => { const [grp] = topicSec(tk); return `<div class="seg pseg" role="tablist" aria-label="Druh příkladů">${PGROUPS.map(g => `<button type="button" role="tab" data-go="${pre}-${g.sec[0][1][0]}" aria-pressed="${g === grp}" aria-selected="${g === grp}">${g.l}</button>`).join('')}</div>
+<div class="ptopics">${grp.sec.map(([l, ks]) => ks.map(k => `<button class="ptopic" data-go="${pre}-${k}" aria-pressed="${k === tk}"><small>${l}</small><b>${PLABEL[k]}</b></button>`).join('')).join('')}</div>`; };
+/* další typ: nejdřív ten, co minule nevyšel, pak nezkoušené, pak ty s nejkratší řadou úspěchů */
+function trNext(tk) {
+  const f = store.get('fam', {}), old = state.tr && state.tr.tk === tk ? state.tr : { back: [], id: null };
+  const back = old.back.map(([id, w]) => [id, w - 1]); let id;
+  const i = back.findIndex(x => x[1] <= 0);
+  if (i >= 0) id = back.splice(i, 1)[0][0];
+  else {
+    const ids = famIds(tk).filter(x => x !== old.id && !back.some(b => b[0] === x)), pool = ids.length ? ids : famIds(tk);
+    id = pool.find(x => !f[x]) || pick(Math.random, pool.filter(x => f[x].s === Math.min(...pool.map(y => f[y].s))));
+  }
+  state.tr = { tk, id, seed: 1e6 + Math.floor(Math.random() * 1e8), back, st: 'ask' };
+}
+function viewTrain(tk) {
+  if (!state.tr || state.tr.tk !== tk) trNext(tk);
+  store.set('topic', state.topic = tk);
+  const T = state.tr, p = makeProblem(T.id, T.seed), n = famIds(tk).length, m = topicMastered(tk), dn = denGet().pr[tk] || 0, [grp, sl] = topicSec(tk);
+  const ans = p.proof ? '' : `<div class="tr-ans"><span class="lbl">Výsledek</span><div class="ans">${p.ansHtml ? `<div class="txt">${p.ansHtml}</div>` : I(p.ans)}</div></div>`;
+  const sol = open => `<details class="sol"${open ? ' open' : ''}><summary>${p.proof ? 'Důkaz' : 'Řešení'}</summary><div data-filled="1">${p.sol}</div></details>`;
+  const act = T.st === 'ask' ? `<div class="ctas tr-b"><button class="pill" data-act="tr-show">${p.proof ? 'Zkontrolovat důkaz' : 'Zkontrolovat výsledek'}</button><button class="pill ghost" data-act="tr-fail">Nevím, ukaž řešení</button></div>`
+    : T.st === 'check' ? `${ans}${sol(!!p.proof)}<p class="tr-q"><b>Vyšlo ti to?</b></p><div class="ctas tr-b"><button class="pill ghost" data-act="tr-fail">Nevyšlo</button><button class="pill" data-act="tr-ok">Vyšlo</button></div>`
+    : `${ans}${sol(true)}<p class="muted small">Stejný typ s jinými čísly dostaneš za chvíli znovu.</p><div class="ctas tr-b"><button class="pill" data-act="tr-next">Další příklad</button></div>`;
+  return band('tight', R`<span class="eyebrow">Trénink · ${grp.l.toLowerCase()} · ${sl}</span><h1 class="h1">${PLABEL[tk]}</h1>
+<div class="kprog"><div class="meter"><i style="width:${100 * m / n}%"></i></div><span class="muted small">Zvládnuté typy ${m} z ${n} · dnes ${dn} ${plural(dn, 'příklad', 'příklady', 'příkladů')}</span></div>`, 'center')
+    + band('alt', `<article class="card tr-card" id="trCard"><div class="task">${p.task}</div>${act}</article>
+<p class="muted small">Typ je zvládnutý, když ti vyjde dvakrát po sobě. <button type="button" class="linkbtn" data-go="priklady-${tk}">Zobrazit příklady jako seznam</button></p>`, 'narrow')
+    + band('', `<h2 class="h3">Trénovat něco jiného</h2>${topicPicker(tk, 'trenink')}`, 'center');
+}
+function trAct(act) {
+  const T = state.tr; if (!T) return;
+  const grade = ok => {
+    const f = store.get('fam', {}), r = f[T.id] || { n: 0, ok: 0, s: 0 }; r.n++; if (ok) { r.ok++; r.s++; } else r.s = 0; f[T.id] = r; store.set('fam', f);
+    const d = denGet(); d.pr[T.tk] = (d.pr[T.tk] || 0) + 1; store.set('den', d);
+  };
+  if (act === 'tr-show') T.st = 'check';
+  else if (act === 'tr-fail') { grade(false); T.st = 'sol'; T.back.push([T.id, 3]); }
+  else if (act === 'tr-ok') { grade(true); trNext(T.tk); toast('Vyšlo. Tady je další.'); }
+  else if (act === 'tr-next') trNext(T.tk);
+  render();
+  if (act === 'tr-ok' || act === 'tr-next') window.scrollTo({ top: 0 });
+}
+
+/* ---------- body za jednotlivé příklady písemky ---------- */
+const partInput = (k, max, v) => `<label class="ppts no-print">Moje body <input type="number" inputmode="numeric" min="0" max="${max}" data-part="${k}" value="${typeof v === 'number' ? v : ''}"> / ${max}</label>`;
+function savePart(inp) {
+  const cur = currentRecord(); if (!cur) return;
+  const T = TESTDEF[cur.kind], k = +inp.dataset.part, v = parseInt(inp.value, 10), parts = (cur.rec.parts || T.pts.map(() => null)).slice();
+  parts[k] = isNaN(v) ? null : clamp(v, 0, T.pts[k]); cur.rec.parts = parts;
+  const all = parts.every(x => typeof x === 'number');
+  /* body bez všech příkladů se jen uloží, součet se zapíše až ze všech */
+  if (all) { saveScore(parts.reduce((a, x) => a + x, 0), parts); return; }
+  const mt = state.view.match(TEST_RE);
+  if (mt) store.set(T.key(+mt[2]), cur.rec); else { const rnd = store.get('rnd', {}); rnd[state.randomSeed] = { ...cur.rec, kind: cur.kind }; store.set('rnd', rnd); }
+}
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-part]')) { const m = +e.target.max, v = parseInt(e.target.value, 10); if (!isNaN(v)) e.target.value = clamp(v, 0, m); savePart(e.target); } });
+
+/* ---------- teorie po částech ----------
+   Kapitola se dělí podle nadpisů h3 na úrovni kapitoly: adresa #teorie-<kapitola>-<část>. */
+const TH_LINKS = {
+  vyroky: [['lidsky-t1', 'Důkaz De Morganových pravidel'], ['ustni-definice', 'Definice']],
+  realna: [['ustni-karticky-definice', 'Kartičky s definicemi'], ['lidsky-t3', 'Důkaz věty o supremu']],
+  posloupnosti: [['trenink-odm', 'Trénink: rozdíl odmocnin'], ['trenink-nte', 'Trénink: n-tá odmocnina'], ['trenink-skala', 'Trénink: škála'], ['trenink-zk', 'Trénink: zkouškové limity']],
+  funkce: [['trenink-fl', 'Trénink: zápočtové limity'], ['trenink-zfl', 'Trénink: zkouškové limity']],
+  derivace: [['trenink-der', 'Trénink: spojitost a derivace']],
+  prubeh: [['trenink-pr', 'Trénink: průběh funkce']],
+  rn: [['ustni-karticky-definice', 'Kartičky s definicemi']]
+};
+let TH_PARTS = null;
+function thParts() {
+  if (TH_PARTS) return TH_PARTS;
+  TH_PARTS = THEORY.flatMap(ch => {
+    const cuts = [], re = /<(\/?)(div|h3)\b[^>]*>/g; let m, depth = 0;
+    while ((m = re.exec(ch.html))) { if (m[2] === 'div') depth += m[1] ? -1 : 1; else if (!m[1] && depth === 0) cuts.push(m.index); }
+    const head = cuts.length ? ch.html.slice(0, cuts[0]) : ch.html, out = [];
+    const lead = /class="thm"/.test(head) ? '' : head;
+    if (!lead) out.push({ t: cuts.length ? 'Základ' : ch.title, html: head });
+    cuts.forEach((c, i) => { const h = ch.html.slice(c, cuts[i + 1]); out.push({ t: h.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1], html: (i === 0 ? lead : '') + h }); });
+    return out.map((x, i) => ({ ...x, ch, i, n: out.length, go: `teorie-${ch.id}` + (i ? '-' + (i + 1) : '') }));
+  });
+  return TH_PARTS;
+}
+const thPart = v => thParts().find(x => x.go === v) || null;
+const thTitle = t => t.replace(/\s*\((?:\d+\.(?:–\d+\.)? přednáška)\)\s*$/, '');
+const thMath = h => h.replace(/\\\[([\s\S]*?)\\\]/g, (_, t) => /\\begin/.test(t) ? `\\[${t}\\]` : mathBox('th-m', t));
+function viewTheoryHome() {
+  return band('tight', R`<span class="eyebrow">Teorie a postupy</span><h1 class="h1">Celý semestr přehledně</h1><p class="sub">Vyber si část. Na konci každé je odkaz na procvičení.</p>`, 'center')
+    + band('alt', `<div class="thl">${THEORY.map(ch => `<section class="card"><h2 class="h3">${ch.title}</h2><ol>${thParts().filter(x => x.ch === ch).map(x => `<li><button type="button" data-go="${x.go}"><span>${thTitle(x.t)}</span><span class="hp-go" aria-hidden="true">›</span></button></li>`).join('')}</ol></section>`).join('')}</div>
+<p class="muted small">Chceš hledat v textu nebo tisknout? <button type="button" class="linkbtn" data-go="teorie-vse">Celá teorie na jedné stránce</button></p>`);
+}
+function viewTheoryPart(x) {
+  const all = thParts(), i = all.indexOf(x), prev = all[i - 1], next = all[i + 1], sib = all.filter(y => y.ch === x.ch);
+  const nb = (y, nx) => y ? `<button class="pp-nb${nx ? ' nx' : ''}" data-go="${y.go}"><span class="pp-dir">${nx ? 'Další ›' : '‹ Předchozí'}</span><span class="pp-no">${y.ch.title}</span><b>${thTitle(y.t)}</b></button>` : '<span></span>';
+  return `<div class="pbar"><div class="in"><button class="more back" data-go="teorie">‹ Teorie</button><span class="pbar-t"><b>${x.ch.title}</b></span>
+<span class="pbar-nav"><button class="pbar-a" ${prev ? `data-go="${prev.go}"` : 'disabled'} aria-label="Předchozí část">‹</button><span class="muted small">${x.i + 1} / ${x.n}</span><button class="pbar-a" ${next ? `data-go="${next.go}"` : 'disabled'} aria-label="Další část">›</button></span></div></div>`
+    + band('pp-head tight', `<span class="eyebrow">${x.n > 1 ? x.ch.title : 'Teorie'}</span><h1 class="h1">${thTitle(x.t)}</h1>${x.n > 1 ? `<div class="chips">${sib.map(y => `<button class="chip" data-go="${y.go}" aria-pressed="${y === x}">${thTitle(y.t)}</button>`).join('')}</div>` : ''}`, 'narrow')
+    + band('alt', `<div class="topic">${thMath(x.html.replace(/<h3[^>]*>[\s\S]*?<\/h3>/, ''))}</div>
+${(TH_LINKS[x.ch.id] || []).length ? `<div class="th-pr"><h2 class="h3">Procvič si to</h2><div class="ctas">${TH_LINKS[x.ch.id].map(([go, t], j) => `<button class="pill${j ? ' ghost' : ''}" data-go="${go}">${t}</button>`).join('')}</div></div>` : ''}
+<nav class="pp-next" aria-label="Předchozí a další část">${nb(prev)}${nb(next, true)}</nav>`, 'narrow');
+}
+
 /* ---------- Tahák, Skutečné písemky, hledání přes celý web, „Co dál“ na úvodu ---------- */
 
 /* ===== Tahák na písemnou zkoušku (literatura je u písemné části povolená) =====
@@ -8886,14 +9241,14 @@ function searchIndex() {
   lidList().forEach(p => out.push({ k: 'Důkaz lidsky', t: `${p.no} ${p.name}`, d: LID[p.id].hook, go: 'lidsky-' + p.id }));
   KEYS.forEach(it => out.push({ k: 'Klíčový pojem', t: it.t, d: it.short, go: 'ustni-pojmy-' + it.id }));
   DEFS.forEach(it => out.push({ k: 'Definice', t: it.t, d: it.short, go: 'ustni-definice-' + it.id }));
-  THEORY.forEach(th => {
-    out.push({ k: 'Teorie', t: th.title, d: 'kapitola teorie', go: 'teorie-' + th.id });
-    for (const m of th.html.matchAll(/<span class="lbl">(.*?)<\/span>/g)) if (!/\\[a-z]/.test(m[1])) out.push({ k: 'Teorie', t: strip(m[1]).replace(/\$\{[^}]*\}/g, ''), d: th.title, go: 'teorie-' + th.id });
+  THEORY.forEach(th => out.push({ k: 'Teorie', t: th.title, d: 'kapitola teorie', go: 'teorie-' + th.id }));
+  thParts().forEach(th => {
+    for (const m of th.html.matchAll(/<span class="lbl">(.*?)<\/span>/g)) if (!/\\[a-z]/.test(m[1])) out.push({ k: 'Teorie', t: strip(m[1]).replace(/\$\{[^}]*\}/g, ''), d: th.ch.title, go: th.go });
   });
-  Object.entries(PLABEL).forEach(([tk, l]) => { const [g, sl] = topicSec(tk); out.push({ k: 'Příklady', t: l, d: `${g.l} · ${sl}`, go: 'priklady-' + tk }); });
+  Object.entries(PLABEL).forEach(([tk, l]) => { const [g, sl] = topicSec(tk); out.push({ k: 'Trénink', t: l, d: `${g.l} · ${sl} · po jednom`, go: 'trenink-' + tk }); out.push({ k: 'Příklady', t: l, d: `${g.l} · ${sl}`, go: 'priklady-' + tk }); });
   [['pisemky-zk', 'Písemná zkouška', 'cvičné zkouškové písemky'], ['pisemky-p3', '3. zápočtová písemka', 'cvičné písemky'], ['pisemky-p2', '2. zápočtová písemka', 'cvičné písemky'],
    ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'postupy, známé limity, derivace, goniometrické vzorce, PDF k tisku'], ['pisemky-archiv', 'Skutečné písemky z minulosti', 'archivy a jak se liší'],
-   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['lidsky', 'Důkazy lidsky', 'proč se každý krok důkazu dělá'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto'], ['tisk', 'Dokumenty k vytisknutí', 'PDF ke stažení: definice, věty, klíčové pojmy, důkazy, tahák']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
+   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['lidsky', 'Důkazy lidsky', 'proč se každý krok důkazu dělá'], ['karticky', 'Kartičky', 'pojmy, definice, znění vět a kostry důkazů s opakováním'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto'], ['tisk', 'Dokumenty k vytisknutí', 'PDF ke stažení: definice, věty, klíčové pojmy, důkazy, tahák']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
   out.forEach(o => { o.ft = fold(o.t); o.fd = fold(o.d); });
   return SEARCH_IDX = out;
 }
@@ -8924,28 +9279,6 @@ function renderSearch(q) {
     : res.length ? res.map((o, i) => `<button type="button" class="srch-i${i ? '' : ' on'}" role="option" data-go="${o.go}"><span class="srch-k">${o.k}</span><b>${esc(o.t)}</b><span>${esc(o.d)}</span></button>`).join('') : '<p class="srch-hint">Nic nenalezeno.</p>';
 }
 
-/* ===== „Co dál“ na úvodní stránce ===== */
-function nextStep() {
-  const ev = EVENTS.find(e => daysTo(e.d) >= 0 && !/^Zkouška/.test(e.what));
-  if (ev && !store.get('wDone', false) && daysTo(ev.d) <= 14) {
-    const kind = kindOf(ev), dn = daysTo(ev.d), done = doneCount(kind), first = firstOpenTest(kind);
-    if (done < 3) return { t: `Napiš cvičnou ${({ p2: '2. zápočtovou písemku', p3: '3. zápočtovou písemku' })[kind] || 'písemku'} č. ${first}`, d: `${dn === 0 ? 'Písemka je dnes' : dn === 1 ? 'Písemka je zítra' : `Do písemky ${dn < 5 ? 'zbývají' : 'zbývá'} ${dn} ${dayWord(dn)}`}. Hotové cvičné: ${done}. Tři na čas jsou minimum.`, go: `${kind}-${pad(first)}`, b: 'Napsat písemku' };
-  }
-  const kk = kdKnown('pojmy'), k1 = KEYS.find(it => !kk[it.id]);
-  if (k1) return { t: `Klíčový pojem: ${k1.t}`, d: `Bez klíčových pojmů je ústní automaticky F. Umíš ${Object.keys(kk).length} z ${KEYS.length}.`, go: 'ustni-pojmy-' + k1.id, b: 'Naučit se' };
-  if (doneCount('zk') < 3) { const f = firstOpenTest('zk'); return { t: `Napiš zkouškovou písemku č. ${f}`, d: 'Čtyři příklady za 120 minut. Na úspěch potřebuješ víc než 25 z 50 bodů.', go: `zk-${pad(f)}`, b: 'Napsat písemku' }; }
-  const known = knownSet();
-  const p = PROOFS.find(x => REQ.L.includes(x.id) && !known[x.id]) || PROOFS.find(x => REQ.T.includes(x.id) && !known[x.id]);
-  if (p) return { t: `Důkaz: ${p.no} ${p.name}`, d: `${REQ.T.includes(p.id) ? 'Věta s obtížnějším důkazem' : 'Věta s lehčím důkazem'} z požadavků k ústní. Umíš ${knownCount()} z ${PROOF_TOTAL}.`, go: 'dukaz-' + p.id, b: 'Projít důkaz' };
-  const dk = kdKnown('definice'), d1 = DEFS.find(it => !dk[it.id]);
-  if (d1) return { t: `Definice: ${d1.t}`, d: `Umíš ${Object.keys(dk).length} z ${DEFS.length} definic.`, go: 'ustni-definice-' + d1.id, b: 'Naučit se' };
-  const f = firstOpenTest('zk');
-  return { t: 'Napiš další zkouškovou písemku', d: 'Důkazy, pojmy i definice máš odškrtané. Teď hlavně počítat na čas.', go: `zk-${pad(f)}`, b: 'Napsat písemku' };
-}
-function nextStepHTML() {
-  const n = nextStep();
-  return `<div class="nextstep"><span class="hp-tag">Co dál</span><span class="ns-txt"><b>${esc(n.t)}</b><small>${esc(n.d)}</small></span><button class="pill sm" data-go="${n.go}">${n.b}</button></div>`;
-}
 
 /* ---------- FX: přechody mezi stránkami, odhalování při scrollu, světlo pod kurzorem, počítání čísel ----------
    Jen opacity a transform (běží na GPU, neblokují scroll). Při prefers-reduced-motion se nic nehýbe. */
@@ -9097,7 +9430,7 @@ function probHTML(p, label, opts = {}) {
 <div class="card-h"><span class="pid">${label}</span><span class="tag">${opts.pts ? TOPICS[p.topic].short.replace(/ · \d+ b\.$/, '') : TOPICS[p.topic].short}${p.proof ? ' · důkaz' : ''}</span>${p.hard ? '<span class="tag hard">extra těžký</span>' : p.star ? '<span class="tag hot">těžší</span>' : ''}${opts.pts ? `<span class="pts">${opts.pts}</span>` : ''}</div>
 <div class="task">${p.task}</div>
 ${p.proof ? '' : R`<details class="res"><summary>Výsledek</summary><div class="ans">${p.ansHtml ? `<div class="txt">${p.ansHtml}</div>` : I(p.ans)}</div></details>`}
-<details class="sol" data-k="${k}"><summary>${p.proof ? 'Důkaz' : 'Řešení'}</summary><div></div></details>
+<details class="sol" data-k="${k}"><summary>${p.proof ? 'Důkaz' : 'Řešení'}</summary><div></div></details>${opts.part || ''}
 </article>`;
 }
 
@@ -9110,6 +9443,7 @@ const NAV = [
     ['lidsky', 'Důkazy lidsky', `Proč se každý krok dělá · ${lidList().length} důkazů ke zkoušce`],
     ['ustni-pojmy', 'Klíčové pojmy', `14 pojmů, bez nich je F · umíš ${kdCount('pojmy')} z ${KEYS.length}`],
     ['ustni-definice', 'Definice', `45 definic s příklady · umíš ${kdCount('definice')} z ${DEFS.length}`],
+    ['karticky', 'Kartičky', `Pojmy, definice, věty a kostry důkazů · dnes k zopakování ${srsDue().length}`],
     ['ustni-kolo', 'Losovací kolo', 'Náhodný pojem, definice nebo věta a celé zadání nanečisto']] },
   { id: 'priklady', l: 'Příklady', groups: true },
   { id: 'pisemky', l: 'Písemky', sub: () => [
@@ -9137,12 +9471,12 @@ const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('cs-CZ', { wee
 const fmtY = iso => new Date(iso + 'T00:00:00').toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' });
 function dayWord(n) { return n === 1 ? 'den' : (n >= 2 && n <= 4) ? 'dny' : 'dní'; }
 
-const navCur = v => TEST_RE.test(v) || v === 'nahodna' ? 'pisemky' : (PROOF_RE.test(v) || v === 'dukazy' || v === 'lidsky' || LID_RE.test(v)) ? 'ustni' : v.split('-')[0];
+const navCur = v => TR_RE.test(v) ? 'priklady' : /^karticky/.test(v) ? 'ustni' : TEST_RE.test(v) || v === 'nahodna' ? 'pisemky' : (PROOF_RE.test(v) || v === 'dukazy' || v === 'lidsky' || LID_RE.test(v)) ? 'ustni' : v.split('-')[0];
 const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 function navMenuHTML(n, v) {
   if (n.sub) return `<div class="dd-list">${n.sub().map(([go, t, d]) => { const tk = v.match(TEST_RE), tkind = tk && ({ h2: 'p2', h3: 'p3' }[tk[1]] || tk[1]);
-    const on = v === go || (go === 'dukazy' && PROOF_RE.test(v)) || (go !== n.id && v.startsWith(go + '-')) || (tkind && go === 'pisemky-' + tkind); return `<button type="button" class="dd-i" data-go="${go}"${on ? ' aria-current="page"' : ''}><b>${t}</b><span>${d}</span></button>`; }).join('')}</div>`;
-  const curT = v.startsWith('priklady') ? (v.split('-')[1] || state.topic) : null;
+    const on = v === go || (go === 'dukazy' && PROOF_RE.test(v)) || (go === 'karticky' && KC_RE.test(v)) || (go !== n.id && v.startsWith(go + '-')) || (tkind && go === 'pisemky-' + tkind); return `<button type="button" class="dd-i" data-go="${go}"${on ? ' aria-current="page"' : ''}><b>${t}</b><span>${d}</span></button>`; }).join('')}</div>`;
+  const curT = v.startsWith('priklady') || TR_RE.test(v) ? (v.split('-')[1] || state.topic) : null;
   return `<div class="dd-cols">${PGROUPS.map(g => `<div class="dd-col"><span class="dd-h">${g.l}</span>${g.sec.map(([sl, ks]) => ks.map(tk => `<button type="button" class="dd-i" data-go="priklady-${tk}"${curT === tk ? ' aria-current="page"' : ''}><b>${PLABEL[tk]}</b><span>${sl}</span></button>`).join('')).join('')}</div>`).join('')}</div>`;
 }
 function renderNav() {
@@ -9166,7 +9500,10 @@ function viewTitle(v) {
   if (v === 'nahodna') return 'Náhodná písemka';
   if (v === 'domu') return null;
   const kd = v.match(KD_RE); if (kd) { const it = kd[2] && kdItem(kd[1], kd[2]); return it ? `${it.t} · ${KD[kd[1]].title}` : KD[kd[1]].title; }
-  const kc = v.match(KC_RE); if (kc) return 'Kartičky · ' + KD[kc[1]].title;
+  if (v === 'karticky') return 'Kartičky';
+  const kc = kcSrc(v); if (kc) return 'Kartičky · ' + (DECKS[kc] ? DECKS[kc].t : kc === 'nove' ? 'Nové' : 'Opakování');
+  const tr = v.match(TR_RE); if (tr) return 'Trénink · ' + PLABEL[tr[1]];
+  const tp = thPart(v); if (tp) return `${thTitle(tp.t)} · Teorie`;
   if (v === 'ustni-kolo') return 'Losovací kolo';
   if (v === 'tisk') return 'Dokumenty k vytisknutí';
   if (v.startsWith('priklady')) return 'Příklady · ' + (PLABEL[v.split('-')[1] || state.topic] || '');
@@ -9189,6 +9526,8 @@ function go(token, push = true, restore = false) {
   if (push) { try { history.pushState({ v: token }, '', '#' + token); } catch { } }
   PREV_LAST = store.get('last', null); store.set('last', token);
   if (TEST_RE.test(token)) store.set('resume', { v: token, t: Date.now() });
+  denGo(token);
+  if (KC_RE.test(token) && (!/^(ustni-|dukaz-|lidsky-|teorie-)/.test(from) || (state.fc && !state.fc.q.length))) state.fc = null; /* z karty na vysvětlení a zpět kolo pokračuje */
   const doIt = () => {
     state.fxAnim = true;
     render();
@@ -9220,8 +9559,8 @@ function resumeHTML() {
   return out.length ? `<div class="resume"><span class="muted small">Pokračuj, kde jsi skončil(a):</span><div class="chips">${out.join('')}</div></div>` : '';
 }
 const PLANS = {
-  p2: ['2. písemku', [['Pochop recepty', 'Rozdíl odmocnin, n-tá odmocnina a škála. Tři postupy na jedné stránce.', 'teorie-posloupnosti', 'Postupy'], ['Spočítej příklady', 'Od každého typu pár variant. Řešení otevírej až po vlastním pokusu.', 'priklady-odm', 'Příklady'], ['Piš na čas', 'Cvičné písemky se stopkami. Na úspěch potřebuješ 20 z 30 bodů.', 'pisemky', 'Písemky']]],
-  p3: ['3. písemku', [['Pochop limity funkcí', 'Postupy na podíl odmocnin a polynomů, známé limity a složenou funkci.', 'teorie-funkce', 'Teorie'], ['Spočítej příklady', 'Typy ze 3. písemky, každý s celým řešením.', 'priklady-fl', 'Příklady'], ['Piš na čas', 'Cvičné 3. písemky se stopkami. Na úspěch 20 z 30 bodů.', 'pisemky', 'Písemky']]],
+  p2: ['2. písemku', [['Pochop recepty', 'Rozdíl odmocnin, n-tá odmocnina a škála. Tři postupy na jedné stránce.', 'teorie-posloupnosti', 'Postupy'], ['Spočítej příklady', 'Po jednom, řešení až po vlastním pokusu.', 'trenink-odm', 'Příklady'], ['Piš na čas', 'Cvičné písemky se stopkami. Na úspěch potřebuješ 20 z 30 bodů.', 'pisemky', 'Písemky']]],
+  p3: ['3. písemku', [['Pochop limity funkcí', 'Postupy na podíl odmocnin a polynomů, známé limity a složenou funkci.', 'teorie-funkce', 'Teorie'], ['Spočítej příklady', 'Typy ze 3. písemky po jednom, každý s celým řešením.', 'trenink-fl', 'Příklady'], ['Piš na čas', 'Cvičné 3. písemky se stopkami. Na úspěch 20 z 30 bodů.', 'pisemky', 'Písemky']]],
   zk: ['zkoušku', [['Důkazy na ústní', 'Každá věta krok za krokem, s režimem zkoušení.', 'dukazy', 'Důkazy'], ['Průběh funkce', 'Nejvíc bodů na písemné části. Spočítej co nejvíc variant.', 'priklady-pr', 'Příklady'], ['Zkouškové písemky', 'Čtyři příklady za 50 bodů. Potřebuješ víc než 25.', 'pisemky', 'Písemky']]]
 };
 const fmtS = d => d.toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric' });
@@ -9245,7 +9584,7 @@ function examPanel() {
   const prep = `<div class="hp-rows">${row('pisemky-zk', 'Zkouškové písemky', doneCount('zk'), TESTDEF.zk.n, 'napsáno')}${row('dukazy', 'Důkazy', known, PROOF_TOTAL, 'umíš')}${row('ustni-pojmy', 'Klíčové pojmy', kp, KEYS.length, 'umíš')}${row('ustni-definice', 'Definice', kd, DEFS.length, 'umíš')}</div>
 ${zs.n ? `<p class="hp-stat">Průměr zkouškových písemek: <b>${fmt1(zs.avg)}</b> z 50 b. (na úspěch víc než 25)</p>` : ''}
 ${btns}
-<div class="hp-links"><button type="button" class="more" data-go="priklady-zk">Příklady ke zkoušce</button><button type="button" class="more" data-go="pisemky-tahak">Tahák</button><button type="button" class="more" data-go="ustni-kolo">Losovací kolo</button><button type="button" class="more" data-go="ustni">Jak probíhá ústní</button></div>`;
+<div class="hp-links"><button type="button" class="more" data-go="trenink-zk">Příklady ke zkoušce</button><button type="button" class="more" data-go="karticky">Kartičky</button><button type="button" class="more" data-go="pisemky-tahak">Tahák</button><button type="button" class="more" data-go="ustni-kolo">Losovací kolo</button><button type="button" class="more" data-go="ustni">Jak probíhá ústní</button></div>`;
   const top = what => `<div class="hp-top"><span class="hp-tag o">Zkouška</span><span class="hp-what">${what}</span></div>`;
   if (!ch || (ch !== '?' && daysTo(ch) < -1)) {
     const note = ch && ch !== '?' ? `Tvůj termín ${fmtS(dOf(ch))} už proběhl. Jestli jdeš znovu, vyber další.` : '';
@@ -9277,7 +9616,7 @@ ${st.n ? `<p class="hp-stat">Tvůj průměr z ${st.n} ${st.n === 1 ? 'cvičné' 
   }
   const written = Object.keys(TESTDEF).reduce((a, k) => a + statsFor(k).n, 0), zs = statsFor('zk');
   const known = knownCount(), kp = kdCount('pojmy'), kd = kdCount('definice');
-  return band('dark', R`<div class="home-h"><span class="eyebrow">IES FSV UK · ZS 2026/27</span><h1 class="h1">Matematika I</h1></div><div class="hsplit${showW ? '' : ' solo'}">${w}${examPanel()}</div>${nextStepHTML()}${resumeHTML()}${wHidden && next ? '<button type="button" class="hp-hide hp-unhide" data-act="wshow">Zobrazit i zápočet</button>' : ''}`)
+  return band('dark', R`<div class="home-h"><span class="eyebrow">IES FSV UK · ZS 2026/27</span><h1 class="h1">Matematika I</h1></div>${planHTML()}<div class="hsplit${showW ? '' : ' solo'}">${w}${examPanel()}</div>${resumeHTML()}${wHidden && next ? '<button type="button" class="hp-hide hp-unhide" data-act="wshow">Zobrazit i zápočet</button>' : ''}`)
     + band('', R`<div class="row-h"><h2 class="h2">Tvoje čísla</h2><span class="muted small">${store.ok ? 'Ukládá se jen v tomto prohlížeči.' : 'Prohlížeč ukládání blokuje, data vydrží jen do zavření stránky.'}</span></div>
 <div class="stats"><div class="stat"><b>${written}</b><span>${plural(written, 'cvičná písemka', 'cvičné písemky', 'cvičných písemek')} s body</span></div><div class="stat"><b>${zs.n ? fmt1(zs.avg) : '–'}</b><span>průměr zkouškových (z 50)</span></div><div class="stat"><b>${known + kp + kd}</b><span>umíš z ${PROOF_TOTAL + KEYS.length + DEFS.length} důkazů, pojmů a definic</span></div></div>
 ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny výsledky a grafy</button></div>' : ''}
@@ -9317,9 +9656,9 @@ ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past'
 
 /* ---------- Teorie ---------- */
 function viewTheory() {
-  return band('', R`<span class="eyebrow">Teorie a postupy</span><h1 class="h1">Celý semestr přehledně</h1>
+  return band('tight', R`<span class="eyebrow">Teorie a postupy</span><h1 class="h1">Celá teorie na jedné stránce</h1>
 <div class="chips">${THEORY.map(t => `<button class="chip" data-jump="th-${t.id}">${t.title}</button>`).join('')}</div>`, 'center')
-  + THEORY.map((t, i) => band(i % 2 ? '' : 'alt', R`<div class="topic" id="th-${t.id}"><h2 class="h2">${t.title}${t.ready ? '' : '<span class="soon">doplníme</span>'}</h2>${t.html}</div>`, 'narrow')).join('');
+  + THEORY.map((t, i) => band(i % 2 ? '' : 'alt', R`<div class="topic" id="th-${t.id}"><h2 class="h2">${t.title}${t.ready ? '' : '<span class="soon">doplníme</span>'}</h2>${thMath(t.html)}</div>`, 'narrow')).join('');
 }
 
 /* ---------- Sbírka ---------- */
@@ -9343,7 +9682,7 @@ const TOPIC_FAMS = {
 const famIds = tk => TOPIC_FAMS[tk] || Object.keys(FAM).filter(id => FAM[id].topic === tk && !FAM[id].hard);
 const TOPIC_LETTER = { odm: 'A', nte: 'B', skala: 'C', fl: 'D', cvf: 'I', zk: 'E', zfl: 'F', der: 'G', pr: 'H' };
 const topicSec = tk => { for (const g of PGROUPS) for (const [sl, ks] of g.sec) if (ks.includes(tk)) return [g, sl]; return [PGROUPS[0], '']; };
-const PER_TOPIC = 30;
+const PER_TOPIC = 10;
 function genProblems(tk, b, from, to) {
   const ids = famIds(tk), seen = new Set(); let html = '';
   for (let v = 0; v < to; v++) {
@@ -9360,12 +9699,11 @@ function viewProblems() {
   const tk = PLABEL[state.topic] ? state.topic : 'odm', b = state.batch, [grp, sl] = topicSec(tk), n = state.pcount = PER_TOPIC;
   const types = famIds(tk).length;
   return band('', R`<span class="eyebrow">Příklady · ${grp.l.toLowerCase()} · ${sl}</span><h1 class="h1">${PLABEL[tk]}</h1>
-<p class="sub">${types} typů příkladů, každý s výsledkem a celým řešením. Příkladů je neomezeně: další přidáš dole, úplně novou sadu jedním klikem.</p>
-<div class="seg pseg" role="tablist" aria-label="Druh příkladů">${PGROUPS.map(g => `<button type="button" role="tab" data-go="priklady-${g.sec[0][1][0]}" aria-pressed="${g === grp}" aria-selected="${g === grp}">${g.l}</button>`).join('')}</div>
-<div class="ptopics">${grp.sec.map(([l, ks]) => ks.map(k => `<button class="ptopic" data-go="priklady-${k}" aria-pressed="${k === tk}"><small>${l}</small><b>${PLABEL[k]}</b></button>`).join('')).join('')}</div>
-<div class="ctas"><button class="pill ghost" data-act="batch+">Úplně nová sada</button>${b > 0 ? '<button class="more" data-act="batch0">Zpět na první sadu</button>' : ''}</div>`, 'center')
+<p class="sub">${types} typů příkladů, každý s výsledkem a celým řešením. Trénink ti dává příklady po jednom a vrací ty, které nevyšly.</p>
+${topicPicker(tk, 'priklady')}
+<div class="ctas"><button class="pill" data-go="trenink-${tk}">Trénovat po jednom</button><button class="pill ghost" data-act="batch+">Úplně nová sada</button>${b > 0 ? '<button class="more" data-act="batch0">Zpět na první sadu</button>' : ''}</div>`, 'center')
     + band('alt', `<div class="list" id="plist">${genProblems(tk, b, 0, n)}</div>
-<div class="pmore"><button class="pill" data-act="pmore">Načíst dalších 20 příkladů</button><span class="muted small" id="pcount">Zobrazeno ${n} příkladů · sada č. ${b + 1}</span></div>`, 'narrow');
+<div class="pmore"><button class="pill" data-act="pmore">Načíst dalších 10 příkladů</button><span class="muted small" id="pcount">Zobrazeno ${n} příkladů · sada č. ${b + 1}</span></div>`, 'narrow');
 }
 
 /* ---------- Písemky ---------- */
@@ -9393,7 +9731,7 @@ function resultCard(kind) {
   const T = TESTDEF[kind], s = statsFor(kind);
   if (!s.n) return `<div class="note rcard"><span class="tag">${T.title}</span><p class="muted">Zatím žádné body. Napiš písemku a dole zapiš, kolik bodů ti vyšlo.</p></div>`;
   return `<div class="note rcard"><span class="tag">${T.title}</span><div class="rbig"><b>${fmt1(s.avg)}</b><span>průměr z ${T.max} bodů</span></div>
-<div class="rrow"><span>napsáno <b>${s.n}</b></span><span>úspěšnost <b>${Math.round(100 * s.pass / s.n)} %</b></span><span>nejlepší <b>${s.best}</b></span></div>${scoreChart(kind, s.last)}<span class="muted small">Zelené sloupce jsou úspěšné, čára je hranice úspěchu (${kind === 'zk' ? 'víc než 25' : T.pass} bodů).</span></div>`;
+<div class="rrow"><span>napsáno <b>${s.n}</b></span><span>úspěšnost <b>${Math.round(100 * s.pass / s.n)} %</b></span><span>nejlepší <b>${s.best}</b></span></div>${scoreChart(kind, s.last)}${partsHTML(kind)}<span class="muted small">Zelené sloupce jsou úspěšné, čára je hranice úspěchu (${kind === 'zk' ? 'víc než 25' : T.pass} bodů).</span></div>`;
 }
 function resultsBand(cls = 'alt') {
   return band(cls, `<div class="row-h"><h2 class="h2">Moje výsledky</h2><span class="muted small">${store.ok ? 'Ukládá se v tomto prohlížeči.' : 'Tvůj prohlížeč ukládání blokuje (např. anonymní okno), body vydrží jen do zavření stránky.'}</span></div><div class="rgrid">${['p2', 'h2', 'p3', 'h3', 'zk'].filter(k => TESTDEF[k]).map(resultCard).join('')}</div>`);
@@ -9450,16 +9788,17 @@ function viewTest(kind, i, seed) {
   + band(T.hard ? 'hard' : '', R`<span class="eyebrow">${T.title} · ${isRandom ? 'náhodná' : 'cvičná'}</span><h1 class="h1">${isRandom ? 'Náhodná písemka' : 'Písemka ' + i}</h1>
 <p class="sub">${T.pts.length} příklady · ${T.max} bodů · na úspěch ${kind === 'zk' ? 'víc než 25' : T.pass} bodů${kind === 'zk' ? ' · 120 minut' : ' · 30 minut'}. Zdůvodňuj každý krok.</p>
 <div class="ctas no-print"><button class="pill ghost sm" data-act="print">Vytisknout zadání</button></div>`, 'center')
-  + band('alt', R`<div class="list">${probs.map((p, k) => probHTML(p, `${k + 1}.`, { pts: T.pts[k] + ' bodů' })).join('')}</div>
+  + band('alt', R`<div class="list">${probs.map((p, k) => probHTML(p, `${k + 1}.`, { pts: T.pts[k] + ' bodů', part: partInput(k, T.pts[k], (s.parts || [])[k]) })).join('')}</div>
 <div class="score"><span class="h3">Kolik ti vyšlo?</span>
 <label>Body: ${scoreInput('big' + (typeof s.score === 'number' ? ' is-saved' : ''))} / ${T.max}</label><button class="pill sm" data-act="savescore">Uložit body</button>
 ${isRandom ? '' : `<label class="toggle"><input type="checkbox" id="tdone" ${s.done ? 'checked' : ''}> Hotovo</label>`}
-<span data-msg class="muted ${typeof s.score === 'number' ? 'saved' : ''}">${typeof s.score === 'number' ? `✓ Uloženo ${s.score}/${T.max}` : 'Body se uloží hned, jak je napíšeš.'}</span>
+<span data-msg class="muted ${typeof s.score === 'number' ? 'saved' : ''}">${typeof s.score === 'number' ? `✓ Uloženo ${s.score}/${T.max}` : 'Stačí vyplnit body u jednotlivých příkladů, součet se doplní sám.'}</span>
 ${isRandom ? `<button class="more" data-act="random" data-kind="${kind}" style="margin-left:auto">Další náhodná</button>` : (i < T.n ? `<button class="more" data-go="${kind}-${pad(i + 1)}" style="margin-left:auto">Písemka ${i + 1}</button>` : '')}</div>`, 'narrow');
 }
-function saveScore(raw) {
+function saveScore(raw, parts) {
   const cur = currentRecord(); if (!cur) return;
   const { kind, rec } = cur, T = TESTDEF[kind], v = parseInt(raw, 10);
+  if (parts) rec.parts = parts;
   if (isNaN(v)) delete rec.score; else { rec.score = Math.max(0, Math.min(T.max, v)); rec.done = true; rec.t = Date.now(); }
   const mt = state.view.match(TEST_RE);
   if (mt) store.set(T.key(+mt[2]), rec);
@@ -9524,7 +9863,11 @@ function render() {
   let html;
   if (v === 'domu') html = viewHome();
   else if (v === 'terminy') html = viewTerms();
-  else if (v.startsWith('teorie')) html = viewTheory();
+  else if (v === 'teorie') html = viewTheoryHome();
+  else if (v === 'teorie-vse') html = viewTheory();
+  else if (thPart(v)) html = viewTheoryPart(thPart(v));
+  else if (v === 'karticky') html = viewDecks();
+  else if (TR_RE.test(v)) html = viewTrain(v.match(TR_RE)[1]);
   else if (v === 'priklady' || v.startsWith('priklady-')) html = viewProblems();
   else if (v === 'pisemky-tahak') html = viewTahak();
   else if (v === 'pisemky-archiv') html = viewArchiv();
@@ -9537,7 +9880,7 @@ function render() {
   else if (v === 'ustni-kolo') html = viewKolo();
   else if (v === 'tisk') html = viewTisk();
   else if (KD_RE.test(v)) { const m = v.match(KD_RE), it = m[2] && kdItem(m[1], m[2]); html = it ? viewKDItem(m[1], it) : viewKDList(m[1]); }
-  else if (KC_RE.test(v)) html = viewKDCards(v.match(KC_RE)[1]);
+  else if (KC_RE.test(v)) html = viewCards(kcSrc(v));
   else if (v === 'nahodna') html = viewTest(state.randomKind, 0, state.randomSeed ?? (state.randomSeed = Math.floor(Math.random() * 1e9)));
   else if (TEST_RE.test(v) && +v.match(TEST_RE)[2] >= 1 && +v.match(TEST_RE)[2] <= TESTDEF[v.match(TEST_RE)[1]].n) { const m = v.match(TEST_RE); html = viewTest(m[1], +m[2]); }
   else { html = viewNotFound(); }
@@ -9548,7 +9891,6 @@ function render() {
   const pm = state.view.match(PROOF_RE); if (pm) initProofPage(proofById(pm[1]));
   if (state.fxAnim && typeof fxReveal === 'function') fxReveal($view);
   state.fxAnim = false;
-  if (v.startsWith('teorie-')) requestAnimationFrame(() => document.getElementById('th-' + v.slice(7))?.scrollIntoView());
   resetTimerDisplay();
 }
 function typeset(el) {
@@ -9595,7 +9937,7 @@ function endTest(timeUp = false) {
   document.querySelectorAll('details.res').forEach(d => d.open = true);
   const slot = document.getElementById('endslot');
   if (slot) {
-    slot.innerHTML = `<div class="endpanel"><div><span class="eyebrow">${timeUp ? 'Čas vypršel' : 'Písemka ukončena'}</span><h2 class="h2">${timer.started ? `Čas psaní ${mm}:${ss}` : 'Hotovo'}</h2><p class="muted">Výsledky jsou rozbalené u každého příkladu. Oprav se podle nich a zapiš si body.</p></div><div class="ctas"><button class="pill" data-act="toscore">Zapsat body</button><button class="more" data-act="showsol">Rozbalit i řešení</button></div></div>`;
+    slot.innerHTML = `<div class="endpanel"><div><span class="eyebrow">${timeUp ? 'Čas vypršel' : 'Písemka ukončena'}</span><h2 class="h2">${timer.started ? `Čas psaní ${mm}:${ss}` : 'Hotovo'}</h2><p class="muted">Výsledky jsou rozbalené u každého příkladu. Oprav se podle nich a u každého zapiš body. Uvidíš pak, kde je ztrácíš.</p></div><div class="ctas"><button class="pill" data-act="toscore">Zapsat body</button><button class="more" data-act="showsol">Rozbalit i řešení</button></div></div>`;
     revealEl(slot);
   }
   toast(timeUp ? 'Čas vypršel. Výsledky jsou rozbalené.' : 'Písemka ukončena. Výsledky jsou rozbalené.');
@@ -9648,7 +9990,7 @@ document.addEventListener('click', e => {
   if (ps) { e.preventDefault(); const el = document.getElementById(ps.dataset.sec); if (el) revealEl(el); return; }
   const kn = e.target.closest('[data-known]');
   if (kn) {
-    const id = kn.dataset.known, k = knownSet(), val = kn.dataset.close ? true : !k[id]; k[id] = val; store.set('known', k);
+    const id = kn.dataset.known, k = knownSet(), val = kn.dataset.close ? true : !k[id]; k[id] = val; store.set('known', k); srsMark('dukazy', id, val);
     document.querySelectorAll(`.known[data-known="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', val); b.textContent = val ? '✓ Umím' : b.classList.contains('big') ? 'Umím tuhle větu' : 'Umím'; });
     const pm = document.querySelector('.progress .meter i'), pl = document.querySelector('.progress span'); const kc = knownCount();
     if (pm) pm.style.width = (100 * kc / PROOF_TOTAL) + '%'; if (pl) pl.textContent = `Umíš ${kc} z ${PROOF_TOTAL} důkazů`;
@@ -9675,7 +10017,9 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
   if (!a) return;
   const act = a.dataset.act;
-  if (act === 'fc-flip' || act === 'fc-yes' || act === 'fc-no' || act === 'fc-all') { fcAct(act); return; }
+  if (act.startsWith('fc-')) { fcAct(act, +a.dataset.g); return; }
+  if (act.startsWith('tr-')) { trAct(act); return; }
+  if (act === 'plan-more') { planBuild(1); render(); window.scrollTo({ top: 0 }); return; }
   if (act === 'print') { document.querySelectorAll('#view details').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = false; }); window.print(); return; }
   /* v Artifactu okno vloženého webu tisknout nemusí umět, tam se místo tisku stáhne PDF */
   if (act === 'print-tahak') { const pdf = document.querySelector('#view a[data-pdf="tahak"]'); if (pdf && window.claude && typeof window.claude.use === 'function') pdf.click(); else window.print(); return; }
@@ -9689,12 +10033,12 @@ document.addEventListener('click', e => {
     return;
   }
   if (act === 'pmore') {
-    const tk = PLABEL[state.topic] ? state.topic : 'odm', from = state.pcount || PER_TOPIC, to = from + 20, box = document.getElementById('plist');
+    const tk = PLABEL[state.topic] ? state.topic : 'odm', from = state.pcount || PER_TOPIC, to = from + 10, box = document.getElementById('plist');
     if (!box) return;
     const tmp = document.createElement('div'); tmp.innerHTML = genProblems(tk, state.batch, from, to);
     const added = [...tmp.children]; added.forEach(c => box.appendChild(c)); state.pcount = to;
     const pc = document.getElementById('pcount'); if (pc) pc.textContent = `Zobrazeno ${to} příkladů · sada č. ${state.batch + 1}`;
-    added.forEach(c => typeset(c)); toast(`Přidáno 20 příkladů (celkem ${to})`); return;
+    added.forEach(c => typeset(c)); toast(`Přidáno 10 příkladů (celkem ${to})`); return;
   }
   if (act === 'random') { state.randomKind = a.dataset.kind || 'p2'; state.randomSeed = Math.floor(Math.random() * 1e9); go('nahodna'); }
   else if (act === 'batch+') { state.batch++; store.set('batch', state.batch); render(); toast(`Nová sada č. ${state.batch + 1}`); }
@@ -9729,14 +10073,6 @@ document.addEventListener('toggle', e => {
   initFigs(box);
   typeset(box);
 }, true);
-function fcAct(act) {
-  const fc = state.fc; if (!fc) return;
-  if (act === 'fc-all') fcStart(fc.kind, true);
-  else if (act === 'fc-flip') fc.flip = true;
-  else if (act === 'fc-yes') { kdSet(fc.kind, fc.q.shift(), true); fc.flip = false; }
-  else if (act === 'fc-no') { fc.q.push(fc.q.shift()); fc.flip = false; }
-  render();
-}
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeSearch(); if (document.querySelector('.gnav.menu-open')) setMobileMenu(false); closeMenus(); }
   const typing = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
@@ -9749,9 +10085,8 @@ document.addEventListener('keydown', e => {
     e.preventDefault(); items[i].classList.remove('on'); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items[i].classList.add('on'); items[i].scrollIntoView({ block: 'nearest' }); return;
   }
   if (!KC_RE.test(state.view) || !state.fc || (e.target.closest && e.target.closest('input, textarea, select')) || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (!state.fc.flip && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); fcAct('fc-flip'); }
-  else if (state.fc.flip && e.key === 'ArrowRight') { e.preventDefault(); fcAct('fc-yes'); }
-  else if (state.fc.flip && e.key === 'ArrowLeft') { e.preventDefault(); fcAct('fc-no'); }
+  if (!state.fc.flip && state.fc.q.length && (e.key === ' ' || (e.key === 'Enter' && !e.target.closest?.('button')))) { e.preventDefault(); fcAct('fc-flip'); }
+  else if (state.fc.flip && /^[123]$/.test(e.key)) { e.preventDefault(); fcAct('fc-g', +e.key - 1); }
 });
 /* rozbalovací menu v liště a menu na telefonu */
 document.addEventListener('click', e => {
