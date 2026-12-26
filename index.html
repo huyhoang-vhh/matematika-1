@@ -1419,6 +1419,10 @@ button.linkbtn:focus-visible { outline: 2px solid var(--blue); border-radius: 4p
 .ld-btn:empty { display: none; }
 #ld-test .ld-in:not(:has(.ld-dl, .ld-pap)) { display: none; }
 .ld-sim { display: flex; flex-direction: column; gap: 10px; }
+.ld-mat { display: flex; flex-direction: column; gap: 10px; }
+.ld-alt .vid-open { white-space: normal; text-align: left; line-height: 1.35; border-radius: 22px; max-width: 100%; }
+.ld-mat .lbl { display: none; }
+.ld-mat .vid-row { background: var(--tile); }
 .ld-sim ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .ld-sim li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 16px; line-height: 1.5; }
 @media (max-width: 860px) { .ld-in { grid-template-columns: minmax(0, 1fr); } }
@@ -8751,6 +8755,10 @@ const ldPap = w => `<div class="ld-pap"><span class="lbl">Na papír</span>${w.ma
 const ldDl = rows => `<dl class="ld-dl">${rows.filter(r => r[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const ldParts = (L, row) => L.parts.map(([t, note, rows]) => `<section class="ld-part"><header><h2 class="h3">${t}</h2>${note ? `<span class="muted">${note}</span>` : ''}</header>${rows.map(row).join('')}</section>`).join('');
 
+/* tlačítka v hlavičce: jedno na každý úsek videa i s poznámkou, ať je poznat, kde je samotný důkaz */
+const ldVid = p => (VID[p.id] || []).map(c => vLink(c, 'pill sm ghost vid-open', `<span aria-hidden="true">▶</span><span>Na přednášce · ${c.ap ? 'asi ' : ''}od ${vFmt(c.s)}${c.n ? ` (${c.n})` : ''}</span>`)).join('');
+const ldMat = p => VID[p.id] || RUK[p.id] ? `<section class="ld-mat"><h2 class="h3">${VID[p.id] && RUK[p.id] ? 'Přednáška a rukopis' : VID[p.id] ? 'Přednáška' : 'Rukopis'}</h2>${vidSec(p)}${RUK[p.id] ? `<div>${rukBtn(p)}</div>` : ''}</section>` : '';
+
 const LID_TABS = [['Myšlenka', 'ld-idea'], ['Důkaz', 'ld-proof'], ['Z hlavy', 'ld-test']];
 
 function viewLidList() {
@@ -8782,6 +8790,7 @@ function viewLid(p) {
 <div class="ctas"><button type="button" class="pill" data-lidtab="1">Ukázat důkaz</button></div>`;
   const proof = `${ldParts(L, r => `<div class="ld-row2"><h3>${r.q}</h3><div class="ld-in">${ldDl([['Potřebuju', r.p], ['Mám', r.m], ['Proto', r.s], ['Jinak', r.j]])}${ldPap(r.w)}</div></div>`)}
 ${L.sim && L.sim.length ? `<section class="ld-sim"><h2 class="h3">Podobné důkazy</h2><ul>${L.sim.map(([id, x]) => { const q = proofById(id); return `<li><button type="button" class="needref" data-go="${LID[id] ? 'lidsky-' : 'dukaz-'}${id}">${q.no} ${q.name}</button><span>${x}</span></li>`; }).join('')}</ul></section>` : ''}
+${ldMat(p)}
 <div class="ctas"><button type="button" class="pill" data-lidtab="2">Zkusit z hlavy</button></div>`;
   let n = -1;
   const test = `<p class="ld-lead">Napiš důkaz na papír podle otázek. Nápověda ti řekne, co potřebuješ a co máš. Krok z toho odvodíš sám.</p>
@@ -8794,11 +8803,12 @@ ${ldParts(L, r => { n++; return `<div class="ld-row2"><h3>${r.q}</h3><div class=
 <button class="known" data-known="${p.id}" aria-pressed="${isK}">${isK ? '✓ Umím' : 'Umím'}</button></div></div>`
     + band('pp-head', R`<span class="eyebrow">Důkazy lidsky</span><h1 class="h1"><span class="pno">${p.no}</span> ${p.name}</h1>
 <p class="req-line req-${reqOf(p).toLowerCase()}">${REQ_LONG[reqOf(p)]}</p>
-<div class="stmt ld-stmt">${p.stmt.replace(/\\\[([\s\S]*?)\\\]/g, (_, t) => mathBox('stmt-m', t))}</div>`)
+<div class="stmt ld-stmt">${p.stmt.replace(/\\\[([\s\S]*?)\\\]/g, (_, t) => mathBox('stmt-m', t))}</div>
+<div class="pf-alt ld-alt">${ldVid(p)}${rukBtn(p)}</div>`)
     + band('alt ld-band', R`<div class="seg ld-tabs" role="tablist" aria-label="Části výkladu">${LID_TABS.map(([t, id], k) => `<button type="button" role="tab" id="${id}-t" aria-controls="${id}" data-lidtab="${k}" aria-selected="${k === cur}" aria-pressed="${k === cur}">${k + 1}. ${t}</button>`).join('')}</div>
 <div class="ld-ps">${[idea, proof, test].map((h, k) => `<div class="ld-p${k === cur ? '' : ' off'}" id="${LID_TABS[k][1]}" role="tabpanel" aria-labelledby="${LID_TABS[k][1]}-t">${h}</div>`).join('')}</div>
 <nav class="pp-next" aria-label="Předchozí a další důkaz">${nb(prev)}${nb(next, true)}</nav>
-<p class="muted small">Stejný důkaz se záznamem z přednášky, poznámkami a otázkami zkoušejícího: <button type="button" class="linkbtn" data-ref="${p.id}">${p.no} krok za krokem</button>.</p>`);
+<p class="muted small">Stejný důkaz s poznámkami a otázkami zkoušejícího: <button type="button" class="linkbtn" data-ref="${p.id}">${p.no} krok za krokem</button>.</p>`);
 }
 
 document.addEventListener('click', e => {
