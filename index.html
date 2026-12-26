@@ -6755,7 +6755,7 @@ function viewTisk() {
 <p class="sub">Všechna PDF k ústní zkoušce a tahák na písemnou na jednom místě.</p>`, 'center')
     + band('alt', `<section class="tisk-g"><h2 class="h3">Jen znění · na černobílý tisk</h2>
 <p class="muted">Vlevo název, vpravo přesné znění a čtvereček na odškrtnutí. Bez barev, ať to vytiskne každá tiskárna.</p>
-<ul class="tisk-l">${pdf('seznam', 'Definice · jen znění', `Všech ${DEFS.length} definic z požadavků pod sebou.`)}${pdf('vety', 'Věty · jen znění', `Všech ${nV} vět z požadavků, u každé zvlášť předpoklady a tvrzení. Na první straně přehled k odškrtání.`)}</ul></section>
+<ul class="tisk-l">${pdf('seznam', 'Definice · jen znění', `Všech ${DEFS.length} definic z požadavků pod sebou.`)}${pdf('vety', 'Věty · jen znění', `Všech ${nV} vět z požadavků, tučně název a pod ním v rámečku znění jako souvislá věta. Na první straně přehled k odškrtání.`)}</ul></section>
 <section class="tisk-g"><h2 class="h3">S vysvětlením</h2>
 <p class="muted">Delší dokumenty na učení: znění, vysvětlení vlastními slovy, příklady a obrázky.</p>
 <ul class="tisk-l">${pdf('pojmy', 'Klíčové pojmy', `${KEYS.length} pojmů k otázce 1. Kdo je neumí, končí s F.`)}${pdf('definice', 'Definice', `${DEFS.length} definic s příkladem a protipříkladem.`)}${pdf('dukazy', 'Důkazy', `${nV} vět: znění, hlavní myšlenka a u ${PROOFS.filter(p => reqOf(p) !== 'X' && !p.nop).length} z nich důkaz krok za krokem.`)}</ul></section>
