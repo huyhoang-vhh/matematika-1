@@ -1365,6 +1365,78 @@ body { font-size: clamp(16px, 15.3px + .18vw, 17px); }
 @media (min-width: 735px) and (max-width: 920px) { .gnav-in { gap: 2px; } .gnav .nv-b { padding: 0 8px; gap: 4px; } .gnav .brand { margin-right: 2px; padding-right: 6px; } }
 @media (min-width: 735px) and (max-width: 800px) { .gnav .nv-b { padding: 0 6px; font-size: 13px; } .gnav .brand { gap: 8px; padding-right: 2px; } }
 
+/* --- Důkazy lidsky (2026-12-26): #lidsky, #lidsky-<id> --- */
+.ld-rules { display: flex; flex-direction: column; gap: 12px; }
+.ld-rules ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ld-rules li { background: var(--tile); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--card-edge); }
+.ld-rules b { font-size: 16px; letter-spacing: -.01em; }
+.ld-rules li > span { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.prow.ld-row .prow-main span { white-space: normal; overflow: visible; line-height: 1.45; font-size: 15px; }
+@media (max-width: 734px) { .ld-rules ul { grid-template-columns: minmax(0, 1fr); } }
+
+.ld-stmt { max-width: 820px; }
+.pp-head .stmt.ld-stmt { font-size: 17px; }
+.ld-band { padding-block: 28px 64px; }
+.ld-band > .inner { gap: 24px; }
+.ld-tabs { align-self: center; margin-top: 0; }
+.ld-tabs button { font-size: 15px; min-height: 40px; padding: 0 20px; }
+.ld-ps { position: relative; }
+.ld-p { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+/* skrytá záložka si drží šířku, aby se vzorce změřily a zalomily správně */
+.ld-p.off { position: absolute; inset: 0 0 auto; height: 0; overflow: hidden; visibility: hidden; }
+.ld-p > .ctas { justify-content: center; margin-top: 0; }
+
+.ld-hook { max-width: 760px; margin: 0 auto; text-align: center; font-size: clamp(22px, 3vw, 28px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; display: flex; flex-direction: column; gap: 6px; }
+.ld-hook .lbl { letter-spacing: 0; }
+.ld-txt { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; }
+.ld-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ld-cards.n1 { grid-template-columns: minmax(0, 520px); justify-content: center; }
+.ld-card { margin: 0; background: var(--tile); border-radius: 18px; padding: 18px 20px 20px; box-shadow: var(--card-edge), var(--card-sh); display: flex; flex-direction: column; gap: 10px; }
+.ld-card .h3 { font-size: 19px; }
+.ld-card .fg { max-width: 420px; }
+.ld-card .fg path.tg, .ld-card .fg path.dash { fill: none; }
+.ld-card figcaption { font-size: 16px; line-height: 1.5; margin-top: auto; }
+
+.ld-part { background: var(--tile); border-radius: 18px; padding: 20px 24px 8px; box-shadow: var(--card-edge), var(--card-sh); min-width: 0; }
+.ld-part > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.ld-part > header .muted { font-size: 16px; }
+.ld-row2 { padding: 18px 0 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ld-row2 + .ld-row2 { border-top: 1px solid var(--line); }
+.ld-row2 > h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.015em; font-weight: 600; }
+.ld-in { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 16px 28px; align-items: start; }
+.ld-dl { margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16.5px; line-height: 1.55; }
+.ld-dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+.ld-dl dt { color: var(--ink-2); font-size: 15px; line-height: 1.7; }
+.ld-dl dd { margin: 0; }
+.ld-pap { background: var(--bg-alt); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; font-size: 16.5px; line-height: 1.55; min-width: 0; }
+.ld-pap p { min-width: 0; }
+.ld-pap .ld-m { padding-block: 2px; }
+.ld-pap .lbl, .ld-hook .lbl { color: var(--ink-2); font-size: 14px; font-weight: 500; }
+button.linkbtn { all: unset; cursor: pointer; display: inline-flex; align-items: center; min-height: 24px; color: var(--link); text-decoration: underline; text-underline-offset: .18em; }
+button.linkbtn:focus-visible { outline: 2px solid var(--blue); border-radius: 4px; }
+.ld-lead { max-width: 640px; margin: 0 auto; text-align: center; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.ld-btn { display: flex; flex-wrap: wrap; gap: 8px; }
+.ld-btn:empty { display: none; }
+#ld-test .ld-in:not(:has(.ld-dl, .ld-pap)) { display: none; }
+.ld-sim { display: flex; flex-direction: column; gap: 10px; }
+.ld-sim ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ld-sim li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 16px; line-height: 1.5; }
+@media (max-width: 860px) { .ld-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 734px) {
+  .ld-cards, .ld-cards.n1 { grid-template-columns: minmax(0, 1fr); }
+  .ld-tabs { display: flex; align-self: stretch; } .ld-tabs button { flex: 1; justify-content: center; padding: 0 4px; font-size: 14.5px; white-space: nowrap; }
+  .ld-part { padding: 16px 16px 4px; border-radius: 16px; } .ld-card { padding: 14px 14px 16px; }
+  .ld-dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .ld-dl dt { line-height: 1.45; font-size: 14px; }
+  .ld-txt { font-size: 17px; }
+  .ld-pap { font-size: 16px; } .ld-pap .ml.in { padding-left: 0; }
+}
+@media print {
+  .ld-tabs, .ld-p > .ctas, #ld-test { display: none !important; }
+  .ld-p.off { position: static; height: auto; overflow: visible; visibility: visible; }
+  .ld-row2, .ld-card { break-inside: avoid; }
+  .ld-pap { border: 1px solid #999; }
+}
+
 @page tahak { size: A4; margin: 11mm 13mm 9mm; }
 @media print {
 .tk-sec { page: tahak; }
@@ -6848,7 +6920,7 @@ ${p.nop ? '' : `<button class="known" data-known="${p.id}" aria-pressed="${isK}"
     + band('pp-head', R`<span class="eyebrow">${PROOF_CH[p.ch]}${p.skip22 ? ' · 2022 se nedokazovalo' : ''}</span>
 <h1 class="h1"><span class="pno">${p.no}</span> ${p.name}</h1>
 <p class="req-line req-${reqOf(p).toLowerCase()}">${REQ_LONG[reqOf(p)]}</p>
-<div class="pf-alt">${vidBtn(p, 'pill sm ghost vid-open')}${rukBtn(p)}</div>
+<div class="pf-alt">${LID[p.id] ? `<button type="button" class="pill sm ghost vid-open" data-go="lidsky-${p.id}">Vysvětlit lidsky</button>` : ''}${vidBtn(p, 'pill sm ghost vid-open')}${rukBtn(p)}</div>
 <nav class="pp-next" aria-label="Předchozí a další důkaz">${prev ? `<button class="pp-nb" data-ref="${prev.id}"><span class="pp-dir">‹ Předchozí</span><span class="pp-no">${prev.no}</span><b>${prev.name}</b></button>` : '<span></span>'}${next ? `<button class="pp-nb nx" data-ref="${next.id}"><span class="pp-dir">Další ›</span><span class="pp-no">${next.no}</span><b>${next.name}</b></button>` : ''}</nav>`, 'narrow')
     + `<section class="band alt pp-band"><div class="pp">${rail}<div class="pp-main">${main}</div></div></section>`;
 }
@@ -7876,6 +7948,879 @@ const tkTie = h => h.split(/(\\\([\s\S]*?\\\)|<[^>]+>)/).map((x, i) => i % 2 ? x
 /* opts.link: na webu odkaz na příklady k procvičení */
 const tahakSec = (s, opts = {}) => `<article class="tk-sec" id="tk-${s.id}"><header class="tk-hd"><span class="tk-no" aria-hidden="true">${s.n}</span><h2>${s.n < 5 ? `<span class="vh">${s.n}. příklad: </span>` : ''}${s.t}</h2><span class="tk-pts">${s.pts}</span>${opts.link && s.topic ? `<button type="button" class="more no-print" data-go="priklady-${s.topic}">Procvičit příklady</button>` : ''}</header>${tkTie(s.html().join(''))}</article>`;
 
+/* ---------- malé obrázky k Důkazům lidsky: popisky přímo v obrázku ---------- */
+const LID = {};
+let lgN = 0; /* každý obrázek má vlastní id šipky */
+/* xr, yr = rozsahy os; f dostane kreslicí objekt z mkFig (figs.js) */
+const lg = (label, xr, yr, f, h = 200) => () => { const F = mkFig(396, h, xr, yr, { l: 14, r: 14, t: 16, b: 16 }); f(F); lgN++; return F.svg(label).replace(/(id="|url\(#)arr(?=[")])/g, '$1arr' + lgN); };
+/* členy posloupnosti a(i) jako body, k = zvýrazněný index */
+const lpts = (F, a, n, k = 0, cls = 'pt') => { for (let i = 1; i <= n; i++) F.dot(i, a(i), i === k ? 'pt2' : cls, i === k ? 7 : 4.5); return F; };
+const lt = (F, x, y, t, anc = 'start', dy = 0, dx = 0, cls = 'lab strong') => F.text(x, y, t, anc, cls, dy, dx);
+/* číselná osa: body [x, popisek, třída, nad/pod] na výšce y */
+const lax = (F, y, x0, x1, pts) => { F.line(x0, y, x1, y, 'ax'); pts.forEach(([x, t, cls, up]) => { F.dot(x, y, cls || 'pt', 5.5); if (t) lt(F, x, y, t, 'middle', up ? -14 : 24); }); return F; };
+/* kruh v pixelech (stejné měřítko v obou směrech) */
+const lcirc = (F, x, y, r, cls, st = '') => { F.s += `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"${st ? ` style="${st}"` : ''}/>`; return F; };
+const lpathD = (F, d, cls, st = '') => { F.s += `<path class="${cls}" d="${d}"${st ? ` style="${st}"` : ''}/>`; return F; };
+
+/* ---------- Důkazy lidsky 1: úvod a posloupnosti (formát viz lidsky-ui.js) ---------- */
+const lvenn = lens => F => {
+  lcirc(F, 170, 100, 78, 'area'); lcirc(F, 170, 100, 78, 'cv');
+  const y0 = 100, x1 = 214, x2 = 266, r = 56;
+  if (lens) { const m = (x1 + x2) / 2, h = Math.sqrt(r * r - ((x2 - x1) / 2) ** 2); lpathD(F, `M${m} ${y0 - h} A${r} ${r} 0 0 1 ${m} ${y0 + h} A${r} ${r} 0 0 1 ${m} ${y0 - h}Z`, 'cv2', 'fill:var(--tile)'); lcirc(F, x1, y0, r, 'cv2'); lcirc(F, x2, y0, r, 'cv2'); lcirc(F, 170, 100, 78, 'cv'); }
+  else { lcirc(F, x1, y0, r, 'cv2', 'fill:var(--tile);stroke:none'); lcirc(F, x2, y0, r, 'cv2', 'fill:var(--tile);stroke:none'); lcirc(F, x1, y0, r, 'cv2'); lcirc(F, x2, y0, r, 'cv2'); lcirc(F, 170, 100, 78, 'cv'); }
+  F.s += `<text class="lab strong" x="104" y="34" text-anchor="end">B</text><text class="lab strong" x="184" y="105" text-anchor="middle">A₁</text><text class="lab strong" x="298" y="105" text-anchor="middle">A₂</text>`;
+};
+Object.assign(LID, {
+t1: { hook: 'Opak „aspoň v jedné“ je „v žádné“. Proto se ze sjednocení stane průnik.',
+  idea: ['Dvě množiny se rovnají, když mají stejné prvky. Proto stačí vzít jeden prvek x a ptát se, co o něm říká levá strana a co pravá.',
+    'Levá říká: x je v B a není ani v jedné z množin A<sub>α</sub>. Pravá říká: ať vezmu kteroukoliv A<sub>α</sub>, x je v B a v ní není. Je to tatáž informace, jen jinak řečená. Důkaz jednu větu přepíše na druhou.'],
+  cards: [['B bez sjednocení', lg('Z množiny B zbude jen část mimo obě množiny A', [0, 1], [0, 1], lvenn(false)), 'Barevně zůstane jen to, co chybí v A₁ i v A₂.'],
+    ['B bez průniku', lg('Z množiny B vypadne jen společná část obou množin A', [0, 1], [0, 1], lvenn(true)), 'Z B vypadne jen to, co je v obou naráz. Stačí tedy chybět v jedné.']],
+  parts: [['První rovnost', 'sjednocení → průnik', [
+    { q: 'Proč začínám jedním prvkem x?', p: 'Ukázat, že se rovnají dvě množiny.', m: 'Rovnost množin znamená, že mají stejné prvky.', s: 'Vezmu libovolné x a budu podmínku „x je vlevo“ přepisovat tak dlouho, až z ní bude „x je vpravo“. Když všude platí ⟺, mám obě inkluze najednou.',
+      w: [R`Vezmu libovolné \(x\).`, R`$x\in B\setminus\bigcup_{\alpha}A_\alpha\iff x\in B\ \wedge\ x\notin\bigcup_{\alpha}A_\alpha`] },
+    { q: 'Proč se z „není ve sjednocení“ stane „pro všechna α“?', p: 'Zbavit se sjednocení a mluvit o jednotlivých množinách.', m: 'Být ve sjednocení znamená být aspoň v jedné A<sub>α</sub>. Opak je nebýt v žádné, tedy chybět ve všech.', s: 'Negace změní ∃ na ∀.',
+      w: [R`$\iff x\in B\ \wedge\ \forall\alpha\in I:\ x\notin A_\alpha`] },
+    { q: 'Proč smím „x ∈ B“ zopakovat u každého α?', p: 'Aby u každého α stála celá podmínka x ∈ B ∖ A<sub>α</sub>.', m: 'Podmínka x ∈ B s α nijak nesouvisí. Je jedno, jestli ji řeknu jednou, nebo u každého α znovu.', s: 'Přesunu ji za ∀ a poznám definici rozdílu a potom průniku.', j: 'Pro prázdné I by napravo žádná podmínka nezbyla a x ∈ B by se ztratilo. Proto věta chce I ≠ ∅.',
+      w: [R`$\iff\forall\alpha\in I:\ (x\in B\ \wedge\ x\notin A_\alpha)`, R`$\iff\forall\alpha\in I:\ x\in B\setminus A_\alpha`, R`$\iff x\in\bigcap_{\alpha}(B\setminus A_\alpha)`] }]],
+  ['Druhá rovnost', 'průnik → sjednocení', [
+    { q: 'Co se změní u průniku?', p: 'Totéž pro B ∖ ⋂ A<sub>α</sub>.', m: 'Být v průniku znamená být ve všech. Opak je aspoň v jedné chybět.', s: 'Negace tentokrát změní ∀ na ∃ a z průniku se stane sjednocení. Jinak je postup stejný.',
+      w: [R`$x\in B\setminus\bigcap_{\alpha}A_\alpha\iff x\in B\ \wedge\ \exists\alpha\in I:\ x\notin A_\alpha`, R`$\iff\exists\alpha\in I:\ x\in B\setminus A_\alpha`, R`$\iff x\in\bigcup_{\alpha}(B\setminus A_\alpha)`] }]]],
+  sim: [] },
+
+t3: { hook: 'Překlop množinu, vezmi infimum a překlop zpátky.',
+  idea: ['Axiom o reálných číslech ti dá jen infimum, tedy největší dolní závoru. O supremu neříká nic, a proto se musí dokázat.',
+    'Když ale množinu překlopíš kolem nuly, horní závory se změní na dolní. Infimum překlopené množiny ti axiom dá a po překlopení zpátky je z něj supremum té původní.'],
+  cards: [['Zrcadlo v nule', lg('Vpravo množina M se supremem G, vlevo její zrcadlový obraz P s infimem minus G', [-5, 5], [-2, 2], F => { F.line(-5, 0, 5, 0, 'ax'); F.line(1.2, 0, 3.8, 0, 'mset'); F.line(-3.8, 0, -1.2, 0, 'cv'); F.line(0, -1.2, 0, 1.2, 'dash'); F.dot(3.8, 0, 'pt', 6).dot(-3.8, 0, 'pt', 6); lt(F, 0, -1.2, '0', 'middle', 16); lt(F, 2.5, 0, 'M', 'middle', -16); lt(F, -2.5, 0, 'P = −M', 'middle', -16); lt(F, 3.8, 0, 'G = sup M', 'middle', 28); lt(F, -3.8, 0, 'α = inf P', 'middle', 28); }), 'Vlevo infimum mám z axiomu. Překlopením dostanu supremum vpravo.']],
+  parts: [['Supremum existuje', '', [
+    { q: 'Proč množinu překlápím?', p: 'Najít nejmenší horní závoru M.', m: 'Axiom, který umí jen infimum: má ho každá neprázdná zdola omezená množina.', s: 'Z M udělám množinu, která je omezená zdola. Stačí všem prvkům změnit znaménko.',
+      w: [R`\(P=\{-x:\ x\in M\}\). Protože \(M\neq\emptyset\), je \(P\neq\emptyset\).`, R`Je-li \(a\) horní závora \(M\), je \(-a\) dolní závora \(P\): z \(x\le a\) plyne \(-x\ge-a\).`, R`Podle axiomu existuje \(\alpha=\inf P\). Položím \(G=-\alpha\).`] },
+    { q: 'Proč je G horní závora M?', p: 'x ≤ G pro každé x ∈ M.', m: 'α je dolní závora P, takže −x ≥ α pro každé x ∈ M.', s: 'Vynásobím číslem −1 a nerovnost se otočí.',
+      w: [R`$x\in M\ \Rightarrow\ -x\in P\ \Rightarrow\ -x\ge\alpha\ \Rightarrow\ x\le-\alpha=G`] },
+    { q: 'Proč žádné menší číslo horní závora není?', p: 'Ke každému G′ < G najít v M prvek, který je větší než G′.', m: 'α je největší dolní závora P. Číslo −G′ je větší než α, takže dolní závora P není.', s: 'Nějaký prvek P leží pod −G′. Když ho překlopím zpátky, leží v M nad G′.',
+      w: [R`Nechť \(G'\lt G\). Pak \(-G'>\alpha\), takže \(-G'\) není dolní závora \(P\):`, R`$\exists y\in P:\ y\lt-G'`, R`Pro \(x=-y\) platí \(x\in M\) a \(x>G'\), takže \(G'\) není horní závora \(M\).`, R`Tedy \(G=\sup M\).`] }]],
+  ['Supremum je jediné', '', [
+    { q: 'Proč nemůžou být suprema dvě?', p: 'Vyloučit dvě různá suprema A < B.', m: 'B je nejmenší horní závora, takže nic menšího už horní závora není.', s: 'A je menší než B, takže to není ani horní závora, natož supremum.',
+      w: [R`Sporem: nechť \(A\lt B\) jsou obě suprema \(M\).`, R`\(B=\sup M\) a \(A\lt B\), takže existuje \(x\in M\), \(x>A\).`, R`\(A\) tedy není horní závora \(M\), a to je spor.`] }]]],
+  sim: [['l17', 'Taky stojí na tom, že nic menšího než supremum už horní závora není.'], ['v18', 'Supremum tu hned použiješ jako kandidáta na limitu.']] },
+
+l4: { hook: 'Krajní body jsou infimum a supremum. Mezi nimi nic nechybí a mimo ně nic není.',
+  idea: ['Předpoklad říká, že M nemá díry: co leží mezi dvěma jejími prvky, je v ní taky. Interval ale potřebuje krajní body a ty ti předpoklad neprozradí.',
+    'Vezmeš si je proto sám: infimum a supremum. Pak ukážeš dvě věci. Mezi nimi nic nechybí a mimo ně nic nepřečnívá.'],
+  cards: [['Uvnitř nic nechybí', lg('Bod x leží mezi prvky x₁ a x₂ množiny M', [0, 10], [-2, 2], F => { F.line(0, 0, 10, 0, 'ax'); F.line(1.5, 0, 8.5, 0, 'cv'); F.dot(1.5, 0, 'hole', 6).dot(8.5, 0, 'hole', 6).dot(3, 0, 'pt', 5.5).dot(7, 0, 'pt', 5.5).dot(5, 0, 'pt2', 7); lt(F, 1.5, 0, 'a', 'middle', 28); lt(F, 8.5, 0, 'b', 'middle', 28); lt(F, 3, 0, 'x₁ ∈ M', 'middle', -16); lt(F, 7, 0, 'x₂ ∈ M', 'middle', -16); lt(F, 5, 0, 'x', 'middle', 28); }), 'Pro každé x mezi a a b najdu v M prvek vlevo i vpravo. Předpoklad pak dá x ∈ M.']],
+  parts: [['Příprava', '', [
+    { q: 'Proč malé množiny vyřídím zvlášť?', p: 'Mít s čím pracovat, tedy aspoň dva prvky.', m: 'Prázdná a jednoprvková množina jsou intervaly podle úmluvy.', s: 'Odbudu je jednou větou a dál předpokládám, že M má aspoň dva prvky.',
+      w: [R`\(\emptyset=(0,0)\) a \(\{c\}=\langle c,c\rangle\) jsou intervaly. Dál má \(M\) aspoň dva prvky.`] },
+    { q: 'Odkud vezmu krajní body?', p: 'Čísla, která M ohraničují co nejtěsněji.', m: 'Přesně to dělá infimum a supremum. Když M z některé strany omezená není, poslouží −∞ nebo +∞.', s: 'Za krajní body vezmu a = inf M a b = sup M.', j: 'V ℚ by to nešlo. Množina kladných racionálních čísel s x² > 2 tam infimum nemá, takže není intervalem s racionálním krajním bodem.',
+      w: [R`\(a=\inf M\), nebo \(a=-\infty\), když \(M\) není zdola omezená.`, R`\(b=\sup M\), nebo \(b=+\infty\), když \(M\) není shora omezená.`, R`Ukážu: \((a,b)\subset M\) a pro každé \(y\in M\) je \(a\le y\le b\).`] }]],
+  ['Uvnitř nic nechybí', '(a, b) ⊂ M', [
+    { q: 'Proč hledám prvky M po obou stranách x?', p: 'Ukázat, že bod x mezi a a b patří do M.', m: 'Předpoklad funguje jen na bod, který leží mezi dvěma prvky M.', s: 'Musím ty dva prvky najít. Číslo x je větší než infimum, takže není dolní závora a něco z M leží pod ním. Vpravo stejně se supremem.',
+      w: [R`Nechť \(x\in(a,b)\).`, R`\(x>a\), takže \(x\) není dolní závora: \(\exists x_1\in M:\ x_1\lt x\).`, R`\(x\lt b\), takže \(x\) není horní závora: \(\exists x_2\in M:\ x_2>x\).`, R`Tedy \(x_1\lt x\lt x_2\) a podle předpokladu \(x\in M\).`] }]],
+  ['Venku nic nepřečnívá', 'M ⊂ ⟨a, b⟩', [
+    { q: 'Proč M nesahá za krajní body?', p: 'a ≤ y ≤ b pro každé y ∈ M.', m: 'Infimum je dolní závora a supremum horní závora.', s: 'Plyne to rovnou z definice. U nekonečného konce není co ověřovat.',
+      w: [R`Pro \(y\in M\) je \(a\le y\le b\), protože \(a\) je dolní a \(b\) horní závora (nebo \(\mp\infty\)).`, R`\(M\) je tedy \((a,b)\), případně s jedním nebo oběma krajními body. To je vždycky interval.`] }]]],
+  sim: [['v30', 'Že je obraz intervalu zase interval, se dokáže právě tímhle lemmatem.']] },
+
+v6: { hook: 'Zaokrouhli dolů a přidej jedničku.',
+  idea: ['Ať je číslo x jakkoliv velké, nějaké přirozené číslo je ještě větší. Celá část [x] je poslední celé číslo, které x nepřekročí, takže hned další, [x] + 1, už nad x leží.',
+    'Zbývá pohlídat, aby to bylo přirozené číslo. Pro malá x by celá část mohla být nula nebo záporná, a proto má důkaz dva případy.'],
+  cards: [['Nejbližší celé číslo nad x', lg('Číslo x leží mezi celou částí a celou částí plus jedna', [0, 10], [-2, 2], F => { F.line(0, 0, 10, 0, 'ax'); [1, 4, 7, 10].forEach(k => F.line(k, -.25, k, .25, 'tick')); F.dot(5.6, 0, 'pt', 6).dot(7, 0, 'pt2', 7); lt(F, 4, 0, '[x]', 'middle', 30); lt(F, 5.6, 0, 'x', 'middle', -16); lt(F, 7, 0, 'n = [x] + 1', 'middle', 30); }), 'Mezi [x] a [x] + 1 se x vejde vždycky.']],
+  parts: [['Případ 1: malé x', 'x < 1', [
+    { q: 'Proč malá x beru zvlášť?', p: 'Přirozené číslo větší než x.', m: 'Nejmenší přirozené číslo je 1 a to je pro x < 1 dost velké.', s: 'Vezmu n = 1.', j: 'Vzorec [x] + 1 by třeba pro x = −3,5 dal −3, a to přirozené číslo není.',
+      w: [R`Je-li \(x\lt1\), stačí \(n=1\).`] }]],
+  ['Případ 2: velké x', 'x ≥ 1', [
+    { q: 'Proč zrovna [x] + 1?', p: 'Celé číslo, které leží nad x.', m: 'Z definice celé části je [x] ≤ x < [x] + 1.', s: 'Číslo [x] + 1 už nad x je. A protože 1 je celé číslo, které nepřekročí x, je [x] ≥ 1 a výsledek je přirozený.',
+      w: [R`Položím \(n=[x]+1\).`, R`Protože \(x\ge1\), je \([x]\ge1\), takže \(n\in\mathbb N\).`, R`$x\lt[x]+1=n`] }]]],
+  sim: [['v8', 'Archimédovu vlastnost použije dvakrát: na krok 1/n i na malé √2/l.']] },
+
+v7: { hook: 'Vezmi supremum čísel, jejichž mocnina se vejde do x. Kdyby nesedělo, šlo by ho posunout.',
+  idea: ['Na odmocninu nemáš vzorec, musíš ji najít jinak. Vezmi všechna čísla, jejichž n-tá mocnina se ještě vejde do x. Jejich supremum y leží přesně na hraně, takže nic lepšího vzít nejde.',
+    'Proč musí být yⁿ přesně x? Kdyby byla mocnina menší, šlo by y o kousek zvětšit a pořád by se vešla. Nad supremem ale nic z množiny být nesmí. Kdyby byla větší, šlo by y o kousek zmenšit a pořád by to byla horní závora. Supremum je ale ta nejmenší.'],
+  cards: [['Kdyby yⁿ < x', lg('Bod y vlevo od průsečíku, posunutý bod y + h má mocninu pořád pod x', [0, 2.1], [-.45, 3.6], F => { F.line(0, 0, 2.1, 0, 'ax'); F.path(z => z * z, 0, 1.88); F.hline(2, 'dash'); lt(F, .03, 2, 'x', 'start', -6); F.line(1.1, 0, 1.1, 1.21, 'dash').line(1.3, 0, 1.3, 1.69, 'dash'); F.dot(1.1, 1.21, 'pt', 5).dot(1.3, 1.69, 'pt2', 6); lt(F, 1.08, 0, 'y', 'end', 17); lt(F, 1.3, 0, 'y + h', 'start', 17, -4); }), 'Posunu y doprava. y + h se ještě vejde, jenže leží nad supremem.'],
+    ['Kdyby yⁿ > x', lg('Bod y vpravo od průsečíku, posunutý bod y − h má mocninu pořád nad x', [0, 2.1], [-.45, 3.6], F => { F.line(0, 0, 2.1, 0, 'ax'); F.path(z => z * z, 0, 1.88); F.hline(2, 'dash'); lt(F, .03, 2, 'x', 'start', -6); F.line(1.75, 0, 1.75, 3.06, 'dash').line(1.55, 0, 1.55, 2.4, 'dash'); F.dot(1.75, 3.06, 'pt', 5).dot(1.55, 2.4, 'pt2', 6); lt(F, 1.76, 0, 'y', 'start', 17, 2); lt(F, 1.55, 0, 'y − h', 'end', 17, 6); }), 'Posunu y doleva. y − h je pořád horní závora, jenže menší než supremum.']],
+  parts: [['Kandidát', '', [
+    { q: 'Proč hledám odmocninu jako supremum?', p: 'Číslo, pro které vyjde yⁿ = x. Žádný vzorec na něj nemám.', m: 'V ℝ mi nová čísla zaručuje supremum. Čísla s mocninou nejvýš x leží všechna pod hledanou odmocninou.', s: 'Za kandidáta vezmu jejich supremum.',
+      w: [R`$M=\{z\ge0:\ z^n\le x\}`, R`\(0\in M\), takže \(M\neq\emptyset\).`, R`\(M\) je shora omezená číslem \(\max\{1,x\}\): pro \(z>\max\{1,x\}\) je \(z^n\ge z>x\).`, R`Existuje tedy \(y=\sup M\ge0\). Ukážu, že \(y^n=x\).`] },
+    { q: 'K čemu je odhad rozdílu mocnin?', p: 'Vědět, o kolik nejvýš se mocnina změní, když číslo posunu o malé h.', m: 'Rozklad vⁿ − uⁿ. V závorce je n členů a každý je nejvýš vⁿ⁻¹.', s: 'Změna mocniny je nejvýš posun krát číslo, takže malý posun udělá malou změnu.',
+      w: [R`Pro \(0\le u\lt v\) je \(v^n-u^n=(v-u)\,s\), kde`, R`$s=v^{n-1}+v^{n-2}u+\dots+u^{n-1}`, R`\(s\) má \(n\) členů a každý je nejvýš \(v^{n-1}\), takže`, R`$v^n-u^n\le(v-u)\,n\,v^{n-1}`] }]],
+  ['Mocnina není menší', 'vyloučím yⁿ < x', [
+    { q: 'Proč posouvám y doprava?', p: 'Spor s tím, že y je horní závora M.', m: 'Mezi yⁿ a x je volné místo. Když y zvětším jen málo, mocnina se do x pořád vejde.', s: 'y + h patří do M, a přitom leží nad supremem.', j: 'Bez podmínky h < 1 by v odhadu zůstalo (y + h)ⁿ⁻¹, které samo závisí na h. S ní ho nahradím pevným číslem (y + 1)ⁿ⁻¹ a h pak umím zvolit.',
+      w: [R`Nechť \(y^n\lt x\). Zvolím \(0\lt h\lt1\) tak, že \(h\,n\,(y+1)^{n-1}\lt x-y^n\).`, R`$(y+h)^n-y^n\le h\,n\,(y+h)^{n-1}\le h\,n\,(y+1)^{n-1}\lt x-y^n`, R`Tedy \((y+h)^n\lt x\), takže \(y+h\in M\). Ale \(y+h>y=\sup M\), spor.`] }]],
+  ['Mocnina není větší', 'vyloučím yⁿ > x', [
+    { q: 'Proč posouvám y doleva?', p: 'Spor s tím, že y je nejmenší horní závora.', m: 'Volné místo je teď nad x. Když y zmenším jen málo, mocnina zůstane pořád nad x.', s: 'y − h je pořád horní závora M, a přitom je menší než supremum.',
+      w: [R`Nechť \(y^n>x\). Pak \(y>0\). Zvolím \(0\lt h\lt y\) tak, že \(h\,n\,y^{n-1}\lt y^n-x\).`, R`$y^n-(y-h)^n\le h\,n\,y^{n-1}\lt y^n-x`, R`Tedy \((y-h)^n>x\). Pro každé \(z\in M\) je \(z^n\le x\lt(y-h)^n\), takže \(z\lt y-h\).`, R`\(y-h\) je horní závora \(M\) menší než \(y=\sup M\), spor.`, R`Zbývá jediná možnost: \(y^n=x\).`] }]],
+  ['Odmocnina je jediná', '', [
+    { q: 'Proč neexistuje druhá?', p: 'Vyloučit dvě různá nezáporná čísla se stejnou mocninou.', m: 'Větší nezáporné číslo má i větší mocninu.', s: 'Různá čísla mají různé mocniny, takže x vyjde nejvýš jednou.',
+      w: [R`Je-li \(0\le y_1\lt y_2\), je \(y_1^n\lt y_2^n\). Obě mocniny se tedy nemohou rovnat \(x\).`] }]]],
+  sim: [['v29', 'Stejný nápad: supremum bodů pod hranicí a vyloučení obou nerovností.']] },
+
+v8: { hook: 'Udělej krok kratší než mezera. Pak ji nejde přeskočit.',
+  idea: ['Představ si, že jdeš po číselné ose krokem dlouhým 1/n. Když je krok kratší než mezera mezi a a b, nemůžeš ji přeskočit a aspoň jednou do ní stoupneš. To místo je m/n, tedy racionální číslo.',
+    'Iracionální číslo je pak skoro zadarmo. Racionální číslo posuneš o √2 zmenšené tak, aby z mezery neuteklo.'],
+  cards: [['Racionální číslo', lg('Násobky jedné n-tiny, jeden z nich padne do intervalu od a do b', [0, 10], [-2, 2], F => { F.band(-.3, .3, 'band', 5.1, 7.2); F.line(0, 0, 10, 0, 'ax'); for (let k = 0; k <= 6; k++) F.line(k * 1.6, -.3, k * 1.6, .3, 'tick'); F.dot(6.4, 0, 'pt2', 7); lt(F, 5.1, 0, 'a', 'middle', 34); lt(F, 7.2, 0, 'b', 'middle', 34); lt(F, 6.4, 0, 'm/n', 'middle', -20); lt(F, 2.4, 0, 'krok 1/n', 'middle', -20); }), 'Krok je kratší než interval, takže ho nejde překročit.'],
+    ['Iracionální číslo', lg('Racionální r posunuté o malé číslo zůstane před b', [0, 10], [-2, 2], F => { F.band(-.3, .3, 'band', 1.5, 8.5); F.line(0, 0, 10, 0, 'ax'); F.dot(4.2, 0, 'pt', 6).dot(6, 0, 'pt2', 7); lt(F, 1.5, 0, 'a', 'middle', 34); lt(F, 8.5, 0, 'b', 'middle', 34); lt(F, 4.2, 0, 'r', 'middle', 34); lt(F, 6, 0, 's = r + √2/l', 'middle', -20); }), 'Dost velké l posun zmenší tak, že s zůstane v intervalu.']],
+  parts: [['Racionální číslo', '', [
+    { q: 'Proč volím krok kratší než b − a?', p: 'Násobek 1/n, který padne mezi a a b.', m: 'Krok kratší než mezera ji nemůže přeskočit. A dost velké n existuje podle Archimédovy vlastnosti.', s: 'Zvolím n tak, aby bylo 1/n < b − a.', j: 'S delším krokem by mezi a a b žádný násobek být nemusel.',
+      w: [R`Zvolím \(n\in\mathbb N\), \(n>\frac1{b-a}\) (Věta 6). Pak \(\frac1n\lt b-a\).`] },
+    { q: 'Proč beru první násobek za a?', p: 'Násobek, který je větší než a, ale ne moc.', m: 'První celé číslo za na je [na] + 1 a leží od na nejvýš o 1.', s: 'Po vydělení číslem n leží m/n za a nejvýš o jeden krok, takže je ještě před b.',
+      w: [R`\(m=[na]+1\), takže \(na\lt m\le na+1\).`, R`$a\lt\frac mn\le a+\frac1n\lt a+(b-a)=b`, R`Hledané číslo je \(r=\frac mn\in\mathbb Q\).`] }]],
+  ['Iracionální číslo', '', [
+    { q: 'Proč přičítám zrovna √2/l?', p: 'Iracionální číslo uvnitř mezery.', m: 'Racionální r už uvnitř mám. √2 je iracionální a vydělené velkým l je libovolně malé.', s: 'Posunu r o √2/l, které je menší než zbytek mezery b − r.',
+      w: [R`Zvolím \(l\in\mathbb N\), \(l>\frac{\sqrt2}{b-r}\), a \(s=r+\frac{\sqrt2}l\).`, R`$a\lt r\lt s\lt r+(b-r)=b`] },
+    { q: 'Proč s opravdu není racionální?', p: 'Vyloučit s ∈ ℚ.', m: 'Rozdíl a součin racionálních čísel je racionální.', s: 'Kdyby s bylo racionální, šlo by z něj vypočítat √2 jako racionální číslo.',
+      w: [R`Kdyby \(s\in\mathbb Q\), bylo by \(\sqrt2=l\,(s-r)\in\mathbb Q\). To je spor.`] }]]],
+  sim: [['v6', 'Zaručí, že dost velké n i l existují.']] },
+
+v9: { hook: 'Kolem dvou limit uděláš pásy, které se nepotkají. V obou naráz být nejde.',
+  idea: ['Limita A je slib: ať kolem A uděláš jakkoliv úzký pás, posloupnost v něm od jisté chvíle zůstane napořád.',
+    'Kdyby stejný slib platil i pro jiné číslo B, musela by od jisté chvíle zůstat napořád i v pásu kolem B. Šířku pásů volíš ty, takže je udělej tak úzké, aby se nepřekrývaly. Jeden člen pak nemůže být v obou.'],
+  cards: [['Obě limity jsou čísla', lg('Dva pásy kolem A a B, které se jen dotknou', [0, 12], [0, 4], F => { F.band(.4, 2, 'band').band(2, 3.6, 'band2'); F.hline(1.2, 'cv').hline(2.8, 'cv2'); lt(F, 0, 1.2, 'A', 'start', -6, 2); lt(F, 0, 2.8, 'B', 'start', -6, 2); lpts(F, i => 1.2 + 1.7 * Math.pow(-.72, i - 1), 11); lt(F, 12, 2.8, 'tady chybí', 'end', -8); }), 'Pásy se jen dotknou uprostřed. Posloupnost zůstane v jednom, takže v druhém chybí.'],
+    ['Některá limita je nekonečno', lg('Číslo r mezi limitami A a nekonečnem', [0, 12], [0, 4], F => { F.hline(1, 'cv').hline(2.2, 'dash'); lt(F, 0, 1, 'A', 'start', -6, 2); lt(F, 12, 2.2, 'r', 'end', -7); lpts(F, i => 1 + .9 * Math.pow(-.7, i - 1), 11); lt(F, 6, 3.4, 'B = +∞: členy mají být nad r', 'middle'); lt(F, 6, .2, 'kvůli A mají být pod r', 'middle'); }), 'Místo pásů stačí číslo r mezi oběma limitami.']],
+  parts: [['Začátek', '', [
+    { q: 'Proč sporem?', p: 'Ukázat, že limita je nejvýš jedna.', m: 'Když předpokládám dvě, můžu u obou použít definici limity. Mám tedy s čím pracovat.', s: 'Předpokládám dvě různé limity a hledám, kde se to rozbije. Menší z nich označím A.',
+      w: [R`Sporem: nechť \(a_n\to A\), \(a_n\to B\) a \(A\lt B\).`] }]],
+  ['Případ 1: obě jsou čísla', 'A, B ∈ ℝ', [
+    { q: 'Proč je ε polovina vzdálenosti?', p: 'Pásy kolem A a B, které se nepřekrývají.', m: 'Limity mám dané, takže si ε smím zvolit. O vzdálenost B − A se dělí dva pásy.', s: 'Každý dostane polovinu a jen se dotknou uprostřed.', j: 'S větším ε by se pásy překrývaly. Členy by mohly ležet v obou a žádný spor by nevyšel.',
+      w: [R`$\varepsilon=\frac{B-A}2>0`, R`Pak \(A+\varepsilon=B-\varepsilon\).`] },
+    { q: 'Proč čekám na max{n₁, n₂}?', p: 'Jeden člen, který by měl být v obou pásech.', m: 'Slib pro A platí od n₁ a slib pro B od n₂. Z prvního mi stačí horní kraj pásu, z druhého dolní.', s: 'Od pozdějšího z obou indexů platí obojí, a to nejde.',
+      w: [R`\(\exists n_1\ \forall n\ge n_1:\ a_n\lt A+\varepsilon\)`, R`\(\exists n_2\ \forall n\ge n_2:\ a_n>B-\varepsilon\)`, R`Pro \(n=\max\{n_1,n_2\}\) platí obojí:`, R`$a_n\lt A+\varepsilon=B-\varepsilon\lt a_n`, 'To je spor.'] }]],
+  ['Případ 2: některá je nekonečno', '', [
+    { q: 'Čím nahradím pás kolem nekonečna?', p: 'Oddělit A a B i tam, kde nejde měřit vzdálenost.', m: 'Mezi A < B se vždycky vejde nějaké číslo r.', s: 'Kvůli A by členy měly být napořád pod r a kvůli B napořád nad r.',
+      w: [R`Zvolím \(r\in\mathbb R\) tak, že \(A\lt r\lt B\):`, R`\(A\in\mathbb R\), \(B=+\infty\): \(r=A+1\)`, R`\(A=-\infty\), \(B\in\mathbb R\): \(r=B-1\)`, R`\(A=-\infty\), \(B=+\infty\): \(r=0\)`, R`Definice limity (u konečné s \(\varepsilon=1\), u nekonečné s mezí \(r\)) dají \(n_1\), od kterého \(a_n\lt r\), a \(n_2\), od kterého \(a_n>r\).`, R`Pro \(n=\max\{n_1,n_2\}\) platí obojí, a to je spor.`] }]]],
+  sim: [['v14', 'Stejné pásy, jen je v každém jiná posloupnost.'], ['v20', 'Totéž pro funkce. Místo indexů se zmenšuje okolí bodu.']] },
+
+v10: { hook: 'Konec posloupnosti je v pásu a začátek je konečný.',
+  idea: ['Rozděl posloupnost na dvě části. Od jistého indexu jsou všechny členy blízko limity, takže žádný z nich daleko neuteče. Před tímhle indexem si členy můžou dělat, co chtějí, ale je jich jen konečně mnoho.',
+    'Z konečně mnoha čísel umíš vždycky vybrat největší a nejmenší. Stačí tedy vzít hranice, do kterých se vejdou obě části.'],
+  cards: [['Dvě části posloupnosti', lg('Několik prvních členů je daleko, od n₀ jsou všechny v pásu kolem a', [0, 14], [-1.6, 4.6], F => { const v = [0, 4, -.9, 3.3, .1, 2.9, .9, 2, 1.2, 1.8, 1.35, 1.6, 1.4, 1.55]; F.band(.5, 2.5, 'band', 5.5, 14); F.hline(1.5, 'cv'); F.vline(5.5, 'dash'); for (let i = 1; i < 14; i++) F.dot(i, v[i], i < 5.5 ? 'pt2' : 'pt', 5); lt(F, 5.5, 4.2, 'n₀', 'start', 0, 6); lt(F, 14, 2.5, 'pás (a − 1, a + 1)', 'end', -7); lt(F, 1.4, 4, 'největší', 'start', 5, 4); lt(F, 2.4, -.9, 'nejmenší', 'start', 5, 4); }), 'Nalevo je pár členů s největším a nejmenším. Napravo jsou všechny v pásu.']],
+  parts: [['Důkaz', '', [
+    { q: 'Proč volím ε = 1?', p: 'Dostat pod kontrolu skoro všechny členy naráz.', m: 'Limitu mám danou, takže si ε volím. Nemusí být malé, stačí jakékoliv.', s: 'Vezmu nejpohodlnější číslo, tedy 1.', j: 'Pro limitu +∞ žádný pás není a věta neplatí. Posloupnost 1, 2, 3, … omezená není.',
+      w: [R`Nechť \(a_n\to a\in\mathbb R\). Pro \(\varepsilon=1\):`, R`\(\exists n_0\ \forall n\ge n_0:\ a-1\lt a_n\lt a+1\)`] },
+    { q: 'Proč mi začátek nevadí?', p: 'Omezit i členy před n₀.', m: 'Je jich jen konečně mnoho a konečně mnoho čísel má vždycky největší a nejmenší.', s: 'Vezmu jejich maximum M a minimum m.', j: 'Nekonečně mnoho čísel maximum mít nemusí. Proto musela nejdřív přijít na řadu limita.',
+      w: [R`$M=\max\{a_1,\dots,a_{n_0-1}\},\quad m=\min\{a_1,\dots,a_{n_0-1}\}`, R`(Pro \(n_0=1\) před \(n_0\) nic není a stačí předchozí odhad.)`] },
+    { q: 'Proč beru z každé dvojice mezí tu krajnější?', p: 'Jednu dolní a jednu horní mez pro všechny členy.', m: 'Jednu dvojici mezí pro začátek a druhou pro zbytek.', s: 'Menší z dolních mezí a větší z horních platí pro obě části.',
+      w: [R`Pro všechna \(n\in\mathbb N\):`, R`$\min\{m,\,a-1\}\le a_n\le\max\{M,\,a+1\}`, 'Posloupnost je omezená.'] }]]],
+  sim: [['v21', 'Totéž pro funkci. Omezená je tam jen blízko bodu, protože zbytek konečný není.'], ['v12', 'U limity součinu se omezenost bₙ hned použije.']] },
+
+v11: { hook: 'Podposloupnost jen spěchá: její k-tý člen byl v původní posloupnosti aspoň k-tý.',
+  idea: ['Podposloupnost vznikne přeskakováním. Tím se dostáváš dopředu rychleji, nikdy pomaleji: třetí vybraný člen byl v původní posloupnosti nejdřív na třetím místě.',
+    'Původní posloupnost je od n₀ u limity. Podposloupnost se za n₀ dostane nejpozději svým n₀-tým členem, takže je od něj u limity taky.'],
+  cards: [['Přeskakování', lg('Vybrané členy původní posloupnosti a jejich nové pořadí', [0, 11], [-.6, 4], F => { const s = [2, 3, 5, 8, 10]; s.forEach((n, k) => F.line(n, 3, k + 1, .8, 'dash')); for (let i = 1; i <= 10; i++) F.dot(i, 3, s.includes(i) ? 'pt2' : 'pt', s.includes(i) ? 7 : 4.5); s.forEach((n, k) => { F.dot(k + 1, .8, 'pt2', 6); lt(F, k + 1, .8, String(k + 1), 'middle', 22); lt(F, n, 3, String(n), 'middle', -13); }); lt(F, 6, .8, 'pořadí k', 'start', 5); lt(F, 6, .1, 'nₖ je vždycky aspoň k', 'start', 5); }), 'Nahoře čísla nₖ v původní posloupnosti, dole nové pořadí k.']],
+  parts: [['Indexy', '', [
+    { q: 'Proč potřebuju nₖ ≥ k?', p: 'Vědět, že se podposloupnost za n₀ dostane aspoň tak rychle jako původní posloupnost.', m: 'Indexy nₖ rostou a jsou to přirozená čísla, takže každý další je aspoň o 1 větší.', s: 'Indukcí vyjde nₖ ≥ k.',
+      w: [R`Indukcí ukážu \(n_k\ge k\). Platí \(n_1\ge1\).`, R`Je-li \(n_k\ge k\), je \(n_{k+1}>n_k\ge k\), a proto \(n_{k+1}\ge k+1\).`] }]],
+  ['Případ 1: limita je číslo', 'A ∈ ℝ', [
+    { q: 'Proč stačí stejné n₀?', p: 'Index, od kterého je |bₖ − A| < ε. Limitu dokazuju, takže ε je dané.', m: 'K tomu ε mám n₀ od původní posloupnosti. A pro k ≥ n₀ je i nₖ ≥ n₀.', s: 'Stejný index n₀ poslouží i podposloupnosti.',
+      w: [R`Nechť \(\varepsilon>0\). Z \(a_n\to A\): \(\exists n_0\ \forall n\ge n_0:\ |a_n-A|\lt\varepsilon\).`, R`Pro \(k\ge n_0\) je \(n_k\ge k\ge n_0\), a proto`, R`$|b_k-A|=|a_{n_k}-A|\lt\varepsilon`, R`Tedy \(b_k\to A\).`] }]],
+  ['Případ 2: limita je nekonečno', 'A = ±∞', [
+    { q: 'Co se změní u nekonečna?', p: 'Být od nějakého k nad každým K, u −∞ pod ním.', m: 'Původní posloupnost to splní od n₀ a s indexy je to stejné.', s: 'Místo ε dostanu číslo K, jinak nic.',
+      w: [R`Nechť \(K\in\mathbb R\) a \(A=+\infty\): \(\exists n_0\ \forall n\ge n_0:\ a_n>K\).`, R`Pro \(k\ge n_0\) je \(n_k\ge k\ge n_0\), takže \(b_k=a_{n_k}>K\). Tedy \(b_k\to+\infty\).`, R`Pro \(A=-\infty\) stejně, jen s \(a_n\lt K\) a \(b_k\lt K\).`] }]]],
+  sim: [['v19', 'Opačná otázka: tam konvergentní podposloupnost teprve hledáš.']] },
+
+v12: { hook: 'Chybu rozlož na kousky, které umíš zmenšit.',
+  idea: ['Víš, že aₙ je blízko A a bₙ blízko B. Ptáš se, jak daleko je součet od A + B nebo součin od AB. Tuhle chybu vždycky rozložíš na |aₙ − A| a |bₙ − B|, protože jen tyhle dvě umíš stlačit k nule.',
+    'U součtu se rozloží sama. U součinu pomůže obdélník: rozdíl dvou obsahů jsou dva úzké proužky. Podíl je součin s převrácenou hodnotou, takže zbývá vyřešit 1/bₙ.'],
+  cards: [['Součin jako obsah', lg('Obdélník o stranách A a B a větší obdélník o stranách aₙ a bₙ', [0, 10], [0, 5], F => { F.s += `<rect class="band2" x="${F.X(7)}" y="${F.Y(4.6)}" width="${F.X(8.4) - F.X(7)}" height="${F.Y(.4) - F.Y(4.6)}"/><rect class="band" x="${F.X(1)}" y="${F.Y(4.6)}" width="${F.X(7) - F.X(1)}" height="${F.Y(3.6) - F.Y(4.6)}"/>`; F.line(1, .4, 7, .4, 'cv').line(7, .4, 7, 3.6, 'cv').line(7, 3.6, 1, 3.6, 'cv').line(1, 3.6, 1, .4, 'cv'); F.line(1, 4.6, 8.4, 4.6, 'cv2').line(8.4, 4.6, 8.4, .4, 'cv2'); lt(F, 4, 2, 'A · B', 'middle', 5); lt(F, 4, 4.1, 'A · (bₙ − B)', 'middle', 5); lt(F, 8.6, 2.6, '(aₙ − A)', 'start', 0); lt(F, 8.6, 2.6, '· bₙ', 'start', 18); }), 'Rozdíl aₙbₙ − AB jsou dva proužky. Každý má jeden rozměr skoro nulový.'],
+    ['Dělení se nerozbije', lg('Pás kolem B, který nezasahuje k nule', [-1, 9], [-2, 2], F => { F.band(-.3, .3, 'band', 3, 9); F.line(-1, 0, 9, 0, 'ax'); F.dot(0, 0, 'hole', 6).dot(6, 0, 'pt', 6).dot(3, 0, 'pt2', 6); lt(F, 0, 0, '0', 'middle', 30); lt(F, 3, 0, '|B|/2', 'middle', 34); lt(F, 6, 0, '|B|', 'middle', 34); lt(F, 6, 0, 'tady je |bₙ|', 'middle', -20); }), 'Od jistého indexu je |bₙ| větší než |B|/2, takže se k nule nepřiblíží.']],
+  parts: [['(i) Součet', '', [
+    { q: 'Proč dělím ε na poloviny?', p: 'Chybu součtu pod ε.', m: 'Dvě chyby, které umím stlačit, jak potřebuju. Podle trojúhelníkové nerovnosti je chyba součtu nejvýš jejich součet.', s: 'Každou stlačím pod ε/2 a dohromady dají ε.',
+      w: [R`Nechť \(\varepsilon>0\).`, R`\(\exists n_1\ \forall n\ge n_1:\ |a_n-A|\lt\frac\varepsilon2\)`, R`\(\exists n_2\ \forall n\ge n_2:\ |b_n-B|\lt\frac\varepsilon2\)`, R`Pro \(n\ge\max\{n_1,n_2\}\):`, R`$|(a_n+b_n)-(A+B)|\le|a_n-A|+|b_n-B|\lt\frac\varepsilon2+\frac\varepsilon2=\varepsilon`] }]],
+  ['(ii) Součin', '', [
+    { q: 'Proč přičítám a odečítám A·bₙ?', p: 'V chybě aₙbₙ − AB uvidět rozdíly aₙ − A a bₙ − B.', m: 'Když něco přičtu a hned odečtu, nic se nezmění. Na obrázku tím vzniknou ty dva proužky.', s: 'Vložím A·bₙ, protože s aₙbₙ má společné bₙ a s AB má společné A. Z obou dvojic jde vytknout.',
+      w: [R`$|a_nb_n-AB|=|(a_n-A)\,b_n+A\,(b_n-B)|`, R`$\le|a_n-A|\,|b_n|+|A|\,|b_n-B|`] },
+    { q: 'Proč potřebuju omezenost bₙ?', p: 'Aby bylo malé i |aₙ − A|·|bₙ|. První činitel malý je, ale druhý se s n mění.', m: 'Konvergentní posloupnost je omezená (Věta 10), takže |bₙ| nepřekročí pevné M.', s: 'Chyba je nejvýš (M + |A|) krát to, co si zvolím. Proto na začátku vezmu ε vydělené číslem M + |A|.', j: 'Kdyby bₙ mohlo růst, malý rozdíl krát velké číslo by malý být nemusel.',
+      w: [R`Podle Věty 10 existuje \(M>0\), že \(|b_n|\le M\) pro všechna \(n\).`, R`Nechť \(\varepsilon>0\) a \(\varepsilon'=\frac{\varepsilon}{M+|A|}\).`, R`Od jistého \(n_3\) je \(|a_n-A|\lt\varepsilon'\) i \(|b_n-B|\lt\varepsilon'\), a proto`, R`$|a_nb_n-AB|\lt\varepsilon'M+|A|\varepsilon'=\varepsilon`] }]],
+  ['(iii) Podíl', 'B ≠ 0', [
+    { q: 'Proč musí být bₙ dál od nuly?', p: 'Aby převrácená hodnota 1/bₙ nevyletěla.', m: 'bₙ míří k B a to není nula. Limitu mám, takže si ε zvolím: |B|/2.', s: 'Od jistého indexu je |bₙ| větší než |B|/2.',
+      w: [R`Pro \(\frac{|B|}2>0\) existuje \(n_4\), že pro \(n\ge n_4\) je \(|b_n-B|\lt\frac{|B|}2\).`, R`$|b_n|\ge|B|-|b_n-B|>\frac{|B|}2`] },
+    { q: 'Proč stačí vyřešit 1/bₙ?', p: 'Limitu podílu aₙ/bₙ.', m: 'Podíl je součin aₙ · 1/bₙ a součin už umím.', s: 'Zbývá 1/bₙ → 1/B. Po převedení na společného jmenovatele je nahoře zase rozdíl bₙ − B, který umím stlačit.',
+      w: [R`Pro \(n\ge n_4\):`, R`$\left|\frac1{b_n}-\frac1B\right|=\frac{|b_n-B|}{|b_n|\,|B|}\le\frac2{|B|^2}\,|b_n-B|`, R`Číslo \(\frac2{|B|^2}\) je pevné a \(|b_n-B|\to0\), takže \(\frac1{b_n}\to\frac1B\).`, R`Podle (ii) \(\frac{a_n}{b_n}=a_n\cdot\frac1{b_n}\to A\cdot\frac1B=\frac AB\).`] }]]],
+  sim: [['v22', 'Stejné tři kroky pro limity funkcí.'], ['v37', 'I u derivace součinu se přičte a odečte vhodný člen.']] },
+
+v13: { hook: 'Malé číslo krát omezené číslo je pořád malé.',
+  idea: ['Posloupnost bₙ si může skákat, jak chce, ale jen do výšky M. Když ji vynásobíš něčím, co jde k nule, výsledek je nejvýš M krát malé číslo.',
+    'Větu o limitě součinu tady použít nejde, protože bₙ žádnou limitu mít nemusí. Třeba sin n ji nemá, a přesto (sin n)/n jde k nule.'],
+  cards: [['Sevřeno mezi dvě křivky', lg('Součin skáče mezi křivkami M/n a −M/n, které jdou k nule', [0, 20], [-2.4, 2.4], F => { F.line(0, 0, 20, 0, 'ax'); F.path(x => 3 / (x + .6), .7, 20, 'cv2').path(x => -3 / (x + .6), .7, 20, 'cv2'); for (let i = 1; i < 20; i++) F.dot(i, 3 / (i + .6) * Math.sin(i * 1.9), 'pt', 4.5); lt(F, 4, 1, 'M · |aₙ|', 'start', -14); lt(F, 4, -1, '−M · |aₙ|', 'start', 26); }), 'Součin skáče, ale křivky ho stlačí k nule.']],
+  parts: [['Důkaz', '', [
+    { q: 'Co mi dá omezenost bₙ?', p: 'Zbavit se bₙ, o kterém skoro nic nevím.', m: 'Vím jedinou věc: |bₙ| nepřekročí nějaké M.', s: 'Všude, kde se objeví |bₙ|, můžu napsat nejvýš M.',
+      w: [R`\(\exists M>0\ \forall n:\ |b_n|\le M\)`] },
+    { q: 'Proč beru ε/M?', p: 'Součin pod ε.', m: 'Součin je nejvýš |aₙ|·M a |aₙ| umím stlačit pod libovolné kladné číslo.', s: 'Stlačím ho pod ε/M, aby se M na konci zkrátilo.', j: 'Se samotným ε by vyšlo M·ε. I to by stačilo, protože M je pevné, ale takhle vyjde přesně ε.',
+      w: [R`Nechť \(\varepsilon>0\). Protože \(a_n\to0\), existuje \(n_0\), že pro \(n\ge n_0\) je \(|a_n|\lt\frac\varepsilon M\).`, R`$|a_nb_n-0|=|a_n|\,|b_n|\le|a_n|\,M\lt\frac\varepsilon M\cdot M=\varepsilon`, R`Tedy \(a_nb_n\to0\).`] }]]],
+  sim: [['v12', 'U limity součinu se omezenost použije stejně.']] },
+
+v14: { hook: 'Kdo má nižší limitu, je nakonec níž.',
+  idea: ['Posloupnost aₙ míří k A a bₙ k vyššímu B. Na začátku se můžou křížit, jak chtějí. Jakmile se ale každá usadí ve svém pásu a pásy leží nad sebou, je každé aₙ pod každým bₙ. To je bod (ii).',
+    'Bod (i) je tatáž věc pozpátku. Kdyby byly limity obráceně, než tvrdí, musely by být podle (ii) obráceně i členy. Proto se dokazuje nejdřív druhý bod.'],
+  cards: [['Dva pásy nad sebou', lg('Posloupnost aₙ v dolním pásu, bₙ v horním', [0, 13], [0, 4], F => { F.band(.4, 2, 'band').band(2, 3.6, 'band2'); lpts(F, i => 1.2 + 1.5 * Math.pow(-.7, i), 12, 0, 'pt3'); lpts(F, i => 2.8 - 1.6 * Math.pow(.7, i) * Math.cos(i), 12, 0, 'pt2'); lt(F, 13, .5, 'aₙ → A', 'end'); lt(F, 13, 3.25, 'bₙ → B', 'end'); }), 'Od jistého indexu je modrá posloupnost v dolním pásu a oranžová v horním.'],
+    ['Proč jen ≥', lg('Posloupnost jedna lomeno n je pořád nad nulou a jde k nule', [0, 13], [-.35, 1.25], F => { F.line(0, 0, 13, 0, 'cv2'); lpts(F, i => 1 / i, 12, 0, 'pt3'); lt(F, 3, .5, 'aₙ = 1/n', 'start', -8); lt(F, 13, 0, 'bₙ = 0', 'end', 22); }), 'Tady je aₙ > bₙ pořád, a přesto jsou obě limity 0. Mezera se v limitě může zavřít.']],
+  parts: [['Bod (ii)', 'z A < B plyne aₙ < bₙ', [
+    { q: 'Proč začínám druhým bodem?', p: 'Něco, čeho se dá chytit.', m: 'V (ii) je mezi A a B mezera a do ní se vejdou pásy. V (i) žádnou mezeru nemám.', s: 'Udělám nejdřív (ii). Bod (i) z něj pak vypadne sám.',
+      w: [R`(ii) Nechť \(A\lt B\). Nejdřív \(A,B\in\mathbb R\):`, R`$\varepsilon=\frac{B-A}2>0,\quad A+\varepsilon=B-\varepsilon`] },
+    { q: 'Proč tu nevyjde spor jako u Věty 9?', p: 'aₙ pod bₙ od nějakého indexu.', m: 'Od n₁ je aₙ pod horním krajem svého pásu a od n₂ je bₙ nad dolním krajem svého. U Věty 9 byla v obou pásech jedna posloupnost, tady jsou dvě.', s: 'Od pozdějšího indexu je každá ve svém pásu, a přesně to chci.',
+      w: [R`\(\exists n_1\ \forall n\ge n_1:\ a_n\lt A+\varepsilon\)`, R`\(\exists n_2\ \forall n\ge n_2:\ b_n>B-\varepsilon\)`, R`Pro \(n\ge n_0=\max\{n_1,n_2\}\):`, R`$a_n\lt A+\varepsilon=B-\varepsilon\lt b_n`] },
+    { q: 'A když je A nebo B nekonečno?', p: 'Něco, co obě posloupnosti oddělí.', m: 'Mezi A a B se vejde nějaké číslo r.', s: 'Od jistého indexu je aₙ pod r a bₙ nad ním.',
+      w: [R`Zvolím \(r\in\mathbb R\), \(A\lt r\lt B\):`, R`\(A\in\mathbb R\), \(B=+\infty\): \(r=A+1\)`, R`\(A=-\infty\), \(B\in\mathbb R\): \(r=B-1\)`, R`\(A=-\infty\), \(B=+\infty\): \(r=0\)`, R`Definice limity (u konečné s \(\varepsilon=1\), u nekonečné s mezí \(r\)) dají \(n_0\), že pro \(n\ge n_0\) je \(a_n\lt r\lt b_n\).`] }]],
+  ['Bod (i)', 'z aₙ ≥ bₙ plyne A ≥ B', [
+    { q: 'Proč je první bod skoro zadarmo?', p: 'Vyloučit A < B.', m: 'Kdyby bylo A < B, dal by bod (ii) od jistého indexu aₙ < bₙ. Já ale vím aₙ ≥ bₙ.', s: 'Obojí najednou platit nemůže.',
+      w: [R`(i) Sporem: nechť \(a_n\ge b_n\) pro \(n\ge n_3\) a přitom \(A\lt B\).`, R`Podle (ii) existuje \(n_0\), že \(a_n\lt b_n\) pro \(n\ge n_0\).`, R`Pro \(n=\max\{n_0,n_3\}\) platí \(a_n\ge b_n\) i \(a_n\lt b_n\), spor. Tedy \(A\ge B\).`] }]]],
+  sim: [['v9', 'Stejné pásy, ale s jednou posloupností. Proto tam vyjde spor.'], ['v24', 'Totéž pro limity funkcí.']] },
+
+v15: { hook: 'Když oba policajti dojdou na stejné místo, zloděj mezi nimi dojde taky.',
+  idea: ['Zloděj cₙ jde mezi dvěma policajty. Nemůže se dostat ani pod spodního, ani nad horního. Když oba dojdou na stejnou služebnu A, nemá kam jinam jít.',
+    'Přesněji: vezmi libovolně úzký pás kolem A. Od jisté chvíle v něm jsou oba policajti, takže je v něm i všechno mezi nimi.'],
+  cards: [['Stejná limita', lg('Horní a dolní posloupnost se sevřou v pásu kolem A', [0, 14], [-2.2, 2.2], F => { F.band(-.5, .5, 'band'); F.hline(0, 'cv'); lpts(F, i => 2.6 / (i + .3), 13, 0, 'pt2'); lpts(F, i => -2.6 / (i + .3), 13, 0, 'pt3'); lpts(F, i => 1.7 * Math.sin(i * 2) / (i + .3), 13); lt(F, 3, .9, 'bₙ', 'start', -12); lt(F, 3, -.9, 'aₙ', 'start', 24); lt(F, 14, .5, 'pás kolem A', 'end', -7); }), 'Jakmile jsou v pásu oba policajti, je v něm i cₙ.'],
+    ['Různé limity', lg('Policajti na hodnotách jedna a minus jedna, zloděj mezi nimi skáče', [0, 14], [-2.2, 2.2], F => { F.hline(1.2, 'cv2').hline(-1.2, 'cv'); lpts(F, i => i % 2 ? -1.2 : 1.2, 13); lt(F, 14, 1.2, 'bₙ = 1', 'end', -10); lt(F, 14, -1.2, 'aₙ = −1', 'end', 24); lt(F, 7, 0, 'cₙ = (−1)ⁿ skáče', 'middle', 5); }), 'Když jde každý jinam, zůstane mezi nimi místo a cₙ limitu mít nemusí.']],
+  parts: [['Případ 1: limita je číslo', 'A ∈ ℝ', [
+    { q: 'Proč si tady ε nevolím?', p: 'Ukázat, že je cₙ od jistého indexu blíž k A než ε.', m: 'Limitu teprve dokazuju. V tom případě ε dostanu a musí to vyjít pro každé.', s: 'Napíšu si, co chci: jednu nerovnost zdola a jednu shora.',
+      w: [R`Nechť \(\varepsilon>0\). Hledám \(n_3\), od kterého \(A-\varepsilon\lt c_n\lt A+\varepsilon\).`] },
+    { q: 'Co mi zaručí který policajt?', p: 'Dolní nerovnost a horní nerovnost.', m: 'Oba mají limitu A, takže od jistého indexu jsou v pásu. Dolní hlídá dolní kraj a horní ten horní.', s: 'Z každé definice vezmu jen tu polovinu, kterou potřebuju.',
+      w: [R`\(\exists n_1\ \forall n\ge n_1:\ a_n>A-\varepsilon\)`, R`\(\exists n_2\ \forall n\ge n_2:\ b_n\lt A+\varepsilon\)`] },
+    { q: 'Proč maximum ze tří indexů?', p: 'Všechny podmínky naráz.', m: 'Dvě mám od policajtů. Třetí je, že cₙ leží mezi nimi, a ta taky platí až od nějakého n₀.', s: 'Počkám na poslední z nich.',
+      w: [R`Od \(n_0\) je \(a_n\le c_n\le b_n\). Pro \(n\ge n_3=\max\{n_0,n_1,n_2\}\):`, R`$A-\varepsilon\lt a_n\le c_n\le b_n\lt A+\varepsilon`, R`Tedy \(|c_n-A|\lt\varepsilon\), a proto \(c_n\to A\).`] }]],
+  ['Případ 2: limita je nekonečno', 'A = ±∞', [
+    { q: 'Proč teď stačí jeden policajt?', p: 'cₙ nad každým K, u −∞ pod ním.', m: 'Do +∞ stačí tlačit zdola: když aₙ překročí K a cₙ je nad ním, překročí ho taky.', s: 'Pro +∞ použiju jen dolního policajta a pro −∞ jen horního.',
+      w: [R`Nechť \(K\in\mathbb R\) a \(A=+\infty\). Od jistého \(n_1\) je \(a_n>K\). Pro \(n\ge\max\{n_0,n_1\}\) je \(c_n\ge a_n>K\), tedy \(c_n\to+\infty\).`, R`Pro \(A=-\infty\) je od jistého \(n_2\) \(b_n\lt K\). Pro \(n\ge\max\{n_0,n_2\}\) je \(c_n\le b_n\lt K\), tedy \(c_n\to-\infty\).`] }]]],
+  sim: [['v24', 'Policajti pro funkce.'], ['v19', 'Bolzano–Weierstrass jimi končí: krajní body intervalů sevřou vybrané členy.']] },
+
+v16: { hook: 'Čitatel drží nad nulou a jmenovatel se scvrkává. Podíl vyletí.',
+  idea: ['Vyděl jedničku tisícinou a dostaneš tisíc. Když se jmenovatel blíží k nule a čitatel zůstává od nuly dál, podíl přeroste cokoliv.',
+    'Pozor jen na znaménko. Kdyby jmenovatel kolem nuly skákal z kladných do záporných čísel, skákal by i podíl. Proto věta chce bₙ > 0.'],
+  cards: [['Kladný jmenovatel', lg('Podíly n rostou nad každé K', [0, 11], [-.5, 6], F => { F.line(0, 0, 11, 0, 'ax'); F.hline(3.4, 'dash'); lt(F, 0, 3.4, 'K', 'start', -7, 2); lpts(F, i => .5 * i, 10, 7); lt(F, 7, 3.5, 'n₃', 'start', 20, 8); }), 'Pro aₙ = 1 a bₙ = 1/n vyjde n a to přeroste každé K.'],
+    ['Jmenovatel mění znaménko', lg('Podíly skáčou mezi kladnými a zápornými čísly a zvětšují se', [0, 11], [-3.4, 3.4], F => { F.line(0, 0, 11, 0, 'ax'); lpts(F, i => (i % 2 ? -1 : 1) * i * .3, 10); }), 'Pro bₙ = (−1)ⁿ/n vyjde (−1)ⁿ·n a limita neexistuje.']],
+  parts: [['Důkaz', '', [
+    { q: 'Proč stačí K > 0?', p: 'Ukázat, že podíl přeroste každé K.', m: 'Co přeroste všechna kladná čísla, přeroste i nulu a záporná.', s: 'Vezmu K > 0. Budu jím dělit, takže se to hodí.',
+      w: [R`Nechť \(K>0\). Hledám \(n_3\), od kterého \(\frac{a_n}{b_n}>K\).`] },
+    { q: 'Proč hledám číslo c pod čitatelem?', p: 'Jistotu, že čitatel není moc malý.', m: 'Čitatel má kladnou limitu. Tu mám danou, takže si ε volím.', s: 'Od jistého indexu je aₙ nad pevným kladným číslem c.',
+      w: [R`\(\exists n_1\ \forall n\ge n_1:\ a_n>c\), kde`, R`\(c=\frac A2\) pro \(A\in\mathbb R\) (volím \(\varepsilon=\frac A2\)),`, R`\(c=1\) pro \(A=+\infty\).`] },
+    { q: 'Proč tlačím jmenovatel pod c/K?', p: 'Aby podíl vyšel větší než K.', m: 'bₙ jde k nule, takže ho dostanu pod jakékoliv kladné číslo. A od n₀ je kladný.', s: 'Vyberu c/K, protože c vydělené číslem c/K je přesně K.', j: 'Bez bₙ > 0 by podíl mohl být záporný a k +∞ by nešel.',
+      w: [R`\(\exists n_2\ \forall n\ge n_2:\ |b_n|\lt\frac cK\). Od \(n_0\) je \(b_n>0\).`, R`Pro \(n\ge n_3=\max\{n_0,n_1,n_2\}\) je \(0\lt b_n\lt\frac cK\), tedy \(\frac1{b_n}>\frac Kc\) a`, R`$\frac{a_n}{b_n}=a_n\cdot\frac1{b_n}>c\cdot\frac Kc=K`, R`Tedy \(\frac{a_n}{b_n}\to+\infty\).`] }]]],
+  sim: [['v23', 'Totéž pro funkce, jen na okolí bodu.']] },
+
+l17: { hook: 'Supremum je strop, ke kterému se z množiny dá přiblížit, jak chceš.',
+  idea: ['Supremum má dvě vlastnosti. Je to strop, takže nad ním nic z M není. A je nejnižší možný, takže těsně pod ním už vždycky nějaký prvek M je.',
+    'Tu druhou vlastnost jde říct i posloupností: z M se dají vybrat členy, které jdou ke G. Lemma říká, že je to totéž.'],
+  cards: [['Ze suprema posloupnost', lg('Prvky xₙ mezi G − 1/n a G', [0, 10], [-2, 2], F => { F.line(0, 0, 10, 0, 'ax'); [[1.5, 'G − 1'], [5.2, 'G − ½'], [6.8, 'G − ⅓']].forEach(([x, t]) => { F.line(x, -.3, x, .3, 'tick'); lt(F, x, 0, t, 'middle', 32); }); F.dot(9.2, 0, 'pt', 6); lt(F, 9.2, 0, 'G', 'middle', 32); [3.4, 6, 7.9].forEach((x, i) => { F.dot(x, 0, 'pt2', 6); lt(F, x, 0, ['x₁', 'x₂', 'x₃'][i], 'middle', -16); }); }), 'Nad každým G − 1/n najdu prvek M. Tyhle prvky se ke G blíží.'],
+    ['Z posloupnosti supremum', lg('Posloupnost xₙ přeskočí každé číslo G′ menší než G', [0, 10], [-2, 2], F => { F.line(0, 0, 10, 0, 'ax'); [2, 4.2, 6, 7.4, 8.3].forEach((x, i) => F.dot(x, 0, i === 3 ? 'pt2' : 'pt', i === 3 ? 7 : 5)); F.line(6.7, -.8, 6.7, .8, 'dash'); lt(F, 6.7, -.8, 'G′', 'middle', 16); F.dot(9.2, 0, 'pt', 6); lt(F, 9.2, 0, 'G', 'middle', 32); lt(F, 7.4, 0, 'xₙ > G′', 'middle', -16); }), 'Kdo jde ke G, přeskočí každé menší G′. To tedy strop není.']],
+  parts: [['Začátek', '', [
+    { q: 'Proč vyřadím G = −∞?', p: 'Aby zbyly jen dva případy: G je číslo, nebo +∞.', m: 'V M něco leží a horní závora musí být aspoň tak velká.', s: 'G = −∞ nenastane.',
+      w: [R`\(M\neq\emptyset\), takže existuje \(x\in M\). V (i) i v (ii) je \(G\) horní závora, tedy \(G\ge x>-\infty\).`] }]],
+  ['(i) ⇒ (ii)', 'mám supremum, hledám posloupnost', [
+    { q: 'Proč beru G − 1/n?', p: 'Posloupnost prvků M, která jde ke G.', m: 'Nic menšího než G není horní závora, takže nad každým menším číslem najdu prvek M.', s: 'Vezmu menší čísla, která se ke G blíží, a ke každému vyberu jeden prvek xₙ.',
+      w: [R`Nechť \(G=\sup M\in\mathbb R\). Pro \(n\in\mathbb N\) není \(G-\frac1n\) horní závora:`, R`$\exists x_n\in M:\ G-\frac1n\lt x_n\le G`, R`\(G-\frac1n\to G\), takže \(x_n\to G\) podle Věty 15.`] },
+    { q: 'A když je supremum +∞?', p: 'Posloupnost z M, která jde do +∞.', m: 'M není shora omezená, takže žádné n není horní závora.', s: 'Ke každému n vyberu prvek, který je větší.',
+      w: [R`Nechť \(\sup M=+\infty\). Pro každé \(n\) existuje \(x_n\in M\) s \(x_n>n\), takže \(x_n\to+\infty\).`] }]],
+  ['(ii) ⇒ (i)', 'mám posloupnost, hledám supremum', [
+    { q: 'Co mi vlastně zbývá ukázat?', p: 'Obě vlastnosti suprema: horní závora a nejmenší.', m: 'Že je G horní závora, mám v předpokladu.', s: 'Zbývá, že žádné menší G′ horní závora není.',
+      w: [R`\(G\) je horní závora podle předpokladu. Nechť \(G\in\mathbb R\) a \(G'\lt G\).`] },
+    { q: 'Proč posloupnost přeskočí každé G′?', p: 'Prvek M, který je větší než G′.', m: 'xₙ jde ke G a to leží nad G′. Kdo má vyšší limitu, je nakonec výš (Věta 14).', s: 'Nějaké xₙ leží nad G′, takže G′ horní závora není.',
+      w: [R`\(x_n\to G>G'\), takže existuje \(n\), pro které \(x_n>G'\) (Věta 14).`, R`\(G'\) tedy není horní závora, a proto \(G=\sup M\).`, R`Pro \(G=+\infty\): \(x_n\) přeroste každé \(K\), takže \(M\) není shora omezená a \(\sup M=+\infty\).`] }]]],
+  sim: [['v18', 'Neklesající posloupnost jde ke svému supremu ze stejného důvodu.'], ['v31', 'Tady začíná důkaz, že spojitá funkce má maximum.']] },
+
+v18: { hook: 'Co jednou přeskočí, pod to už nespadne.',
+  idea: ['Limita chce, aby od nějakého místa něco platilo pro všechny členy. Těch je nekonečně mnoho a jeden po druhém je nezkontroluješ.',
+    'Když ale posloupnost neklesá, stačí najít jeden správný člen. Všechny další jsou aspoň tak vysoko, takže to platí i pro ně. Proto se v celém důkazu hledá vždycky jen jeden člen.'],
+  cards: [['Strop není', lg('Členy rostou, jeden přeskočí číslo K a další zůstanou nad ním', [0, 10], [0, 10], F => { F.hline(4.6, 'dash'); lt(F, 0, 4.6, 'K', 'start', -7, 2); lpts(F, i => i * 1.02, 9, 5); lt(F, 5, 5.1, 'n₀ přeskočil', 'start', 24, 8); }), 'Hledám člen, který přeskočí K. Limita je +∞.'],
+    ['Strop je', lg('Členy rostou ke stropu G a od n₀ zůstanou nad G − ε', [0, 10], [0, 10], F => { F.band(6.2, 8.4, 'band'); F.hline(8.4, 'cv').hline(6.2, 'dash'); lt(F, 0, 8.4, 'strop G', 'start', -8, 2); lt(F, 0, 6.2, 'G − ε', 'start', -7, 2); lpts(F, i => 8.4 - 7.6 * Math.exp(-(i - 1) / 3), 9, 5); lt(F, 5, 6.4, 'n₀ přeskočil', 'start', 26, 8); }), 'Hledám člen, který přeskočí G − ε. Limita je G.']],
+  parts: [['Začátek', 'aₙ neklesá', [
+    { q: 'Proč se začíná supremem?', p: 'Číslo, o kterém budu tvrdit, že je to limita. Definice limity mi ho neprozradí, musím ho mít předem.', m: 'Posloupnost leze jen nahoru, takže může mířit jedině ke svému nejnižšímu stropu. To je supremum a v ℝ* existuje vždycky.', s: 'Kandidát na limitu je G = sup{aₙ}.', j: 'Číslo menší než G nějaký člen přeskočí a další už se k němu nevrátí. K číslu většímu než G je nepustí strop.',
+      w: [R`Nechť \(a_n\) neklesá a \(G=\sup\{a_n:\ n\in\mathbb N\}\in\mathbb R^*\).`, R`Ukážu, že \(a_n\to G\).`] },
+    { q: 'Proč to dělím na dva případy?', p: 'Ověřit definici limity.', m: 'Definice jsou dvě. U konečné limity měřím vzdálenost od G. Od nekonečna vzdálenost měřit nejde, tam se ptám, jestli členy přerostou každé K.', s: 'Každou možnost dokážu zvlášť.',
+      w: [R`Buď \(G=+\infty\), nebo \(G\in\mathbb R\). (\(G=-\infty\) nenastane, protože nějaké členy existují.)`] }]],
+  ['Případ 1: strop není', 'G = +∞', [
+    { q: 'Proč hledám jediný člen nad K?', p: 'Aby od nějakého indexu byly nad K všechny členy.', m: 'Posloupnost neklesá, takže mi stačí jeden. A ten existuje: supremum je +∞, takže žádné K není strop.', s: 'Vezmu ten člen a jeho index označím n₀.',
+      w: [R`Nechť \(K\in\mathbb R\). \(K\) není horní závora, takže`, R`$\exists n_0:\ a_{n_0}>K`] },
+    { q: 'Proč to pak platí i pro všechny další?', p: 'Z jednoho členu dostat všechny další.', m: 'Monotonii. Každý další člen je aspoň tak velký jako a<sub>n₀</sub>.', s: 'Všechny jsou nad K. A protože K bylo libovolné, je limita +∞.', j: 'Posloupnost 1, 0, 2, 0, 3, 0, … taky přeskočí každé K, jenže pokaždé spadne zpátky na nulu. Limitu nemá.',
+      w: [R`Pro \(n\ge n_0\):`, R`$a_n\ge a_{n_0}>K`, R`Tedy \(a_n\to+\infty=G\).`] }]],
+  ['Případ 2: strop je', 'G ∈ ℝ', [
+    { q: 'Proč zrovna G − ε?', p: 'Aby členy byly ke G blíž než ε. Shora je hlídá strop, takže zbývá dostat je nad G − ε.', m: 'Supremum je nejnižší strop. G − ε leží níž, takže strop není a nějaký člen ho přeskočí.', s: 'Vezmu ten člen a jeho index označím n₀.',
+      w: [R`Nechť \(\varepsilon>0\). \(G-\varepsilon\) není horní závora, takže`, R`$\exists n_0:\ a_{n_0}>G-\varepsilon`] },
+    { q: 'Proč v té mezeře zůstanou i všechny další?', p: 'Dvě nerovnosti pro všechny další členy: zdola G − ε, shora G + ε.', m: 'Dolní dá monotonie, pod a<sub>n₀</sub> už nespadnou. Horní dá strop, nad G nemůžou.', s: 'Od n₀ jsou všechny ke G blíž než ε. A protože ε bylo libovolné, je limita G.',
+      w: [R`Pro \(n\ge n_0\):`, R`$G-\varepsilon\lt a_{n_0}\le a_n\le G\lt G+\varepsilon`, R`Tedy \(|a_n-G|\lt\varepsilon\), a proto \(a_n\to G\).`] }]],
+  ['Případ 3: posloupnost klesá', 'aₙ neroste', [
+    { q: 'Proč ji násobím číslem −1?', p: 'Totéž tvrzení pro posloupnost, která neroste.', m: 'Hotový důkaz pro neklesající. A číslo −1 otočí nerovnosti, takže z nerostoucí posloupnosti udělá neklesající.', s: 'Použiju, co už mám, a pak znaménko vrátím. Ze stropu se tím stane podlaha, tedy infimum.',
+      w: [R`\(b_n=-a_n\) neklesá, takže \(b_n\to\sup\{b_n\}\).`, R`$a_n\to-\sup\{-a_n\}=\inf\{a_n\}`, R`Není-li \(a_n\) zdola omezená, je \(\sup\{-a_n\}=+\infty\) a \(a_n\to-\infty=\inf\{a_n\}\).`] }]]],
+  sim: [['v28', 'Stejný důkaz pro monotónní funkci.'], ['l17', 'Přiblížení k supremu zevnitř množiny.']] },
+
+v19: { hook: 'Půl interval a jdi tam, kde je členů pořád nekonečně mnoho.',
+  idea: ['Omezená posloupnost má nekonečně mnoho členů namačkaných do konečného intervalu. Když ho rozpůlíš, aspoň v jedné polovině jich musí zůstat nekonečně mnoho. Tu si necháš a půlíš dál.',
+    'Intervaly se scvrknou do jednoho bodu. Z každého vybereš jeden člen a ten nemá kam utéct. Nekonečně mnoho členů potřebuješ jen proto, aby bylo pokaždé z čeho vybírat dál.'],
+  cards: [['Půlení', lg('Pět intervalů pod sebou, každý je polovina předchozího, z každého je vybraný jeden člen', [0, 16], [-.6, 5], F => { [[0, 16, 12.5], [0, 8, 2.2], [4, 8, 7.3], [4, 6, 4.4], [5, 6, 5.7]].forEach(([a, b, x], k) => { const y = 4.5 - k * 1.1; F.line(a, y, b, y, 'cv').line(a, y - .22, a, y + .22, 'cv').line(b, y - .22, b, y + .22, 'cv'); if (k) F.dot(x, y, 'pt2', 6); }); lt(F, 9, 3.4, '⟨a₁, b₁⟩', 'start', 5); lt(F, 9, 2.3, '⟨a₂, b₂⟩', 'start', 5); lt(F, 9, 1.2, '⟨a₃, b₃⟩', 'start', 5); lt(F, 9, .1, '⟨a₄, b₄⟩', 'start', 5); }, 230), 'Každý řádek je polovina předchozího. Oranžový bod je člen, který z ní vybereš.']],
+  parts: [['Stavba podposloupnosti', '', [
+    { q: 'Proč interval půlím?', p: 'Zmenšit prostor, ve kterém se členy pohybují, a přitom jich mít pořád dost.', m: 'Členů je nekonečně mnoho. Kdyby jich v obou polovinách bylo konečně mnoho, bylo by jich konečně mnoho celkem.', s: 'Pokaždé si nechám polovinu, kde je jich nekonečně mnoho.',
+      w: [R`\(a_0=\inf\{x_n\}\), \(b_0=\sup\{x_n\}\). Posloupnost je omezená, takže \(a_0,b_0\in\mathbb R\) a \(x_n\in\langle a_0,b_0\rangle\).`, R`Pro \(k\ge1\) interval \(\langle a_{k-1},b_{k-1}\rangle\) rozpůlím. Jako \(\langle a_k,b_k\rangle\) vezmu polovinu, ve které leží \(x_n\) pro nekonečně mnoho \(n\).`] },
+    { q: 'Proč hlídám, aby indexy rostly?', p: 'Aby vybrané členy tvořily podposloupnost. Ta smí jít jen dopředu.', m: 'V intervalu je nekonečně mnoho indexů, takže i nějaký větší než minule.', s: 'Pokaždé vyberu člen s větším indexem.', j: 'Kdyby v intervalu zbylo jen konečně mnoho členů, jednou by už žádný větší index nebyl.',
+      w: [R`Položím \(n_0=0\). Pro \(k\ge1\) vyberu \(n_k>n_{k-1}\) tak, že \(x_{n_k}\in\langle a_k,b_k\rangle\).`] }]],
+  ['Proč konverguje', '', [
+    { q: 'Proč mají krajní body limitu?', p: 'Dva policajty, kteří vybrané členy sevřou.', m: 'Intervaly leží jeden v druhém. Levé konce neklesají, pravé nerostou a všechny jsou v ⟨a₀, b₀⟩.', s: 'Monotónní omezená posloupnost má konečnou limitu (Věta 18).',
+      w: [R`$a_{k-1}\le a_k\le b_k\le b_{k-1},\quad b_k-a_k=\frac{b_0-a_0}{2^k}`, R`\(a_k\) neklesá, \(b_k\) neroste a obě jsou omezené. Podle Věty 18 \(a_k\to A\in\mathbb R\) a \(b_k\to B\in\mathbb R\).`] },
+    { q: 'Proč vyjdou obě limity stejně?', p: 'A = B, jinak by mezi policajty zůstalo místo.', m: 'Délka intervalu se pokaždé zmenší na polovinu, takže jde k nule.', s: 'Rozdíl limit je limita délek, tedy nula. Zbytek udělají policajti.',
+      w: [R`$B-A=\lim_{k\to\infty}(b_k-a_k)=\lim_{k\to\infty}\frac{b_0-a_0}{2^k}=0`, R`\(a_k\le x_{n_k}\le b_k\) a obě meze jdou k \(A\), takže \(x_{n_k}\to A\) (Věta 15).`] }]]],
+  sim: [['v18', 'Dává limity krajních bodů.'], ['v15', 'Dva policajti na konci důkazu.'], ['v31', 'Díky B–W má spojitá funkce na uzavřeném intervalu maximum.']] }
+});
+
+/* ---------- Důkazy lidsky 2: limita a spojitost funkce (formát viz lidsky-ui.js) ---------- */
+Object.assign(LID, {
+v20: { hook: 'Hodnota f(x) nemůže být ve dvou pásech, které se nepotkají.',
+  idea: ['Je to Věta 9 pro funkce. Limita A slibuje, že blízko bodu c budou všechny hodnoty v pásu kolem A. Kdyby byla limitou i jiná hodnota B, musely by být zároveň v pásu kolem B.',
+    'Pásy zvolíš tak, aby se nepotkaly. Pak vezmeš jediný bod x, který je k c dost blízko pro obě definice, a jeho hodnota nemá kde být.'],
+  cards: [['Jeden bod, dva pásy', lg('Kolem hodnot A a B jsou dva pásy, graf blízko bodu c je v dolním', [0, 10], [0, 4.4], F => { F.band(.5, 1.7, 'band').band(2.6, 3.8, 'band2'); F.hline(1.1, 'cv').hline(3.2, 'cv2'); F.vline(5, 'dash'); F.path(x => 1.1 + .16 * (x - 5) + .05 * (x - 5) ** 2, .6, 4.9, 'tg').path(x => 1.1 + .16 * (x - 5) + .05 * (x - 5) ** 2, 5.1, 9.4, 'tg'); F.dot(5, 1.1, 'hole', 5).dot(6.3, 1.39, 'pt2', 6); lt(F, .1, 1.1, 'A', 'start', -7); lt(F, .1, 3.2, 'B', 'start', -7); lt(F, 5, 0, 'c', 'middle', 6, -10); lt(F, 6.3, 1.39, 'f(x)', 'middle', -15); }), 'Hodnota f(x) je v pásu kolem A, takže v pásu kolem B být nemůže.']],
+  parts: [['Začátek', '', [
+    { q: 'Proč sporem?', p: 'Ukázat, že limita je nejvýš jedna.', m: 'Když předpokládám dvě, mám dvě definice a můžu je použít proti sobě.', s: 'Předpokládám dvě různé limity.',
+      w: [R`Sporem: nechť \(\lim_{x\to c}f(x)=A\) i \(\lim_{x\to c}f(x)=B\), kde \(A,B\in\mathbb R^*\) a \(A\neq B\).`] },
+    { q: 'Jak zvolím ε, aby se pásy nepotkaly?', p: 'Okolí A a okolí B bez společného bodu.', m: 'Limity mám dané, takže si ε volím. Mezi čísly stačí polovina vzdálenosti. U nekonečna je okolí B(+∞, ε) = (1/ε, +∞), takže malé ε ho odsune hodně daleko.', s: 'V každém případě umím ε zvolit dost malé.',
+      w: [R`Zvolím \(\varepsilon>0\) tak, že \(B(A,\varepsilon)\cap B(B,\varepsilon)=\emptyset\):`, R`\(A,B\in\mathbb R\): \(\varepsilon=\frac{|B-A|}2\)`, R`jedna z nich je \(\pm\infty\) a druhá číslo, třeba \(A\in\mathbb R\): \(\varepsilon=\frac1{|A|+1}\)`, R`(pak \(|A|+\varepsilon\le|A|+1=\frac1\varepsilon\))`, R`\(+\infty\) a \(-\infty\): libovolné \(\varepsilon\)`] }]],
+  ['Spor', '', [
+    { q: 'Proč beru menší z obou δ?', p: 'Jeden bod x, na který platí obě definice.', m: 'První definice platí blíž než δ₁ od bodu c, druhá blíž než δ₂.', s: 'Blíž než menší z nich platí obě. U posloupností se čekalo na větší index, u funkcí se jde na menší okolí.',
+      w: [R`Definice dají \(\delta_1,\delta_2>0\):`, R`$x\in P(c,\delta_1)\Rightarrow f(x)\in B(A,\varepsilon)`, R`$x\in P(c,\delta_2)\Rightarrow f(x)\in B(B,\varepsilon)`, R`Položím \(\delta=\min\{\delta_1,\delta_2\}\).`] },
+    { q: 'Kde přesně vznikne spor?', p: 'Aspoň jeden bod, na kterém se to rozbije.', m: 'Prstencové okolí P(c, δ) není prázdné, ať je c číslo nebo nekonečno.', s: 'Vezmu z něj libovolné x. Hodnota f(x) by byla ve dvou množinách, které nemají nic společného.',
+      w: [R`\(P(c,\delta)\neq\emptyset\). Vezmu \(x\in P(c,\delta)\):`, R`$f(x)\in B(A,\varepsilon)\cap B(B,\varepsilon)=\emptyset`, 'To je spor.'] }]]],
+  sim: [['v9', 'Totéž pro posloupnosti.'], ['v24', 'Stejné oddělení dvou limit číslem mezi nimi.']] },
+
+v21: { hook: 'Blízko bodu je funkce v pásu kolem limity, takže daleko neuteče.',
+  idea: ['Má-li funkce v bodě c konečnou limitu A, jsou její hodnoty blízko c v pásu (A − 1, A + 1). A co je v pásu, je omezené.',
+    'U posloupností bylo ještě potřeba vyřešit konečně mnoho členů na začátku. Tady se tvrdí jen něco o okolí bodu c, takže žádný zbytek řešit nemusíš.'],
+  cards: [['Konečná limita', lg('Graf je blízko bodu c v pásu kolem A, daleko od c může růst', [0, 10], [-.6, 5], F => { F.band(1, 3, 'band', 3.4, 6.6); F.vline(5, 'dash'); F.path(x => 2 + .12 * (x - 5) + .06 * (x - 5) ** 3, .8, 8.6, 'cv'); F.dot(5, 2, 'hole', 5); lt(F, 3.4, 3, 'A + 1', 'end', 6, -6); lt(F, 6.8, 1, 'A − 1', 'start', 6, 4); lt(F, 5, -.6, 'c', 'middle', 4, -10); }), 'Uvnitř okolí je graf v pásu. O tom, co dělá dál, věta nic neříká.'],
+    ['Nekonečná limita', lg('Funkce jedna lomeno x na druhou u nuly utíká nahoru', [-3, 3], [-.6, 5], F => { F.line(-3, 0, 3, 0, 'ax'); F.path(x => .35 / (x * x), -2.8, -.27, 'cv').path(x => .35 / (x * x), .27, 2.8, 'cv'); lt(F, 1, 3, 'f(x) = 1/x²'); lt(F, 0, 0, '0', 'middle', 18); }), 'S limitou +∞ žádný pás není a funkce omezená nebude.']],
+  parts: [['Důkaz', '', [
+    { q: 'Proč stačí ε = 1?', p: 'Dvě čísla, mezi kterými budou hodnoty blízko c.', m: 'Limitu mám danou, takže si ε volím. Je jedno, jak velké bude.', s: 'Pro ε = 1 dostanu okolí, na kterém je f mezi A − 1 a A + 1. To jsou hledané meze.',
+      w: [R`Nechť \(\lim_{x\to c}f(x)=A\in\mathbb R\). Pro \(\varepsilon=1\) existuje \(\delta>0\), že`, R`$x\in P(c,\delta)\Rightarrow A-1\lt f(x)\lt A+1`, R`Na \(P(c,\delta)\) je \(f\) omezená zdola číslem \(A-1\) a shora číslem \(A+1\).`] }]]],
+  sim: [['v10', 'Posloupnosti navíc řeší začátek, kterého je jen konečně mnoho.'], ['v22', 'Omezenost na okolí se hned použije u limity součinu.']] },
+
+v22: { hook: 'Stejná aritmetika jako u posloupností. Místo pozdějšího indexu bereš menší okolí.',
+  idea: ['Chybu součtu, součinu i podílu zase rozložíš na |f − A| a |g − B|. To jsou jediné dvě věci, které umíš stlačit k nule, a stačí k tomu jít blíž k bodu c.',
+    'Navíc sem patří nekonečné limity. U nich žádnou chybu neměříš. Ptáš se jen, jestli výsledek přeroste každé K, když jedna funkce roste nade všechny meze a druhá jí to nepokazí.'],
+  cards: [['Součin jako obsah', lg('Obdélník o stranách A a B a větší o stranách f a g', [0, 10], [0, 5], F => { F.s += `<rect class="band2" x="${F.X(7)}" y="${F.Y(4.6)}" width="${F.X(8.4) - F.X(7)}" height="${F.Y(.4) - F.Y(4.6)}"/><rect class="band" x="${F.X(1)}" y="${F.Y(4.6)}" width="${F.X(7) - F.X(1)}" height="${F.Y(3.6) - F.Y(4.6)}"/>`; F.line(1, .4, 7, .4, 'cv').line(7, .4, 7, 3.6, 'cv').line(7, 3.6, 1, 3.6, 'cv').line(1, 3.6, 1, .4, 'cv'); F.line(1, 4.6, 8.4, 4.6, 'cv2').line(8.4, 4.6, 8.4, .4, 'cv2'); lt(F, 4, 2, 'A · B', 'middle', 5); lt(F, 4, 4.1, 'A · (g − B)', 'middle', 5); lt(F, 8.6, 2.6, '(f − A)', 'start', 0); lt(F, 8.6, 2.6, '· g', 'start', 18); }), 'Chyba fg − AB jsou dva proužky. Oba zmizí, když se x blíží k c.'],
+    ['Nekonečno plus číslo', lg('Funkce f roste u bodu c nad každé K, funkce g zůstává nad B minus jedna', [0, 10], [-.4, 6], F => { F.vline(9, 'dash'); F.path(x => 1.6 / (9.2 - x) + .6, .5, 8.86, 'cv'); F.path(x => 1.2 + .25 * Math.sin(1.6 * x), .5, 9, 'cv2'); F.line(.5, .7, 9, .7, 'dash'); lt(F, 7.7, 3.4, 'f → +∞', 'end', 0); lt(F, .5, 1.6, 'g → B', 'start', -8); lt(F, 4.4, .7, 'B − 1', 'start', 19); lt(F, 9, -.4, 'c', 'middle', 6, 12); }), 'g pod B − 1 neklesne a f přeroste cokoliv. Součet tedy taky.']],
+  parts: [['Příprava', '', [
+    { q: 'Proč menší z obou δ?', p: 'Aby podmínky na f i na g platily pro stejné x.', m: 'Každá limita mi dá vlastní okolí bodu c.', s: 'V menším z nich platí obojí. Čísla ε₁ a ε₂ si volím sám, protože limity f a g mám dané.',
+      w: [R`K \(\varepsilon_1,\varepsilon_2>0\) existují \(\delta_1,\delta_2>0\). Pro \(\delta=\min\{\delta_1,\delta_2\}\):`, R`$x\in P(c,\delta)\Rightarrow f(x)\in B(A,\varepsilon_1),\ g(x)\in B(B,\varepsilon_2)`] }]],
+  ['Součet a rozdíl', '', [
+    { q: 'Co dělám, když jsou A i B čísla?', p: 'Chybu součtu pod ε.', m: 'Chyba součtu je nejvýš součet obou chyb.', s: 'Každou stlačím pod ε/2.',
+      w: [R`\(A,B\in\mathbb R\): nechť \(\varepsilon>0\) a \(\varepsilon_1=\varepsilon_2=\frac\varepsilon2\). Pak`, R`$|f(x)+g(x)-(A+B)|\le|f(x)-A|+|g(x)-B|\lt\frac\varepsilon2+\frac\varepsilon2=\varepsilon`] },
+    { q: 'Co když je některá limita nekonečná?', p: 'Aby součet přerostl každé K, u −∞ klesl pod každé K.', m: 'f přeroste cokoliv. Funkce g mi to nepokazí, protože blízko c neklesne pod nějaké pevné číslo.', s: 'O to, co g ubere, si od f řeknu víc.', j: 'U ∞ − ∞ by g mohla ubrat stejně, jako f přidá. Proto tenhle výraz není definovaný a věta ho vynechává.',
+      w: [R`Nechť \(K\in\mathbb R\).`, R`\(A=B=+\infty\): blízko \(c\) je \(f(x)>\frac K2\) i \(g(x)>\frac K2\), takže \(f(x)+g(x)>K\).`, R`\(A=+\infty\), \(B\in\mathbb R\): blízko \(c\) je \(g(x)>B-1\) i \(f(x)>K-B+1\), takže \(f(x)+g(x)>K\). (Pro \(A\in\mathbb R\), \(B=+\infty\) prohodím role.)`, R`\(A=-\infty\), \(B\lt+\infty\): blízko \(c\) je \(g(x)\lt L\), kde \(L=B+1\) pro \(B\in\mathbb R\) a \(L=0\) pro \(B=-\infty\), a taky \(f(x)\lt K-L\). Tedy \(f(x)+g(x)\lt K\). (Pro \(A\in\mathbb R\), \(B=-\infty\) prohodím role.)`] },
+    { q: 'Proč se rozdíl nemusí dělat znovu?', p: 'Limitu f − g.', m: 'Odečíst g je totéž co přičíst −g, a −g má limitu −B.', s: 'Použiju hotový součet.',
+      w: [R`\(-g(x)\to-B\), takže`, R`$f(x)-g(x)=f(x)+(-g(x))\to A-B`] }]],
+  ['Součin', '', [
+    { q: 'Proč přičítám a odečítám A·g(x)?', p: 'V chybě fg − AB uvidět f − A a g − B.', m: 'Vložený člen A·g má s fg společné g a s AB společné A. A podle Věty 21 je g blízko c omezená.', s: 'Vzniknou dva proužky z obrázku a každý stlačím pod ε/2.', j: 'Ve jmenovateli je |A| + 1, protože A může být nula a tou dělit nejde.',
+      w: [R`\(A,B\in\mathbb R\): na nějakém \(P(c,\delta_0)\) je \(|g(x)|\le M\), \(M>0\) (Věta 21). Nechť \(\varepsilon>0\), \(\varepsilon_1=\frac{\varepsilon}{2M}\), \(\varepsilon_2=\frac{\varepsilon}{2(|A|+1)}\). Blízko \(c\):`, R`$|f(x)g(x)-AB|=|(f(x)-A)\,g(x)+A\,(g(x)-B)|`, R`$\le|f(x)-A|\,|g(x)|+|A|\,|g(x)-B|`, R`$\lt\frac{\varepsilon}{2M}\cdot M+|A|\cdot\frac{\varepsilon}{2(|A|+1)}\lt\varepsilon`] },
+    { q: 'Jak se to udělá s nekonečnem?', p: 'Aby součin přerostl každé K, případně klesl pod −K.', m: 'Druhá funkce nemá nulovou limitu, takže se blízko c drží dál od nuly než nějaké q > 0.', s: 'Od f si řeknu o hodnotu nad K/q a vynásobím.', j: 'Pro B = 0 žádné q není. Výraz ∞ · 0 proto není definovaný.',
+      w: [R`\(A=+\infty\), \(B>0\): nechť \(K>0\). Blízko \(c\) je \(g(x)>q>0\) (\(q=\frac B2\), pro \(B=+\infty\) \(q=1\)) a \(f(x)>\frac Kq\). Tedy \(f(x)g(x)>K\).`, R`\(A=+\infty\), \(B\lt0\): blízko \(c\) je \(g(x)\lt-q\lt0\) (\(q=\frac{|B|}2\), pro \(B=-\infty\) \(q=1\)) a \(f(x)>\frac Kq\). Tedy \(f(x)g(x)\lt-K\).`, R`\(A=-\infty\): \(f(x)g(x)=-(-f(x))g(x)\) a \(-f\to+\infty\), což už mám. Je-li nekonečné jen \(B\), prohodím role \(f\) a \(g\).`] }]],
+  ['Podíl', '', [
+    { q: 'Proč stačí vyřešit 1/g?', p: 'Limitu f/g.', m: 'Podíl je součin f · 1/g a součin už umím. Pro B ≠ 0 je navíc |g| blízko c větší než |B|/2, takže se nulou nedělí.', s: 'Zbývá ukázat, že 1/g jde k 1/B. Nahoře zase vyjde rozdíl g − B.',
+      w: [R`\(B\in\mathbb R\), \(B\neq0\): pro \(\varepsilon_2=\frac{|B|}2\) je blízko \(c\) \(|g(x)|>\frac{|B|}2\), a proto`, R`$\left|\frac1{g(x)}-\frac1B\right|=\frac{|g(x)-B|}{|g(x)|\,|B|}\le\frac2{B^2}\,|g(x)-B|\to0`, R`Tedy \(\frac{f(x)}{g(x)}=f(x)\cdot\frac1{g(x)}\to A\cdot\frac1B=\frac AB\), i pro \(A=\pm\infty\).`] },
+    { q: 'A když g roste do nekonečna?', p: 'Limitu f/g pro B = ±∞. Výraz A/B je tu definovaný jen pro konečné A.', m: 'Když je jmenovatel obrovský, je zlomek skoro nula.', s: '1/g jde k nule a s ním i celý součin.',
+      w: [R`\(A\in\mathbb R\), \(B=\pm\infty\): k \(\varepsilon>0\) je blízko \(c\) \(|g(x)|>\frac1\varepsilon\), tedy \(\left|\frac1{g(x)}\right|\lt\varepsilon\).`, R`\(\frac1{g(x)}\to0\), takže \(\frac{f(x)}{g(x)}\to A\cdot0=0=\frac AB\).`] }]]],
+  sim: [['v12', 'Totéž pro posloupnosti, jen s konečnými limitami.'], ['d22', 'Pro spojité funkce z toho hned plyne spojitost součtu, součinu a podílu.']] },
+
+d22: { hook: 'Spojitost znamená, že limita je hodnota. A limity už sčítat a násobit umíš.',
+  idea: ['Funkce je v bodě c spojitá právě tehdy, když je její limita v c rovna hodnotě f(c). Otázka na spojitost součtu je tedy otázka na jednu limitu.',
+    'Tu spočítá Věta 22. Obě limity jsou čísla f(c) a g(c), takže se nemůže objevit žádný nedefinovaný výraz. Jediné, na co si dáš pozor, je nula ve jmenovateli.'],
+  cards: [['Součet dvou spojitých funkcí', lg('Grafy funkcí f a g a jejich součtu, v bodě c se sečtou hodnoty', [0, 10], [-.3, 6], F => { const f = x => 1 + .12 * x, g = x => 2.3 + .4 * Math.sin(x * .8); F.vline(5, 'dash'); F.path(f, .4, 9.6, 'cv').path(g, .4, 9.6, 'cv2').path(x => f(x) + g(x), .4, 9.6, 'tg'); F.dot(5, f(5), 'pt3', 5.5).dot(5, g(5), 'pt2', 5.5).dot(5, f(5) + g(5), 'pt', 5.5); lt(F, 9.6, f(9.6), 'f', 'end', 20); lt(F, 9.6, g(9.6), 'g', 'end', -9); lt(F, 9.6, f(9.6) + g(9.6), 'f + g', 'end', -11); lt(F, 5, -.3, 'c', 'middle', 6, -10); }), 'Blízko c je f u f(c) a g u g(c), takže součet je u f(c) + g(c).']],
+  parts: [['Důkaz', '', [
+    { q: 'Proč spojitost přepíšu na limitu?', p: 'Použít větu, kterou už mám. Ta mluví o limitách.', m: 'Spojitost v c je definovaná jako lim f = f(c).', s: 'Označím A = f(c) a B = g(c). Obojí jsou reálná čísla.',
+      w: [R`Ze spojitosti \(f\) a \(g\) v bodě \(c\):`, R`$\lim_{x\to c}f(x)=f(c)=A\in\mathbb R`, R`$\lim_{x\to c}g(x)=g(c)=B\in\mathbb R`] },
+    { q: 'Co mi dá Věta 22?', p: 'Limitu součtu, rozdílu a součinu, a aby vyšla hodnota v c.', m: 'A i B jsou konečná, takže A ± B i AB mají vždycky smysl.', s: 'Věta 22 dá limitu a ta je rovná hodnotě v bodě c. Přesně to je spojitost.',
+      w: [R`Podle Věty 22:`, R`$\lim_{x\to c}(f\pm g)(x)=A\pm B=(f\pm g)(c)`, R`$\lim_{x\to c}(fg)(x)=AB=(fg)(c)`] },
+    { q: 'Proč u podílu potřebuju g(c) ≠ 0?', p: 'Aby podíl měl smysl v c i kolem něj.', m: 'g je spojitá a v c nenulová, takže je nenulová i blízko c.', s: 'Věta 22 pak dá limitu A/B a to je hodnota podílu v c.', j: 'Pro g(c) = 0 by podíl v bodě c vůbec nebyl definovaný.',
+      w: [R`Nechť \(g(c)=B\neq0\). Pro \(\varepsilon=\frac{|B|}2\) existuje \(\delta\), že na \(B(c,\delta)\) je`, R`$|g(x)|\ge|B|-|g(x)-B|>\frac{|B|}2>0`, R`Podíl je tedy na okolí \(c\) definovaný a podle Věty 22`, R`$\lim_{x\to c}\frac{f(x)}{g(x)}=\frac AB=\frac{f(c)}{g(c)}`] }]]],
+  sim: [['v22', 'Věta, na které to celé stojí.'], ['v25', 'Spojitost složené funkce se řeší přes limitu složené funkce.']] },
+
+v23: { hook: 'Čitatel drží nad nulou a jmenovatel se scvrkává. Podíl vyletí.',
+  idea: ['Je to Věta 16 pro funkce. Když se x blíží k c, čitatel zůstává nad nějakým kladným číslem q a jmenovatel je kladný a libovolně malý. Podíl je pak libovolně velký.',
+    'Podmínka g > 0 hlídá znaménko. Bez ní by se podíl mohl u bodu c přehupovat z +∞ do −∞ a limita by neexistovala.'],
+  cards: [['Jmenovatel je kladný', lg('Funkce jedna lomeno x na druhou jde u nuly z obou stran nahoru', [-3, 3], [-.6, 6], F => { F.line(-3, 0, 3, 0, 'ax'); F.path(x => .5 / (x * x), -2.9, -.29, 'cv').path(x => .5 / (x * x), .29, 2.9, 'cv'); lt(F, .8, 4, 'g(x) = x²'); lt(F, 0, 0, '0', 'middle', 18); }), 'Podíl 1/x² jde z obou stran nahoru.'],
+    ['Jmenovatel mění znaménko', lg('Funkce jedna lomeno x jde zleva dolů a zprava nahoru', [-3, 3], [-6, 6], F => { F.line(-3, 0, 3, 0, 'ax'); F.path(x => 1 / x, -2.9, -.17, 'cv').path(x => 1 / x, .17, 2.9, 'cv'); lt(F, .8, 4, 'g(x) = x'); lt(F, 0, 0, '0', 'start', 18, 6); }), 'Podíl 1/x jde zleva dolů a zprava nahoru. Limita v nule není.']],
+  parts: [['Důkaz', '', [
+    { q: 'Co mám vlastně najít?', p: 'Okolí, na kterém je podíl nad daným K.', m: 'Stačí K > 0. Co přeroste kladná čísla, přeroste i ostatní.', s: 'Dostanu K a hledám δ.',
+      w: [R`Nechť \(K>0\). Hledám \(\delta>0\), že \(\frac{f(x)}{g(x)}>K\) pro \(x\in P(c,\delta)\).`] },
+    { q: 'Proč hledám číslo q pod čitatelem?', p: 'Jistotu, že čitatel není moc malý.', m: 'Limita f je kladná a danou limitu můžu použít s ε podle svého.', s: 'Blízko c je f(x) nad pevným kladným q.',
+      w: [R`\(\exists\delta_1>0\ \forall x\in P(c,\delta_1):\ f(x)>q\), kde`, R`\(q=\frac A2\) pro \(A\in\mathbb R\) (volím \(\varepsilon=\frac A2\)),`, R`\(q=1\) pro \(A=+\infty\).`] },
+    { q: 'Proč tlačím jmenovatel pod q/K?', p: 'Aby podíl vyšel větší než K.', m: 'g jde k nule, takže ho dostanu pod jakékoliv kladné číslo. Na P(c, η) je navíc kladný.', s: 'Vyberu q/K, protože q vydělené číslem q/K je přesně K. Pak vezmu nejmenší ze tří okolí.',
+      w: [R`\(\exists\delta_2>0\ \forall x\in P(c,\delta_2):\ |g(x)|\lt\frac qK\)`, R`Pro \(\delta=\min\{\delta_1,\delta_2,\eta\}\) a \(x\in P(c,\delta)\) je \(0\lt g(x)\lt\frac qK\), tedy \(\frac1{g(x)}>\frac Kq\) a`, R`$\frac{f(x)}{g(x)}=f(x)\cdot\frac1{g(x)}>q\cdot\frac Kq=K`, R`Tedy \(\frac{f(x)}{g(x)}\to+\infty\).`] }]]],
+  sim: [['v16', 'Totéž pro posloupnosti.']] },
+
+v24: { hook: 'Vlož mezi limity číslo r. Jedna funkce bude blízko bodu nad ním, druhá pod ním.',
+  idea: ['Věta má tři části a všechny znáš z posloupností. Když má f vyšší limitu než g, vejde se mezi limity nějaké číslo r. Blízko bodu c je f nad r a g pod ním, takže f > g. To je první část.',
+    'Druhá část je první čtená pozpátku. Třetí jsou dva policajti: funkce h je zavřená mezi f a g, a když obě jdou k A, nemá kam jinam jít.'],
+  cards: [['(i) Číslo r mezi limitami', lg('Blízko bodu c je graf f nad r a graf g pod r', [0, 10], [0, 5], F => { F.vline(5, 'dash'); F.hline(2.5, 'dash'); F.path(x => 3.7 - .06 * (x - 5) ** 2 - .35 * (x - 5), .5, 9.5, 'cv').path(x => 1.3 + .07 * (x - 5) ** 2 - .1 * (x - 5), .5, 9.5, 'cv2'); lt(F, 4.2, 3.95, 'f', 'end', -12); lt(F, 4.2, 1.4, 'g', 'end', 20); lt(F, .2, 2.5, 'r', 'start', -7); lt(F, 5, 0, 'c', 'middle', 4, -10); }), 'U bodu c leží f nad r a g pod r. Dál od c se klidně můžou prohodit.'],
+    ['(iii) Dva policajti', lg('Funkce h je sevřená mezi f a g, které mají v c stejnou limitu', [0, 10], [0, 5], F => { F.vline(5, 'dash'); F.path(x => 2.5 + .11 * (x - 5) ** 2, .4, 9.6, 'cv2').path(x => 2.5 - .11 * (x - 5) ** 2, .4, 9.6, 'cv'); F.path(x => 2.5 + .1 * (x - 5) ** 2 * Math.sin(5 * x), .4, 9.6, 'tg'); lt(F, 1.4, 4.1, 'g', 'start', -4, 6); lt(F, 1.4, .9, 'f', 'start', 12, 6); lt(F, 5, 0, 'c', 'middle', 4, -10); lt(F, 9.6, .87, 'h', 'start', 5, 6); }), 'h kmitá, ale f a g ji v bodě c stlačí na stejnou hodnotu.']],
+  parts: [['(i) Kdo má vyšší limitu, je blízko c výš', 'lim f > lim g', [
+    { q: 'Proč vkládám číslo r?', p: 'Hranici, která obě funkce oddělí.', m: 'Mezi dvě různé limity se vždycky vejde reálné číslo, i když je některá z nich nekonečná.', s: 'Vyberu r mezi nimi.',
+      w: [R`Nechť \(A=\lim f>\lim g=B\). Zvolím \(r\in\mathbb R\), \(B\lt r\lt A\):`, R`\(A,B\in\mathbb R\): \(r=\frac{A+B}2\)`, R`\(A=+\infty\), \(B\in\mathbb R\): \(r=B+1\)`, R`\(A\in\mathbb R\), \(B=-\infty\): \(r=A-1\)`, R`\(A=+\infty\), \(B=-\infty\): \(r=0\)`] },
+    { q: 'Proč je blízko c f nad r a g pod r?', p: 'g(x) < f(x) na nějakém okolí.', m: 'A je větší než r, takže nějaké malé okolí A leží celé nad r. Pod r stejně leží malé okolí B.', s: 'Na menším z obou okolí bodu c platí obojí.',
+      w: [R`\(\exists\delta_1>0\ \forall x\in P(c,\delta_1):\ f(x)>r\)`, R`\(\exists\delta_2>0\ \forall x\in P(c,\delta_2):\ g(x)\lt r\)`, R`Pro \(x\in P(c,\delta)\), \(\delta=\min\{\delta_1,\delta_2\}\):`, R`$g(x)\lt r\lt f(x)`] }]],
+  ['(ii) Z f ≤ g plyne lim f ≤ lim g', '', [
+    { q: 'Proč je to skoro zadarmo?', p: 'Vyloučit lim f > lim g.', m: 'Kdyby to nastalo, dala by část (i) f > g na nějakém okolí c. Já ale vím f ≤ g.', s: 'Dvě prstencová okolí téhož bodu mají vždycky společné body a v nich vznikne spor.', j: 'Ostrá nerovnost se v limitě zachovat nemusí: x² < 2x² pro x ≠ 0, a obě limity v nule jsou 0.',
+      w: [R`Sporem: nechť \(f\le g\) na \(P(c,\delta)\), ale \(\lim f>\lim g\).`, R`Podle (i) je \(f>g\) na nějakém \(P(c,\delta')\).`, R`Pro \(x\in P(c,\min\{\delta,\delta'\})\) platí \(f(x)\le g(x)\) i \(f(x)>g(x)\), spor.`] }]],
+  ['(iii) Dva policajti', 'f ≤ h ≤ g', [
+    { q: 'Co hlídá která funkce?', p: 'h(x) v pásu kolem A pro dané ε. Limitu h dokazuju, takže si ε nevolím.', m: 'Dolní funkce f hlídá dolní kraj pásu a horní funkce g ten horní. Mezi nimi je h.', s: 'Na nejmenším ze tří okolí platí všechno naráz.',
+      w: [R`\(A\in\mathbb R\): nechť \(\varepsilon>0\). Limity dají \(\delta_1,\delta_2\), že \(f(x)>A-\varepsilon\) na \(P(c,\delta_1)\) a \(g(x)\lt A+\varepsilon\) na \(P(c,\delta_2)\).`, R`Pro \(x\in P(c,\delta)\), \(\delta=\min\{\delta_1,\delta_2,\eta\}\):`, R`$A-\varepsilon\lt f(x)\le h(x)\le g(x)\lt A+\varepsilon`, R`Tedy \(\lim_{x\to c}h(x)=A\).`] },
+    { q: 'Proč u nekonečna stačí jeden policajt?', p: 'h nad každým K, u −∞ pod ním.', m: 'Do +∞ stačí tlačit zdola a do −∞ shora.', s: 'Pro +∞ použiju jen f a pro −∞ jen g.',
+      w: [R`Nechť \(K\in\mathbb R\).`, R`\(A=+\infty\): blízko \(c\) je \(h(x)\ge f(x)>K\).`, R`\(A=-\infty\): blízko \(c\) je \(h(x)\le g(x)\lt K\).`] }]]],
+  sim: [['v14', 'První dvě části pro posloupnosti.'], ['v15', 'Policajti pro posloupnosti.']] },
+
+v25: { hook: 'Řetěz okolí: k ε najdeš r pro vnější funkci, k r najdeš δ pro vnitřní.',
+  idea: ['Složená funkce běží ve dvou krocích: z x uděláš g(x) a z něj f(g(x)). Důkaz jde pozpátku. Nejdřív se zeptáš, jak blízko k A musí být vstup do f, aby výstup skončil u B. Pak se zeptáš, jak blízko k c musí být x, aby g(x) byl takový vstup.',
+    'Má to jeden háček. Limita f v bodě A nic neříká o hodnotě přímo v A. Když se g trefí přesně do A, nevíš, co f udělá. Proto věta chce jednu ze dvou pojistek.'],
+  cards: [['Řetěz okolí', lg('Tři osy: okolí bodu c se zobrazí do okolí A a to do okolí B', [0, 12], [0, 5], F => { [[1.6, 'c', 'δ', .9], [6, 'A', 'r', 1.1], [10.4, 'B', 'ε', 1.3]].forEach(([x, t, e, h]) => { F.line(x, .3, x, 4.7, 'ax'); F.line(x, 2.5 - h, x, 2.5 + h, 'cv'); F.line(x - .2, 2.5 - h, x + .2, 2.5 - h, 'cv').line(x - .2, 2.5 + h, x + .2, 2.5 + h, 'cv'); F.dot(x, 2.5, 'pt', 5); lt(F, x, 2.5, t, 'start', 5, 10); lt(F, x, 2.5 + h, e, 'start', 4, 12); }); F.s += `<line class="tg" x1="${F.X(2.7)}" y1="${F.Y(2.5)}" x2="${F.X(4.9)}" y2="${F.Y(2.5)}" marker-end="url(#arr)"/><line class="tg" x1="${F.X(7.1)}" y1="${F.Y(2.5)}" x2="${F.X(9.3)}" y2="${F.Y(2.5)}" marker-end="url(#arr)"/>`; lt(F, 3.8, 2.5, 'g', 'middle', -10); lt(F, 8.2, 2.5, 'f', 'middle', -10); }), 'Hledá se zprava doleva: ε mi dá r a r mi dá δ.'],
+    ['Kde to může selhat', lg('Graf f má v bodě A limitu B, ale hodnotu jinou', [0, 10], [0, 5], F => { F.vline(5, 'dash'); F.path(x => 2 + .15 * (x - 5), .5, 9.5, 'cv'); F.dot(5, 2, 'hole', 5.5).dot(5, 3.9, 'pt2', 6); lt(F, 5, 3.9, 'f(A)', 'start', 5, 12); lt(F, 5, 2, 'limita B', 'start', 24, 8); lt(F, 5, 0, 'A', 'middle', 4, -12); }), 'Když g(x) = A pořád, dosazuješ jen do oranžové tečky a limitu B nedostaneš.']],
+  parts: [['Dvě definice za sebou', '', [
+    { q: 'Proč začínám vnější funkcí?', p: 'f(g(x)) v okolí B pro dané ε.', m: 'K ε mi limita f řekne, jak blízko k A musí být vstup y.', s: 'Dostanu poloměr r. Platí ale jen pro y ≠ A, protože limita se na hodnotu v A nedívá.',
+      w: [R`Nechť \(\varepsilon>0\). Z \(\lim_{y\to A}f(y)=B\):`, R`$\exists r>0:\ y\in P(A,r)\Rightarrow f(y)\in B(B,\varepsilon)`] },
+    { q: 'Proč teď hraje r roli ε?', p: 'Aby vstup g(x) byl blíž k A než r.', m: 'g má v c limitu A a v definici limity si můžu poloměr zvolit.', s: 'Do definice pro g dosadím r a dostanu δ₁.',
+      w: [R`Z \(\lim_{x\to c}g(x)=A\):`, R`$\exists\delta_1>0:\ x\in P(c,\delta_1)\Rightarrow g(x)\in B(A,r)`] }]],
+  ['Pojistka', 'co když g(x) = A', [
+    { q: 'Proč to nestačí rovnou spojit?', p: 'g(x) v okolí bez středu, tedy v P(A, r).', m: 'Mám jen g(x) v celém okolí B(A, r), takže se g(x) může rovnat A.', s: 'Podmínka (P) tuhle možnost zakáže.',
+      w: [R`(P) Je-li \(g(x)\neq A\) na \(P(c,\eta)\), vezmu \(\delta=\min\{\delta_1,\eta\}\):`, R`$x\in P(c,\delta)\Rightarrow g(x)\in P(A,r)\Rightarrow f(g(x))\in B(B,\varepsilon)`] },
+    { q: 'Jak pomůže spojitost f?', p: 'Aby nevadilo, když g(x) = A.', m: 'Je-li f spojitá v A, je f(A) = B, a to v okolí B leží.', s: 'První definice platí i pro y = A a stačí δ = δ₁.',
+      w: [R`(S) Je-li \(f\) spojitá v \(A\), je \(f(A)=B\in B(B,\varepsilon)\), takže`, R`$y\in B(A,r)\Rightarrow f(y)\in B(B,\varepsilon)`, R`Pro \(\delta=\delta_1\):`, R`$x\in P(c,\delta)\Rightarrow g(x)\in B(A,r)\Rightarrow f(g(x))\in B(B,\varepsilon)`] },
+    { q: 'Co nekonečna?', p: 'Aby důkaz platil pro všechna c, A, B z ℝ*.', m: 'Všechno je zapsané přes okolí a ta má i nekonečno.', s: 'Nic se nemění. Pro A = ±∞ navíc platí (P) sama, protože g(x) je vždycky číslo.',
+      w: [R`Důkaz je zapsaný přes okolí, takže platí i pro \(c,A,B=\pm\infty\). Pro \(A=\pm\infty\) je vždy \(g(x)\neq A\), tedy platí (P).`, R`V obou případech \(\lim_{x\to c}f(g(x))=B\).`] }]]],
+  sim: [['v34', 'U logaritmu se použije (P) u nuly i (S) u spojitosti.']] },
+
+v28: { hook: 'Věta 18 pro funkce: co jednou přeskočí, pod to už nespadne.',
+  idea: ['Neklesající funkce jde zleva doprava jen nahoru. U pravého konce intervalu se proto nemá k čemu blížit než ke svému nejnižšímu stropu, tedy k supremu hodnot. U levého konce je to stejně s infimem.',
+    'Stačí zase najít jediný bod x₀, kde je hodnota dost vysoko. Všechny body napravo mají hodnotu aspoň takovou a nad strop se nedostanou.'],
+  cards: [['Pravý konec', lg('Neklesající funkce od bodu x₀ zůstane mezi S minus epsilon a S', [0, 10], [0, 5], F => { F.band(3.3, 4.4, 'band', 5.6, 9.4); F.line(0, 4.4, 9.4, 4.4, 'cv').line(0, 3.3, 9.4, 3.3, 'dash'); F.path(x => 4.4 - 3.8 * Math.exp(-x / 4), .4, 9.4, 'tg'); F.vline(9.4, 'dash'); const y = 4.4 - 3.8 * Math.exp(-5.6 / 4); F.dot(5.6, y, 'pt2', 6); lt(F, .1, 4.4, 'S = sup', 'start', -7); lt(F, .1, 3.3, 'S − ε', 'start', -7); lt(F, 5.6, y, 'x₀', 'start', 24, 4); lt(F, 9.4, 0, 'b', 'start', 4, 6); }), 'Napravo od x₀ jsou všechny hodnoty mezi S − ε a S.']],
+  parts: [['Pravý konec', 'f neklesá, x → b−', [
+    { q: 'Proč je kandidátem supremum?', p: 'Číslo, o kterém budu tvrdit, že je limita.', m: 'Funkce leze jen nahoru, takže u konce míří ke svému nejnižšímu stropu.', s: 'Vezmu S jako supremum všech hodnot. Interval není prázdný, takže S není −∞.',
+      w: [R`\(S=\sup f((a,b))\in\mathbb R\cup\{+\infty\}\). Ukážu \(\lim_{x\to b-}f(x)=S\).`] },
+    { q: 'Proč stačí jeden bod x₀?', p: 'Hodnoty nad S − ε pro všechna x blízko b.', m: 'S − ε už strop není, takže ho nějaká hodnota f(x₀) přeskočí. A funkce neklesá, takže napravo od x₀ už níž nespadne.', s: 'Celý kus mezi x₀ a b je levé okolí bodu b, které hledám.',
+      w: [R`\(S\in\mathbb R\): nechť \(\varepsilon>0\). \(S-\varepsilon\) není horní závora, takže \(\exists x_0\in(a,b):\ f(x_0)>S-\varepsilon\).`, R`Pro \(x\in(x_0,b)\):`, R`$S-\varepsilon\lt f(x_0)\le f(x)\le S`] },
+    { q: 'A když hodnoty strop nemají?', p: 'Hodnoty nad každým K.', m: 'Žádné K není horní závora, takže ho nějaká hodnota přeskočí.', s: 'Monotonie se postará o zbytek.',
+      w: [R`\(S=+\infty\): nechť \(K\in\mathbb R\). \(K\) není horní závora, takže \(\exists x_0:\ f(x_0)>K\).`, R`Pro \(x\in(x_0,b)\) je \(f(x)\ge f(x_0)>K\), tedy \(\lim_{x\to b-}f(x)=+\infty\).`] }]],
+  ['Levý konec', 'f neklesá, x → a+', [
+    { q: 'Co se změní vlevo?', p: 'Limitu v levém konci.', m: 'Směrem doleva hodnoty jen klesají, takže míří k nejvyšší podlaze. To je infimum.', s: 'Stejný důkaz zrcadlově: najdu jeden bod těsně nad infimem a všechno nalevo je ještě níž.',
+      w: [R`\(I=\inf f((a,b))\).`, R`\(I\in\mathbb R\): k \(\varepsilon>0\) \(\exists x_0:\ f(x_0)\lt I+\varepsilon\). Pro \(x\in(a,x_0)\) je \(I\le f(x)\le f(x_0)\lt I+\varepsilon\).`, R`\(I=-\infty\): ke \(K\in\mathbb R\) \(\exists x_0:\ f(x_0)\lt K\). Pro \(x\in(a,x_0)\) je \(f(x)\le f(x_0)\lt K\).`, R`Tedy \(\lim_{x\to a+}f(x)=I\).`] }]],
+  ['Nerostoucí funkce', '', [
+    { q: 'Proč použiju −f?', p: 'Totéž pro funkci, která jde dolů.', m: 'Hotový důkaz pro neklesající. A −f je neklesající.', s: 'Znaménko na konci vrátím a tím se prohodí supremum s infimem.',
+      w: [R`\(-f\) neklesá, takže`, R`$\lim_{x\to b-}f(x)=-\sup(-f)((a,b))=\inf f((a,b))`, R`$\lim_{x\to a+}f(x)=-\inf(-f)((a,b))=\sup f((a,b))`] }]]],
+  sim: [['v18', 'Stejný důkaz pro posloupnosti.'], ['v34', 'Díky téhle větě existuje limita logaritmu v nekonečnu.']] },
+
+v29: { hook: 'Vezmi poslední místo, kam ještě sahá „pod čarou“. Tam to musí být přesně na čáře.',
+  idea: ['Funkce začíná pod čarou y = c a končí nad ní. Protože je spojitá, nemůže čáru přeskočit, takže ji někde protne. Otázka je, jak to místo najít.',
+    'Vezmeš všechny body, kde je f pod čarou, a jejich supremum označíš ξ. Kdyby f(ξ) bylo nad čarou, byly by nad ní i body kousek vlevo a ξ by šlo posunout doleva. Kdyby bylo pod čarou, byly by pod ní i body kousek vpravo a ξ by nebylo strop. Zbývá, že je přesně na čáře.'],
+  cards: [['Kde je ξ', lg('Graf protíná čáru c v bodě ksí, vlevo od něj je množina M', [0, 10], [-.5, 5], F => { const f = x => .6 + 2.6 * (1 / (1 + Math.exp(-(x - 5) * .9))) + .12 * x; F.line(.5, 0, 9.5, 0, 'ax'); F.path(f, .7, 9.3, 'cv'); F.hline(2.5, 'dash'); let z = 5; for (let i = 0; i < 40; i++) z -= (f(z) - 2.5) * .5; F.line(z, 0, z, 2.5, 'dash').line(.7, 0, z, 0, 'mset'); F.dot(z, 2.5, 'pt2', 6); lt(F, .1, 2.5, 'c', 'start', -7); lt(F, z, 0, 'ξ', 'middle', 21); lt(F, .7, 0, 'a', 'middle', 21); lt(F, 9.3, 0, 'b', 'middle', 21); lt(F, 2.8, 0, 'M: f(x) < c', 'middle', -11); }), 'ξ je supremum bodů, kde je f pod čarou.'],
+    ['Proč to musí být na čáře', lg('Dva nemožné případy: hodnota v bodě ksí nad čarou nebo pod čarou', [0, 10], [0, 5], F => { F.hline(2.5, 'dash'); lt(F, 0, 2.5, 'c', 'start', -7, 2); F.line(1.5, 3.5, 3.3, 3.7, 'cv').line(6.9, 1.3, 8.7, 1.5, 'cv'); F.dot(3.3, 3.7, 'pt2', 6).dot(6.9, 1.3, 'pt2', 6); lt(F, 3.3, 3.7, 'f(ξ) nad', 'middle', -13); lt(F, 2.4, 3.6, 'i kousek vlevo', 'middle', 26); lt(F, 6.9, 1.3, 'f(ξ) pod', 'middle', -13); lt(F, 7.8, 1.4, 'i kousek vpravo', 'middle', 26); }), 'Nad čarou: ξ není nejmenší závora. Pod čarou: ξ není závora vůbec.']],
+  parts: [['Kandidát', '', [
+    { q: 'Proč hledám ξ jako supremum?', p: 'Bod, ve kterém f vyjde přesně c. Vzorec na něj nemám.', m: 'Body, kde je f pod c, tvoří neprázdnou omezenou množinu. Její supremum existuje a leží na hraně mezi „pod“ a „nad“.', s: 'Tahle hrana je můj kandidát.', j: 'V ℚ by supremum existovat nemuselo. Funkce x² − 2 tam opravdu kořen nemá, i když znaménko mění.',
+      w: [R`$M=\{x\in\langle a,b\rangle:\ f(x)\lt c\},\quad\xi=\sup M`, R`\(a\in M\), protože \(f(a)\lt c\), a \(M\) je shora omezená číslem \(b\). Proto \(\xi\) existuje a \(\xi\in\langle a,b\rangle\).`] }]],
+  ['Hodnota není nad čarou', 'vyloučím f(ξ) > c', [
+    { q: 'Proč se dívám kousek vlevo?', p: 'Spor s tím, že ξ je nejmenší horní závora M.', m: 'Spojitost. Je-li f(ξ) nad c, jsou nad c i hodnoty v malém okolí ξ. Limitu mám, takže si ε zvolím jako výšku nad čarou.', s: 'Kousek vlevo od ξ nic z M neleží a napravo taky ne. Horní závorou je tedy i ξ − δ, a to je menší.',
+      w: [R`Nechť \(f(\xi)>c\). Pro \(\varepsilon=f(\xi)-c\) dá spojitost \(\delta>0\), že`, R`$x\in(\xi-\delta,\xi\rangle\cap\langle a,b\rangle\Rightarrow f(x)>f(\xi)-\varepsilon=c`, R`Na \((\xi-\delta,\xi\rangle\) tedy žádný bod \(M\) není a napravo od \(\xi\) taky ne.`, R`\(\xi-\delta\) je horní závora \(M\) menší než \(\xi=\sup M\), spor.`] }]],
+  ['Hodnota není pod čarou', 'vyloučím f(ξ) < c', [
+    { q: 'Proč se teď dívám vpravo?', p: 'Spor s tím, že ξ je horní závora M.', m: 'Zase spojitost: je-li f(ξ) pod c, jsou pod c i hodnoty kousek vpravo. Místo vpravo je, protože f(b) > c, takže ξ není b.', s: 'Napravo od ξ najdu další bod množiny M, a to nejde.',
+      w: [R`Nechť \(f(\xi)\lt c\). Pak \(\xi\neq b\), protože \(f(b)>c\). Pro \(\varepsilon=c-f(\xi)\) dá spojitost \(\delta>0\), že`, R`$x\in\langle\xi,\xi+\delta)\cap\langle a,b\rangle\Rightarrow f(x)\lt f(\xi)+\varepsilon=c`, R`Každé \(x\in(\xi,\min\{\xi+\delta,b\})\) je tedy v \(M\) a \(x>\xi=\sup M\), spor.`] }]],
+  ['Závěr', '', [
+    { q: 'Proč je ξ uvnitř intervalu?', p: 'ξ ∈ (a, b) a f(ξ) = c.', m: 'Dvě možnosti jsou vyloučené, zbývá rovnost. A v krajních bodech hodnota c není.', s: 'ξ není ani a, ani b.',
+      w: [R`Zbývá \(f(\xi)=c\). Protože \(f(a)\lt c\lt f(b)\), je \(\xi\neq a\), \(\xi\neq b\), tedy \(\xi\in(a,b)\).`] }]]],
+  sim: [['v7', 'Stejný plán: supremum a vyloučení „menší“ a „větší“.'], ['v30', 'Bolzano tam zaplní každou díru v obrazu.']] },
+
+v30: { hook: 'Spojitá funkce nic nepřeskočí, takže v obrazu nejsou díry.',
+  idea: ['Interval poznáš podle toho, že nemá díry: s každými dvěma body obsahuje i všechno mezi nimi. To říká Lemma 4.',
+    'Vezmeš tedy dvě hodnoty funkce a číslo z mezi nimi. Funkce z jedné hodnoty do druhé dojde spojitě, a podle Bolzana cestou projde i přes z. Žádné číslo mezi nimi proto nechybí.'],
+  cards: [['Mezi u a v nic nechybí', lg('Graf jde od hodnoty u k hodnotě v a cestou nabude hodnoty z', [0, 10], [-.4, 5], F => { const f = x => 2.4 + 1.5 * Math.sin((x - 5) * .62); F.line(.6, 0, 9.6, 0, 'ax'); F.path(f, 2.6, 7.4, 'cv'); [[2.6, 's', 'u'], [7.4, 't', 'v']].forEach(([x, a, b]) => { F.line(x, 0, x, f(x), 'dash').line(.6, f(x), x, f(x), 'dash'); F.dot(x, f(x), 'pt', 5.5); lt(F, x, 0, a, 'middle', 20); lt(F, .5, f(x), b, 'end', 5); }); const xi = 5.5; F.line(xi, 0, xi, f(xi), 'dash').line(.6, f(xi), xi, f(xi), 'dash'); F.dot(xi, f(xi), 'pt2', 6); lt(F, xi, 0, 'ξ', 'middle', 20); lt(F, .5, f(xi), 'z', 'end', 5); }), 'Pro každé z mezi u a v dá Bolzano bod ξ, kde ho funkce nabude.']],
+  parts: [['Důkaz', '', [
+    { q: 'Jak vůbec poznám, že množina je interval?', p: 'Podmínku, kterou jde ověřit.', m: 'Lemma 4: stačí, aby množina s každými dvěma body obsahovala i všechno mezi nimi.', s: 'Vezmu dvě hodnoty u < v a číslo z mezi nimi a budu hledat, kde ho funkce nabude.',
+      w: [R`Podle Lemmatu 4 stačí ukázat: jsou-li \(u,v\in f(J)\) a \(u\lt z\lt v\), je \(z\in f(J)\).`, R`(Nemá-li \(f(J)\) dva různé body, podmínka platí sama.)`] },
+    { q: 'Proč se vracím ke vzorům s a t?', p: 'Interval, na který jde použít Bolzana.', m: 'u a v jsou hodnoty funkce, takže je f nabývá v nějakých bodech s a t. A mezi nimi je celý úsek v J, protože J je interval.', s: 'Na tomhle úseku je f spojitá a na krajích má hodnoty u a v.', j: 'Kdyby J mělo mezi s a t díru, funkce by v ní mohla skočit a číslo z vynechat.',
+      w: [R`Existují \(s,t\in J\): \(f(s)=u\), \(f(t)=v\). Protože \(u\neq v\), je \(s\neq t\).`, R`Celý uzavřený interval s krajními body \(s\) a \(t\) leží v \(J\) a \(f\) je na něm spojitá.`] },
+    { q: 'Proč musím rozlišit s < t a s > t?', p: 'Bod ξ, kde f(ξ) = z.', m: 'Bolzanova věta chce vlevo menší hodnotu a vpravo větší. Pro s < t to tak je.', s: 'Pro s > t je to obráceně, tak otočím znaménko a použiju ji na −f.',
+      w: [R`\(s\lt t\): \(f(s)\lt z\lt f(t)\), takže podle Věty 29 \(\exists\xi\in(s,t):\ f(\xi)=z\).`, R`\(s>t\): \(-f(t)\lt-z\lt-f(s)\) a \(-f\) je spojitá na \(\langle t,s\rangle\), takže \(\exists\xi\in(t,s):\ -f(\xi)=-z\), tedy \(f(\xi)=z\).`, R`V obou případech \(\xi\in J\), a proto \(z\in f(J)\). Podle Lemmatu 4 je \(f(J)\) interval.`] }]]],
+  sim: [['l4', 'Dává podmínku, podle které se interval pozná.'], ['v29', 'Bolzano zaplní každé číslo mezi.']] },
+
+v31: { hook: 'Jdi po hodnotách k supremu a z bodů si vyber ty, které někam dojdou.',
+  idea: ['Hodnoty funkce mají nějaké supremum S. Otázka je, jestli ho funkce opravdu nabude, nebo se k němu jen blíží. Vezmi proto body xₙ, jejichž hodnoty jdou k S.',
+    'Samotné xₙ můžou skákat sem a tam. Jsou ale zavřené v ⟨a, b⟩, takže z nich jde vybrat podposloupnost, která někam dojde (Bolzano–Weierstrass). A kam dojdou body, tam díky spojitosti dojdou i hodnoty. V tom bodě je tedy hodnota přesně S.'],
+  cards: [['Body jdou k x, hodnoty k S', lg('Hodnoty v bodech xₙ stoupají k maximu S v bodě x', [0, 10], [-.5, 5], F => { const f = x => 4.2 - .16 * (x - 6) ** 2; F.line(.6, 0, 9.6, 0, 'ax'); F.path(f, .9, 9.4, 'cv'); F.line(.6, 4.2, 9.4, 4.2, 'dash'); [2.6, 3.8, 4.7, 5.3].forEach(x => { F.dot(x, f(x), 'pt', 5).dot(x, 0, 'pt', 4); }); F.line(6, 0, 6, 4.2, 'dash'); F.dot(6, 4.2, 'pt2', 6.5).dot(6, 0, 'pt2', 5); lt(F, .6, 4.2, 'S', 'start', -7); lt(F, 6, 0, 'x', 'middle', 20); lt(F, 3.8, 0, 'xₙ', 'middle', 20); }), 'Vybrané body dojdou do x a hodnoty s nimi do S.'],
+    ['Proč musí být interval uzavřený', lg('Funkce jedna lomeno x na polootevřeném intervalu nemá maximum', [0, 10], [-.5, 5], F => { F.line(.6, 0, 9.6, 0, 'ax'); F.path(x => 3.2 / (x - .6), 1.24, 9, 'cv'); F.dot(9, 3.2 / 8.4, 'pt', 5); F.dot(.6, 0, 'hole', 5.5); lt(F, 2.6, 3, 'f(x) = 1/x'); lt(F, .6, 0, '0', 'middle', 21); lt(F, 9, 0, '1', 'middle', 21); }), 'Na (0, 1⟩ body utečou k nule a ta v intervalu není. Maximum neexistuje.']],
+  parts: [['Body, jejichž hodnoty jdou k S', '', [
+    { q: 'Proč začínám supremem hodnot?', p: 'Číslo, které má být maximem.', m: 'Supremum hodnot existuje vždycky, jen zatím nevím, jestli je konečné a jestli ho funkce nabývá.', s: 'Označím ho S a k němu vezmu body, jejichž hodnoty k němu jdou.',
+      w: [R`\(S=\sup f(\langle a,b\rangle)\in\mathbb R\cup\{+\infty\}\).`, R`Podle Lemmatu 17 existují \(x_n\in\langle a,b\rangle\), že \(f(x_n)\to S\).`] },
+    { q: 'Proč vybírám podposloupnost?', p: 'Jeden bod x, ke kterému body jdou.', m: 'xₙ limitu mít nemusí, ale jsou omezené. Bolzano–Weierstrass z nich vybere konvergentní část.', s: 'Její limita x leží v ⟨a, b⟩, protože nerovnosti a ≤ x<sub>nₖ</sub> ≤ b se v limitě zachovají.', j: 'V otevřeném intervalu by x mohl být krajní bod, který do něj nepatří. Přesně to se stane u 1/x na (0, 1⟩.',
+      w: [R`\(x_n\) je omezená, takže podle Věty 19 existuje \(x_{n_k}\to x\in\mathbb R\).`, R`Z \(a\le x_{n_k}\le b\) plyne \(a\le x\le b\) (Věta 14).`] }]],
+  ['Hodnota v x je přesně S', '', [
+    { q: 'K čemu je spojitost?', p: 'Přejít od bodů k hodnotám.', m: 'f je v x spojitá, takže když body jdou k x, jdou hodnoty k f(x). To je Heineho věta.', s: 'Vím, kam jdou hodnoty f(x<sub>nₖ</sub>).',
+      w: [R`\(f\) je spojitá v \(x\) (v krajním bodě jednostranně), takže podle Heineho věty`, R`$f(x_{n_k})\to f(x)`] },
+    { q: 'Proč se f(x) musí rovnat S?', p: 'f(x) = S.', m: 'Tytéž hodnoty jdou i k S, protože jsou vybrané z f(xₙ). A limita je jen jedna.', s: 'Obě limity se rovnají. A protože f(x) je číslo, je číslo i S, takže +∞ to být nemohlo.',
+      w: [R`Vybraná posloupnost má stejnou limitu: \(f(x_{n_k})\to S\) (Věta 11).`, R`Limita je jediná (Věta 9), takže \(f(x)=S\).`, R`Tedy \(S\in\mathbb R\) a \(f(x)\ge f(z)\) pro každé \(z\in\langle a,b\rangle\): v bodě \(x\) je maximum.`] }]],
+  ['Minimum', '', [
+    { q: 'Proč stačí −f?', p: 'Bod, kde je f nejmenší.', m: '−f je taky spojitá a hotový důkaz jí dá maximum.', s: 'Kde má −f maximum, tam má f minimum.',
+      w: [R`\(-f\) je spojitá, takže v nějakém \(y\) nabývá maxima: \(-f(y)\ge-f(z)\) pro každé \(z\in\langle a,b\rangle\).`, R`Tedy \(f(y)\le f(z)\): v bodě \(y\) má \(f\) minimum.`] }]]],
+  sim: [['v19', 'Bez Bolzano–Weierstrasse by nebylo co vybrat.'], ['v41', 'Rolleova věta touhle větou začíná.']] },
+
+d32: { hook: 'Kdo má maximum a minimum, je omezený.',
+  idea: ['Všechnu práci už udělala Věta 31. Dá dvě hodnoty, největší a nejmenší, a všechny ostatní jsou mezi nimi.',
+    'U zkoušky tahle věta může přijít samostatně. Pak je potřeba dokázat i Větu 31, nebo jít přímo přes spor. Přímý důkaz je tu taky.'],
+  cards: [['Mezi dvěma hodnotami', lg('Graf spojité funkce mezi svým minimem a maximem', [0, 10], [0, 5], F => { const f = x => 2.5 + 1.5 * Math.sin(x * .85); F.band(1, 4, 'band', .8, 9.2); F.path(f, .8, 9.2, 'cv'); F.line(.8, 4, 9.2, 4, 'dash').line(.8, 1, 9.2, 1, 'dash'); F.dot(Math.PI / 2 / .85, 4, 'pt2', 6).dot(3 * Math.PI / 2 / .85, 1, 'pt2', 6); lt(F, 9.2, 4, 'maximum M', 'end', -8); lt(F, .8, 1, 'minimum m', 'start', 20); }), 'Celý graf je v pásu mezi m a M.']],
+  parts: [['Důkaz přes Větu 31', '', [
+    { q: 'Proč stačí maximum a minimum?', p: 'Dvě čísla, mezi kterými leží všechny hodnoty.', m: 'Věta 31: spojitá funkce na ⟨a, b⟩ nabývá maxima i minima.', s: 'Tyhle dvě hodnoty jsou rovnou hledané meze.',
+      w: [R`Podle Věty 31 existují \(x_1,x_2\in\langle a,b\rangle\), že \(m=f(x_1)=\min f\) a \(M=f(x_2)=\max f\).`, R`Pro každé \(x\in\langle a,b\rangle\) je \(m\le f(x)\le M\), takže \(f\) je omezená.`] }]],
+  ['Přímý důkaz', 'když nechceš použít Větu 31', [
+    { q: 'Proč sporem?', p: 'Vyloučit, že hodnoty rostou nade všechny meze.', m: 'Kdyby f omezená nebyla, našel bych ke každému n bod, kde je |f| větší než n.', s: 'Tyhle body jsou v ⟨a, b⟩, takže z nich vyberu konvergentní podposloupnost.',
+      w: [R`Sporem: \(\forall n\in\mathbb N\ \exists x_n\in\langle a,b\rangle:\ |f(x_n)|>n\).`, R`Podle Věty 19 existuje \(x_{n_k}\to x\) a podle Věty 14 je \(x\in\langle a,b\rangle\).`] },
+    { q: 'Kde to spadne?', p: 'Spor.', m: 'Díky spojitosti hodnoty f(x<sub>nₖ</sub>) jdou k číslu f(x), takže jsou omezené. Zároveň jsou v absolutní hodnotě větší než nₖ.', s: 'Obojí najednou nejde.',
+      w: [R`Podle Heineho věty \(f(x_{n_k})\to f(x)\in\mathbb R\), takže \(f(x_{n_k})\) je omezená (Věta 10).`, R`Ale \(|f(x_{n_k})|>n_k\ge k\), spor.`] }]]],
+  sim: [['v31', 'Věta, ze které to plyne.'], ['v10', 'Konvergentní posloupnost je omezená.']] },
+
+v33: { hook: 'Najdi bod kousek vlevo a kousek vpravo. Jejich hodnoty ohraničí okolí, které hledáš.',
+  idea: ['Rostoucí funkce je prostá, takže ke každé hodnotě y vede zpátky jediná cesta. Inverze tedy existuje a je taky rostoucí.',
+    'Proč je spojitá? Chceš, aby se f⁻¹(y) lišilo od x₀ o míň než ε. Vyber dva body těsně kolem x₀, vlevo s a vpravo t. Dokud je y mezi f(s) a f(t), musí být f⁻¹(y) mezi s a t. Okolí bodu y₀, které hledáš, ti tak dají hodnoty v s a t.'],
+  cards: [['Dva body kolem x₀', lg('Body s a t kolem x₀ a jejich hodnoty kolem y₀', [0, 10], [-.5, 5], F => { const f = x => .5 + .05 * x * x; F.line(.8, 0, 9.6, 0, 'ax').line(.8, 0, .8, 4.8, 'ax'); F.band(f(5), f(7.6), 'band', .8, 9.4); F.path(f, .9, 9.2, 'cv'); [[5, 's', 'f(s)'], [7.6, 't', 'f(t)']].forEach(([x, a, b]) => { F.line(x, 0, x, f(x), 'dash').line(.8, f(x), x, f(x), 'dash'); F.dot(x, f(x), 'pt', 5.5); lt(F, x, 0, a, 'middle', 20); lt(F, .9, f(x), b, 'start', b === 'f(t)' ? -7 : 19, 4); }); F.line(6.4, 0, 6.4, f(6.4), 'dash'); F.dot(6.4, f(6.4), 'pt2', 6); lt(F, 6.4, 0, 'x₀', 'middle', 20); lt(F, .9, f(6.4), 'y₀', 'start', 5, 4); }), 'Když je y v pásu mezi f(s) a f(t), je f⁻¹(y) mezi s a t.']],
+  parts: [['Inverze existuje a roste', 'f roste', [
+    { q: 'Proč inverze existuje?', p: 'Aby každá hodnota měla jediný vzor.', m: 'Rostoucí funkce dá různým bodům různé hodnoty.', s: 'f je prostá, takže f⁻¹ existuje. Je definovaná na f(J) a to je podle Věty 30 interval.',
+      w: [R`Pro \(x\lt y\) v \(J\) je \(f(x)\lt f(y)\), takže \(f\) je prostá a \(f^{-1}:f(J)\to J\) existuje.`, R`\(f(J)\) je interval (Věta 30).`] },
+    { q: 'Proč je inverze taky rostoucí?', p: 'Z u < v dostat f⁻¹(u) < f⁻¹(v).', m: 'Kdyby to bylo obráceně, použil bych na to rostoucí f a vyšlo by u ≥ v.', s: 'To je spor.',
+      w: [R`Nechť \(u\lt v\) v \(f(J)\). Kdyby \(f^{-1}(u)\ge f^{-1}(v)\), bylo by`, R`$u=f(f^{-1}(u))\ge f(f^{-1}(v))=v`, 'To je spor.'] }]],
+  ['Spojitost', 'v bodě y₀, x₀ = f⁻¹(y₀)', [
+    { q: 'Proč volím body s a t?', p: 'f⁻¹(y) blíž k x₀ než ε. Spojitost dokazuju, takže ε dostanu.', m: 'J je interval, takže kolem jeho vnitřního bodu x₀ najdu v J body po obou stranách a libovolně blízko.', s: 'Vyberu s vlevo a t vpravo, oba blíž než ε. Hodnoty f(s) a f(t) pak leží po stranách y₀.', j: 'Kdyby J mělo díru, bod s ani t by blízko být nemusel a inverze by mohla skočit.',
+      w: [R`Nechť \(y_0\in f(J)\), \(x_0=f^{-1}(y_0)\) a \(\varepsilon>0\).`, R`Je-li \(x_0\) vnitřní bod \(J\), zvolím \(s,t\in J\):`, R`$x_0-\varepsilon\lt s\lt x_0\lt t\lt x_0+\varepsilon`, R`\(f\) roste, takže \(f(s)\lt y_0\lt f(t)\).`] },
+    { q: 'Jak z toho vyjde δ?', p: 'Okolí y₀, které se celé vejde mezi f(s) a f(t).', m: 'Vzdálenosti od y₀ k oběma krajům. Obě jsou kladné.', s: 'Vezmu menší z nich. Rostoucí inverze pak pošle celé okolí mezi s a t.',
+      w: [R`$\delta=\min\{y_0-f(s),\ f(t)-y_0\}>0`, R`Pro \(y\in f(J)\), \(|y-y_0|\lt\delta\):`, R`$f(s)\lt y\lt f(t)\Rightarrow s\lt f^{-1}(y)\lt t`, R`Tedy \(|f^{-1}(y)-x_0|\lt\varepsilon\).`] },
+    { q: 'Co když je x₀ na kraji J?', p: 'Totéž, i když na jedné straně žádný bod není.', m: 'Je-li x₀ levý kraj, jsou všechny hodnoty y aspoň y₀, takže pod x₀ inverze jít nemůže.', s: 'Stačí jeden bod na té straně, která existuje.',
+      w: [R`Je-li \(x_0\) levý krajní bod, stačí \(t\) a \(\delta=f(t)-y_0\): pro \(y\in f(J)\) je \(y\ge y_0\), takže \(x_0\le f^{-1}(y)\lt t\lt x_0+\varepsilon\).`, R`V pravém krajním bodě stejně s bodem \(s\) a \(\delta=y_0-f(s)\).`] }]],
+  ['Klesající funkce', '', [
+    { q: 'Proč přejdu k −f?', p: 'Totéž pro klesající funkci.', m: 'h = −f je spojitá a rostoucí, takže h⁻¹ už mám.', s: 'Inverzi k f dostanu dosazením −y. Tím se z rostoucí funkce stane klesající a spojitost zůstane.',
+      w: [R`\(h=-f\) je spojitá a rostoucí na \(J\), takže \(h^{-1}\) je spojitá a rostoucí.`, R`\(y=f(x)\iff-y=h(x)\), tedy \(f^{-1}(y)=h^{-1}(-y)\). To je funkce spojitá a klesající.`] }]]],
+  sim: [['v39', 'Derivace inverzní funkce spojitost inverze potřebuje.'], ['v30', 'Díky ní je f(J) interval.']] },
+
+v34: { hook: 'Všechno z logaritmu vytáhneš dosazením do log(xy) = log x + log y.',
+  idea: ['Existenci logaritmu bereš bez důkazu. Máš čtyři vlastnosti: definiční obor, že roste, že ze součinu dělá součet, a jednu limitu v bodě 1. Všechno ostatní se z nich dá odvodit.',
+    'Počítání s mocninami a podíly plyne ze součinu. Limity v krajích z toho, že log 2ⁿ = n log 2 roste do nekonečna. Spojitost se dokáže v bodě 1 a součin ji přenese do všech ostatních bodů.'],
+  cards: [['Co se dokazuje', lg('Graf logaritmu s nulou v bodě 1 a hodnotou 1 v bodě e', [-.6, 6], [-3, 2.2], F => { F.line(-.4, 0, 6, 0, 'ax').line(0, -3, 0, 2.2, 'ax'); F.path(Math.log, .055, 5.9, 'cv'); F.line(Math.E, 0, Math.E, 1, 'dash').line(0, 1, Math.E, 1, 'dash'); F.dot(1, 0, 'pt2', 6).dot(Math.E, 1, 'pt2', 6); lt(F, 1, 0, '1', 'start', 19, 3); lt(F, Math.E, 0, 'e', 'middle', 19); lt(F, 0, 1, '1', 'end', 5, -7); lt(F, .35, -2.3, '→ −∞ u nuly', 'start', 0, 6); lt(F, 5.9, 1.77, '→ +∞', 'end', -12); }), 'Nula v bodě 1, číslo e, limity v krajích a to, že log nabude všech hodnot.']],
+  parts: [['Počítání s logaritmem', '', [
+    { q: 'Proč je log 1 = 0?', p: 'Hodnotu v bodě 1.', m: '1 · 1 = 1 a logaritmus dělá ze součinu součet.', s: 'log 1 se rovná svému dvojnásobku, takže je to nula.',
+      w: [R`$\log1=\log(1\cdot1)=\log1+\log1\Rightarrow\log1=0`] },
+    { q: 'Jak vyjde logaritmus podílu?', p: 'log(1/x) a log(x/y).', m: 'x · 1/x = 1 a log 1 = 0.', s: 'Logaritmy čísel x a 1/x se sečtou na nulu, takže se liší jen znaménkem.',
+      w: [R`$0=\log1=\log\left(x\cdot\frac1x\right)=\log x+\log\frac1x`, R`Tedy \(\log\frac1x=-\log x\) a`, R`$\log\frac xy=\log x+\log\frac1y=\log x-\log y`] },
+    { q: 'Proč jde mocnina dopředu?', p: 'log xⁿ = n log x pro každé celé n.', m: 'Mocnina je opakovaný součin, takže se logaritmus přičte n-krát. To je indukce.', s: 'Záporné mocniny převedu na převrácenou hodnotu.',
+      w: [R`\(n=1\) je zřejmé. Indukční krok:`, R`$\log x^{n+1}=\log(x^n\cdot x)=n\log x+\log x=(n+1)\log x`, R`\(n=0\): \(\log x^0=\log1=0\).`, R`\(n\lt0\): \(-n\in\mathbb N\), a proto`, R`$\log x^n=\log\frac1{x^{-n}}=-\log x^{-n}=-(-n)\log x=n\log x`] }]],
+  ['Limity v krajích', '', [
+    { q: 'Proč beru posloupnost 2ⁿ?', p: 'Limitu logaritmu v nekonečnu.', m: 'Logaritmus roste, takže nějakou limitu má (Věta 28). Kterou, poznám z jediné posloupnosti. A log 2ⁿ = n log 2 spočítat umím.', s: 'log 2 je kladný, takže n log 2 jde do +∞ a limita musí být +∞.',
+      w: [R`\(\log\) roste, takže \(L=\lim_{x\to+\infty}\log x\) existuje (Věta 28).`, R`\(2^n\to+\infty\), takže podle Heineho věty \(\log2^n\to L\).`, R`\(\log2>\log1=0\), a proto \(\log2^n=n\log2\to+\infty\). Tedy \(L=+\infty\).`] },
+    { q: 'Jak z toho dostanu limitu v nule?', p: 'Limitu pro x → 0+.', m: 'Když x jde zprava k nule, jde 1/x do +∞. A log x = −log(1/x).', s: 'Složím to a vyjde −∞.',
+      w: [R`Pro \(x\to0+\) je \(\frac1x\to+\infty\), takže podle Věty 25 s podmínkou (P)`, R`$\lim_{x\to0+}\log x=\lim_{x\to0+}\left(-\log\frac1x\right)=-\infty`] }]],
+  ['Spojitost', '', [
+    { q: 'Proč začínám v bodě 1?', p: 'Spojitost v jednom bodě, od kterého se odrazím.', m: 'V bodě 1 mám zadanou limitu (L4): log x / (x − 1) jde k 1.', s: 'Vynásobím ji výrazem x − 1, který jde k nule, a vyjde lim log x = 0 = log 1.',
+      w: [R`$\lim_{x\to1}\log x=\lim_{x\to1}\frac{\log x}{x-1}\cdot(x-1)=1\cdot0=0=\log1`] },
+    { q: 'Jak se spojitost přenese jinam?', p: 'Spojitost v libovolném x₀ > 0.', m: 'log x = log x₀ + log(x/x₀) a pro x → x₀ jde x/x₀ k jedničce. Tam už spojitost mám.', s: 'Druhý sčítanec jde k nule a zůstane log x₀.',
+      w: [R`Pro \(x\to x_0\) je \(\frac x{x_0}\to1\) a \(\log\) je spojitý v 1, takže podle Věty 25 s podmínkou (S)`, R`$\log x=\log x_0+\log\frac x{x_0}\to\log x_0+\log1=\log x_0`] }]],
+  ['Obor hodnot a číslo e', '', [
+    { q: 'Proč logaritmus nabude každé hodnoty?', p: 'H<sub>log</sub> = ℝ.', m: 'Obraz intervalu spojitou funkcí je interval (Věta 30). A limity v krajích jsou −∞ a +∞.', s: 'Interval, který není omezený shora ani zdola, je celé ℝ.',
+      w: [R`\(\log\) je spojitý na intervalu \((0,+\infty)\), takže \(H_{\log}\) je interval (Věta 30).`, R`Podle limit \(\pm\infty\) není omezený shora ani zdola, takže \(H_{\log}=\mathbb R\).`] },
+    { q: 'Odkud se vezme e?', p: 'Právě jedno číslo s log e = 1.', m: 'Hodnoty 1 logaritmus nabude, protože nabude všech. A protože roste, je prostý.', s: 'Takové číslo existuje a je jediné.',
+      w: [R`\(1\in\mathbb R=H_{\log}\), takže \(\exists e:\ \log e=1\). \(\log\) roste, je tedy prostý a \(e\) je jediné.`] }]]],
+  sim: [['v25', 'Obě podmínky (P) a (S) se tu použijí.'], ['v30', 'Z ní plyne obor hodnot.']] }
+});
+
+/* ---------- Důkazy lidsky 3: derivace a průběh funkce (formát viz lidsky-ui.js) ---------- */
+Object.assign(LID, {
+v36: { hook: 'Konečný sklon nedovolí skok.',
+  idea: ['Derivace je limita podílu (změna funkce) / h. Když je ten podíl blízko nějakého konečného čísla, je změna funkce zhruba to číslo krát h.',
+    'A h jde k nule. Změna funkce tedy jde k nule taky, což je přesně spojitost. S nekonečnou derivací to neprojde, protože ∞ krát nula může dát cokoliv.'],
+  cards: [['Změna je sklon krát h', lg('Trojúhelník se stranou h a svislou změnou funkce', [0, 10], [0, 5], F => { const f = x => .8 + .055 * x * x; F.path(f, 1, 8.8, 'cv'); F.line(3, f(3), 6.2, f(3), 'dash').line(6.2, f(3), 6.2, f(6.2), 'cv2').line(3, f(3), 6.2, f(6.2), 'tg'); F.dot(3, f(3), 'pt', 5.5).dot(6.2, f(6.2), 'pt', 5.5); lt(F, 4.6, f(3), 'h', 'middle', 20); lt(F, 6.4, 1.75, 'f(a + h) − f(a)', 'start', 0); lt(F, 3, f(3), 'a', 'end', 20, -2); }), 'Oranžová změna je sklon krát h. Když se h zmenší k nule, zmenší se k nule i ona.'],
+    ['Nekonečná derivace', lg('Funkce signum má v nule skok', [-4, 4], [-2, 2], F => { F.line(-4, 0, 4, 0, 'ax'); F.line(-3.8, -1, 0, -1, 'cv').line(0, 1, 3.8, 1, 'cv'); F.dot(0, -1, 'hole', 5).dot(0, 1, 'hole', 5).dot(0, 0, 'pt2', 6); lt(F, 1.4, 1, 'sgn x', 'start', -9); lt(F, .2, 0, '0', 'start', 19); }), 'sgn x má v nule derivaci +∞, a přitom tam skočí.']],
+  parts: [['Důkaz', '', [
+    { q: 'Co vlastně znamená spojitost?', p: 'Podmínku, kterou jde počítat.', m: 'Spojitost v a znamená f(a + h) → f(a) pro h → 0.', s: 'Budu tedy ukazovat, že rozdíl f(a + h) − f(a) jde k nule.',
+      w: [R`Ukážu \(\lim_{h\to0}(f(a+h)-f(a))=0\).`] },
+    { q: 'Proč rozdíl vydělím a vynásobím h?', p: 'Dostat do hry derivaci, protože o ní jediné něco vím.', m: 'Derivace je limita podílu, který má nahoře přesně tenhle rozdíl. Limita se na h = 0 nedívá, takže dělit smím.', s: 'Rozdíl napíšu jako podíl krát h. Podíl jde k f′(a) a h jde k nule.', j: 'Pro f′(a) = ±∞ by vyšlo ∞ · 0 a věta o limitě součinu by nešla použít.',
+      w: [R`Pro \(h\neq0\):`, R`$f(a+h)-f(a)=\frac{f(a+h)-f(a)}h\cdot h`, R`\(f'(a)\in\mathbb R\), takže podle aritmetiky limit`, R`$\lim_{h\to0}(f(a+h)-f(a))=f'(a)\cdot0=0`] }]]],
+  sim: [['v37', 'Spojitost z téhle věty se hned použije u součinu a podílu.'], ['v38', 'A taky u složené funkce.']] },
+
+v37: { hook: 'Přičti a odečti takový člen, aby se objevily rozdíly f a g zvlášť.',
+  idea: ['Derivace je limita rozdílového podílu. Znáš ji pro f a pro g zvlášť, takže rozdílový podíl součtu, součinu nebo podílu musíš přestavět tak, aby v něm byly vidět ty dva známé.',
+    'U součtu se rozpadne sám. U součinu pomůže obdélník: když se obě strany trochu změní, přibudou dva proužky, a každý odpovídá změně jen jedné funkce. Proto (fg)′ = f′g + fg′.'],
+  cards: [['Přírůstek součinu', lg('Obdélník o stranách f a g a proužky, které přibudou při změně o h', [0, 10], [0, 5], F => { F.s += `<rect class="band2" x="${F.X(6.6)}" y="${F.Y(4.6)}" width="${F.X(8) - F.X(6.6)}" height="${F.Y(.7) - F.Y(4.6)}"/><rect class="band" x="${F.X(.9)}" y="${F.Y(4.6)}" width="${F.X(6.6) - F.X(.9)}" height="${F.Y(3.5) - F.Y(4.6)}"/>`; F.line(.9, .7, 6.6, .7, 'cv').line(6.6, .7, 6.6, 3.5, 'cv').line(6.6, 3.5, .9, 3.5, 'cv').line(.9, 3.5, .9, .7, 'cv'); F.line(.9, 4.6, 8, 4.6, 'cv2').line(8, 4.6, 8, .7, 'cv2'); lt(F, 3.75, 2.1, 'f · g', 'middle', 5); lt(F, 3.75, 4.05, 'f · (změna g)', 'middle', 5); lt(F, 8.2, 2.6, '(změna f)', 'start', 0); lt(F, 8.2, 2.6, '· g', 'start', 18); }), 'Vyděl proužky číslem h a pošli h k nule: zbyde f · g′ a f′ · g.']],
+  parts: [['Součet a násobek', '', [
+    { q: 'Proč je součet zadarmo?', p: 'Limitu rozdílového podílu f + g.', m: 'Čitatel se dá přeskládat na rozdíl f a rozdíl g.', s: 'Vzniknou dva zlomky a každý má limitu, kterou znám. Konstantu α jde vytknout.',
+      w: [R`$\frac{(f+g)(a+h)-(f+g)(a)}h=\frac{f(a+h)-f(a)}h+\frac{g(a+h)-g(a)}h`, R`$\to f'(a)+g'(a)`, R`$\frac{\alpha f(a+h)-\alpha f(a)}h=\alpha\cdot\frac{f(a+h)-f(a)}h\to\alpha f'(a)`] }]],
+  ['Součin', '', [
+    { q: 'Proč přičítám a odečítám f(a)·g(a + h)?', p: 'V čitateli uvidět f(a + h) − f(a) a g(a + h) − g(a).', m: 'Vložený člen má s prvním společné g(a + h) a s druhým společné f(a). Z obou dvojic jde vytknout.', s: 'Vzniknou dva proužky z obrázku.',
+      w: [R`$\frac{f(a+h)g(a+h)-f(a)g(a)}h=\frac{f(a+h)-f(a)}h\,g(a+h)+f(a)\,\frac{g(a+h)-g(a)}h`] },
+    { q: 'Kde potřebuju spojitost g?', p: 'Aby g(a + h) šlo k g(a).', m: 'g má v a vlastní derivaci, takže je tam spojitá (Věta 36).', s: 'Teď mají limitu všechny činitele a použiju aritmetiku limit.',
+      w: [R`\(g\) je v \(a\) spojitá (Věta 36), takže \(g(a+h)\to g(a)\) a výraz jde k`, R`$f'(a)\,g(a)+f(a)\,g'(a)`] }]],
+  ['Podíl', 'g(a) ≠ 0', [
+    { q: 'Proč se nedělí nulou?', p: 'g(a + h) ≠ 0 pro malá h.', m: 'g je v a spojitá a g(a) není nula.', s: 'Blízko a zůstane nenulová, takže podíl tam existuje.',
+      w: [R`\(g\) je v \(a\) spojitá a \(g(a)\neq0\), takže \(g(a+h)\neq0\) pro malá \(h\).`] },
+    { q: 'Proč teď vkládám f(a)·g(a)?', p: 'Zase rozdíly f a g zvlášť.', m: 'Po převedení na společného jmenovatele je nahoře f(a + h)g(a) − f(a)g(a + h).', s: 'Přičtu a odečtu f(a)g(a). Z prvních dvou členů vytknu g(a), z druhých f(a). Tady vzniká to minus ve vzorci.',
+      w: [R`$\frac1h\left(\frac{f(a+h)}{g(a+h)}-\frac{f(a)}{g(a)}\right)=\frac{f(a+h)g(a)-f(a)g(a+h)}{h\,g(a+h)\,g(a)}`, R`V čitateli přičtu a odečtu \(f(a)g(a)\):`, R`$f(a+h)g(a)-f(a)g(a+h)=g(a)\,(f(a+h)-f(a))-f(a)\,(g(a+h)-g(a))`, R`Obě závorky vydělím \(h\). Rozdílové podíly jdou k \(f'(a)\) a \(g'(a)\), jmenovatel ke \(g(a)^2\neq0\), takže celek jde k`, R`$\frac{f'(a)\,g(a)-f(a)\,g'(a)}{g(a)^2}`] }]]],
+  sim: [['v12', 'Stejný obdélník u limity součinu.'], ['v36', 'Odtud je spojitost g.']] },
+
+v38: { hook: 'Rozdíl f napiš jako φ krát rozdíl y. Pak nikdy nedělíš nulou.',
+  idea: ['Nejjednodušší by bylo rozšířit zlomek výrazem g(x₀ + h) − g(x₀) a dostat derivaci f krát derivaci g. Jenže ten výraz může být nula i pro h libovolně blízko nuly, a pak bys dělil nulou.',
+    'Obejdeš to funkcí φ. Mimo y₀ je to rozdílový podíl f a v bodě y₀ jí přiřadíš hodnotu f′(y₀). Rovnost f(y) − f(y₀) = φ(y)(y − y₀) pak platí všude, i tam, kde by se dělilo nulou.'],
+  cards: [['Funkce φ', lg('Rozdílový podíl má v bodě y₀ díru, kterou vyplní hodnota derivace', [0, 10], [0, 5], F => { F.vline(5, 'dash'); F.path(x => 2.4 + .22 * (x - 5) + .02 * (x - 5) ** 2, .8, 9.2, 'cv'); F.dot(5, 2.4, 'pt2', 7); lt(F, 5, 2.4, 'f′(y₀)', 'start', 22, 8); lt(F, 9.2, 3.65, 'rozdílový podíl f', 'end', -14); lt(F, 5, 0, 'y₀', 'middle', 4, -14); }), 'Rozdílový podíl má v y₀ díru. Vyplníš ji derivací a φ je tam spojitá.']],
+  parts: [['Příprava', '', [
+    { q: 'Proč nejde jen rozšířit zlomek?', p: 'Rozdělit rozdílový podíl f(g(x)) na část s f a část s g.', m: 'Nabízí se dělit rozdílem g(x₀ + h) − g(x₀). Ten ale může být nula.', s: 'Potřebuju rovnost, ve které se tímhle rozdílem nedělí.', j: 'Třeba g(x) = x² sin(1/x), g(0) = 0, má v nule derivaci, a přesto g(h) = g(0) pro h libovolně blízko nuly.',
+      w: [R`Označím \(y_0=g(x_0)\) a zavedu`, R`$\varphi(y)=\begin{cases}\frac{f(y)-f(y_0)}{y-y_0},&y\neq y_0\\f'(y_0),&y=y_0\end{cases}`] },
+    { q: 'Co jsem tím získal?', p: 'Spojitou φ a rovnost bez dělení.', m: 'Limita rozdílového podílu f v y₀ je f′(y₀) a přesně tuhle hodnotu φ v y₀ má.', s: 'φ je v y₀ spojitá. Po vynásobení y − y₀ vyjde rovnost, která platí i pro y = y₀, protože tam jsou obě strany nula.',
+      w: [R`\(\lim_{y\to y_0}\varphi(y)=f'(y_0)=\varphi(y_0)\), takže \(\varphi\) je spojitá v \(y_0\).`, R`Pro všechna \(y\in D_f\) (i pro \(y=y_0\)) platí`, R`$f(y)-f(y_0)=\varphi(y)\,(y-y_0)`] }]],
+  ['Výpočet', '', [
+    { q: 'Proč teď dosadím y = g(x₀ + h)?', p: 'Rozdílový podíl složené funkce.', m: 'Rovnost platí pro každé y, takže i pro tohle. Dělit budu jen číslem h a to nula není.', s: 'Rozdílový podíl se rozpadne na φ krát rozdílový podíl g.',
+      w: [R`\(g\) je spojitá v \(x_0\), takže pro malá \(h\) je \(g(x_0+h)\in D_f\). Pro \(h\neq0\):`, R`$\frac{f(g(x_0+h))-f(g(x_0))}h=\varphi(g(x_0+h))\cdot\frac{g(x_0+h)-g(x_0)}h`] },
+    { q: 'Kam jdou oba činitelé?', p: 'Limitu pro h → 0.', m: 'g je spojitá v x₀, takže g(x₀ + h) → y₀. φ je spojitá v y₀, takže φ(g(x₀ + h)) → φ(y₀). Druhý činitel je rovnou derivace g.', s: 'Obě limity jsou konečné a vynásobím je.',
+      w: [R`\(g(x_0+h)\to y_0\) (Věta 36) a \(\varphi\) je spojitá v \(y_0\), takže podle Věty 25 s podmínkou (S) \(\varphi(g(x_0+h))\to\varphi(y_0)=f'(y_0)\).`, R`\(\frac{g(x_0+h)-g(x_0)}h\to g'(x_0)\), a proto`, R`$(f\circ g)'(x_0)=f'(y_0)\,g'(x_0)`] }]]],
+  sim: [['v25', 'Limita složené funkce, podmínka (S).'], ['v36', 'Odtud je g spojitá v x₀.']] },
+
+v39: { hook: 'Inverze prohodí osy, takže se sklon převrátí.',
+  idea: ['Graf inverze dostaneš překlopením přes přímku y = x. Vodorovné a svislé si vymění role, takže ze sklonu 2 je sklon 1/2.',
+    'V důkazu je to skoro stejně krátké: rozdílový podíl inverze je převrácený rozdílový podíl f. Práce je jen v tom ověřit, že smíš dělit a že x opravdu jde k x₀, když y jde k y₀.'],
+  cards: [['Překlopený sklon', lg('Graf funkce a její inverze symetricky podle přímky y = x s tečnami', [-1.6, 6.8], [0, 5.2], F => { F.path(x => x, 0, 5, 'dash'); F.path(x => .25 * x * x + .3, 0, 4.3, 'cv').path(y => y > .3 ? Math.sqrt((y - .3) * 4) : NaN, .301, 5, 'cv2'); const x0 = 3, y0 = 2.55; F.line(x0 - 1, y0 - 1.5, x0 + 1, y0 + 1.5, 'tg').line(y0 - 1.2, x0 - .8, y0 + 1.2, x0 + .8, 'tg'); F.dot(x0, y0, 'pt', 5.5).dot(y0, x0, 'pt', 5.5); lt(F, 4.1, 4.85, 'f', 'end'); lt(F, 5, 4.34, 'f⁻¹', 'start', 5, 6); }, 260), 'Tečna f má sklon 1,5, tečna inverze 1/1,5. Stačí prohodit osy.']],
+  parts: [['Přepis', '', [
+    { q: 'Proč rozdílový podíl píšu přes x?', p: 'Dostat do hry f, protože derivaci znám jen u ní.', m: 'Když x = f⁻¹(y), je y = f(x). Rozdíl y − y₀ je tedy f(x) − f(x₀).', s: 'Vyjde převrácený rozdílový podíl f. Dělit smím: pro y ≠ y₀ je i x ≠ x₀, protože inverze je prostá.',
+      w: [R`Pro \(y\neq y_0\) označím \(x=f^{-1}(y)\). Protože \(f^{-1}\) je prostá, je \(x\neq x_0\) a`, R`$\frac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}=\frac{x-x_0}{f(x)-f(x_0)}=\frac1{\frac{f(x)-f(x_0)}{x-x_0}}`] }]],
+  ['Limita', '', [
+    { q: 'Proč x jde k x₀?', p: 'Aby y → y₀ znamenalo i x → x₀.', m: 'Inverze je definovaná na celém okolí y₀, protože f((a, b)) je interval a y₀ není jeho krajní bod. A je spojitá (Věta 33).', s: 'f⁻¹(y) → x₀, a pro y ≠ y₀ se x₀ nerovná. To je podmínka (P).',
+      w: [R`\(f((a,b))\) je interval (Věta 30) a \(f\) má vlevo a vpravo od \(x_0\) hodnoty na opačných stranách \(y_0\), takže \(f^{-1}\) je definovaná na okolí \(y_0\).`, R`\(f^{-1}\) je spojitá v \(y_0\) (Věta 33), takže \(f^{-1}(y)\to x_0\), a pro \(y\neq y_0\) je \(f^{-1}(y)\neq x_0\).`] },
+    { q: 'Proč musí být f′(x₀) ≠ 0?', p: 'Limitu převráceného podílu.', m: 'Rozdílový podíl f jde k f′(x₀). Převrátit limitu jde, jen když není nula.', s: 'Vnější funkce má limitu 1/f′(x₀) a věta o limitě složené funkce to spojí.', j: 'Pro f′(x₀) = 0 má inverze svislou tečnu, třeba ∛x v nule. Její derivace je nevlastní.',
+      w: [R`Protože \(f'(x_0)\neq0\) je konečné:`, R`$\lim_{x\to x_0}\frac1{\frac{f(x)-f(x_0)}{x-x_0}}=\frac1{f'(x_0)}`, R`Podle Věty 25 s podmínkou (P) tedy`, R`$(f^{-1})'(y_0)=\lim_{y\to y_0}\frac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}=\frac1{f'(x_0)}`] }]]],
+  sim: [['v33', 'Zaručí, že je inverze spojitá.'], ['v25', 'Spojí vnitřní a vnější limitu.']] },
+
+v40: { hook: 'Na vrcholu jdeš zleva nahoru a zprava dolů. Derivace nemá jinou možnost než nulu.',
+  idea: ['Představ si lokální maximum. Kam se podíváš, tam je to níž nebo stejně. Sečna k bodu vpravo proto neroste a sečna od bodu zleva neklesá.',
+    'Derivace je limitou sečen z obou stran zároveň. Zprava smí být jen ≤ 0 a zleva jen ≥ 0. Obojí splní jediné číslo, nula.'],
+  cards: [['Lokální maximum', lg('Kopec s vrcholem v bodě x₀, sečna zleva stoupá a zprava klesá', [0, 10], [0, 5], F => { const f = x => 4 - .17 * (x - 5) ** 2; F.path(f, 1, 9, 'cv'); F.line(5, 0, 5, 4, 'dash'); F.line(2.2, f(2.2), 5, 4, 'ch1').line(5, 4, 7.8, f(7.8), 'ch2'); F.dot(2.2, f(2.2), 'pt', 5).dot(7.8, f(7.8), 'pt', 5).dot(5, 4, 'pt2', 6.5); lt(F, 3, 3.1, 'sklon ≥ 0', 'end', -14); lt(F, 7.1, 3.1, 'sklon ≤ 0', 'start', -14); lt(F, 5, 0, 'x₀', 'start', 0, 6); }), 'Sečna zleva stoupá, zprava klesá. V limitě se sejdou v nule.'],
+    ['Proč vnitřní bod', lg('Přímka na intervalu od nuly do jedné má maximum v pravém krajním bodě', [0, 10], [0, 5], F => { F.line(1, .4, 8, .4, 'ax'); F.line(1.5, .9, 7.5, 4, 'cv'); F.line(7.5, .4, 7.5, 4, 'dash'); F.dot(1.5, .9, 'pt', 5).dot(7.5, 4, 'pt2', 6.5); lt(F, 7.5, .4, '1', 'middle', 20); lt(F, 1.5, .4, '0', 'middle', 20); lt(F, 4, 2.6, 'f(x) = x', 'end', -8); }), 'V krajním bodě chybí jedna strana. Maximum tam je, derivace nulová není.']],
+  parts: [['Lokální maximum', '', [
+    { q: 'Co mi dá maximum?', p: 'Informaci o znaménku čitatele f(x₀ + h) − f(x₀).', m: 'V okolí x₀ není nic výš. A x₀ je vnitřní bod, takže se můžu dívat na obě strany.', s: 'Čitatel je ≤ 0 pro všechna malá h.',
+      w: [R`Nechť \(x_0\) je vnitřní bod a \(f\) v něm má lokální maximum:`, R`$\exists\delta>0\ \forall h\in(-\delta,\delta):\ f(x_0+h)-f(x_0)\le0`] },
+    { q: 'Proč se dívám zvlášť zprava a zleva?', p: 'Znaménko celého podílu.', m: 'Čitatel je pořád ≤ 0. Jmenovatel h je vpravo kladný a vlevo záporný.', s: 'Zprava vyjde podíl ≤ 0 a zleva ≥ 0.',
+      w: [R`\(h\in(0,\delta)\): \(\frac{f(x_0+h)-f(x_0)}h\le0\)`, R`\(h\in(-\delta,0)\): \(\frac{f(x_0+h)-f(x_0)}h\ge0\)`] },
+    { q: 'Proč z toho vyjde nula?', p: 'Hodnotu f′(x₀).', m: 'Derivace existuje, takže se rovná limitě zprava i zleva. A neostré nerovnosti se v limitě zachovají (Věta 24).', s: 'f′(x₀) je zároveň ≤ 0 i ≥ 0. Tím je vyloučené i nekonečno.',
+      w: [R`Podle Věty 24 (ii):`, R`$f'(x_0)=f'_+(x_0)\le0,\quad f'(x_0)=f'_-(x_0)\ge0`, R`Tedy \(f'(x_0)=0\).`] }]],
+  ['Lokální minimum', '', [
+    { q: 'Co se změní u minima?', p: 'Totéž pro minimum.', m: 'Čitatel je teď ≥ 0, takže se obě nerovnosti otočí.', s: 'Zprava vyjde ≥ 0, zleva ≤ 0 a zbyde zase nula.',
+      w: [R`Pro malá \(h\) je \(f(x_0+h)-f(x_0)\ge0\), takže podíl je pro \(h>0\) nezáporný a pro \(h\lt0\) nekladný.`, R`$f'(x_0)=f'_+(x_0)\ge0,\quad f'(x_0)=f'_-(x_0)\le0`, R`Tedy \(f'(x_0)=0\).`] }]]],
+  sim: [['v41', 'Rolleova věta použije přesně tohle na maximum uvnitř intervalu.']] },
+
+v41: { hook: 'Začínáš a končíš ve stejné výšce, takže se někde uprostřed musíš otočit.',
+  idea: ['Jdeš po grafu z bodu a do bodu b a skončíš ve stejné výšce, v jaké jsi začal. Buď byla cesta celou dobu rovná, nebo jsi někam vylezl a zase sešel, případně naopak.',
+    'V místě obratu je maximum nebo minimum a tam je tečna vodorovná. Důkaz jen hlídá, aby ten extrém byl opravdu uvnitř. K tomu slouží podmínka f(a) = f(b).'],
+  cards: [['Obrat uvnitř', lg('Graf začíná a končí ve stejné výšce a uvnitř má vrchol s vodorovnou tečnou', [0, 10], [-.4, 5], F => { const f = x => 1.4 + 2.6 * Math.sin((x - 1) / 8 * Math.PI) * (1 + .05 * (x - 5)); F.line(.4, 0, 9.6, 0, 'ax'); F.path(f, 1, 9, 'cv'); F.line(1, 1.4, 9, 1.4, 'dash').line(1, 0, 1, 1.4, 'dash').line(9, 0, 9, 1.4, 'dash'); let b = 5; for (let x = 4; x < 6.5; x += .01) if (f(x) > f(b)) b = x; F.line(b - 1.8, f(b), b + 1.8, f(b), 'tg').line(b, 0, b, f(b), 'dash'); F.dot(1, 1.4, 'pt', 5.5).dot(9, 1.4, 'pt', 5.5).dot(b, f(b), 'pt2', 6.5); lt(F, 1, 0, 'a', 'middle', 20); lt(F, 9, 0, 'b', 'middle', 20); lt(F, b, 0, 'ξ', 'middle', 20); lt(F, 3.4, 1.4, 'f(a) = f(b)', 'start', 20); }), 'V nejvyšším bodě ξ je tečna vodorovná.'],
+    ['Bez derivace to neplatí', lg('Absolutní hodnota má minimum v hrotu', [0, 10], [-.4, 5], F => { F.line(.4, 0, 9.6, 0, 'ax'); F.line(1, 4, 5, .8, 'cv').line(5, .8, 9, 4, 'cv'); F.dot(1, 4, 'pt', 5.5).dot(9, 4, 'pt', 5.5).dot(5, .8, 'pt2', 6.5); lt(F, 5, .8, 'hrot', 'start', 8, 14); lt(F, 5, 4, 'f(x) = |x|', 'middle', 0); }), 'Funkce |x| se otočí v hrotu. Derivace tam není a nikde není nulová.']],
+  parts: [['Rovná cesta', 'f je konstantní', [
+    { q: 'Proč konstantní funkci vyřídím zvlášť?', p: 'Bod uvnitř s nulovou derivací.', m: 'Konstantní funkce nikam nevyleze, takže obrat hledat nejde. Derivaci má ale nulovou všude.', s: 'Vezmu kterýkoliv bod uvnitř.',
+      w: [R`Je-li \(f\) konstantní, je \(f'(\xi)=0\) pro každé \(\xi\in(a,b)\).`] }]],
+  ['Cesta s obratem', 'f není konstantní', [
+    { q: 'Odkud vím, že extrém existuje?', p: 'Bod, kde je f největší nebo nejmenší.', m: 'f je spojitá na uzavřeném intervalu, takže nabývá maxima i minima (Věta 31).', s: 'Zbývá ukázat, že aspoň jedno z nich je uvnitř.',
+      w: [R`Podle Věty 31 nabývá \(f\) na \(\langle a,b\rangle\) maxima \(M\) i minima \(m\).`] },
+    { q: 'Proč je aspoň jeden extrém uvnitř?', p: 'Extrém, který není v a ani v b.', m: 'f není konstantní, takže někde je výš nebo níž než f(a). A v obou krajích je stejná hodnota f(a) = f(b).', s: 'Když je někde výš, maximum je větší než obě krajní hodnoty, takže musí být uvnitř. Když je někde níž, platí to o minimu.', j: 'Bez podmínky f(a) = f(b) může být maximum v b a minimum v a. Tak to má přímka.',
+      w: [R`Existuje \(x\) s \(f(x)\neq f(a)\).`, R`Je-li \(f(x)>f(a)\), je \(M\ge f(x)>f(a)=f(b)\), takže \(M=f(\xi)\) pro nějaké \(\xi\in(a,b)\).`, R`Je-li \(f(x)\lt f(a)\), je \(m\le f(x)\lt f(a)=f(b)\), takže \(m=f(\xi)\) pro nějaké \(\xi\in(a,b)\).`] },
+    { q: 'Proč je tam derivace nulová?', p: 'f′(ξ) = 0.', m: 'ξ je vnitřní bod, je v něm extrém a derivace tam existuje.', s: 'To jsou předpoklady Věty 40.',
+      w: [R`\(\xi\) je vnitřní bod s extrémem a \(f'(\xi)\) existuje, takže podle Věty 40 \(f'(\xi)=0\).`] }]]],
+  sim: [['v31', 'Dává maximum a minimum.'], ['v42', 'Lagrange je Rolle na nakloněném grafu.']] },
+
+v42: { hook: 'Lagrange je Rolle na šikmém grafu. Odečti sečnu a máš rovinu.',
+  idea: ['Spoj krajní body grafu sečnou. Věta říká, že někde uvnitř má tečna stejný sklon jako tahle sečna.',
+    'Rolleova věta umí totéž, ale jen pro vodorovnou sečnu. Odečti tedy od f přímku se sklonem sečny. Graf se srovná, oba konce budou stejně vysoko a Rolle najde bod s nulovou derivací. Když přímku vrátíš zpátky, je v tom bodě sklon sečny.'],
+  cards: [['Původní graf', lg('Graf se šikmou sečnou a rovnoběžnou tečnou v bodě ksí', [0, 10], [-.4, 5.4], F => { const f = x => .8 + .33 * (x - 1) + 1.3 * Math.sin((x - 1) / 8 * Math.PI); F.line(.4, 0, 9.6, 0, 'ax'); F.path(f, 1, 9, 'cv'); F.line(1, f(1), 9, f(9), 'cv2'); F.line(3, f(5) - .66, 7, f(5) + .66, 'tg').line(5, 0, 5, f(5), 'dash'); F.dot(1, f(1), 'pt', 5.5).dot(9, f(9), 'pt', 5.5).dot(5, f(5), 'pt2', 6.5); lt(F, 1, 0, 'a', 'middle', 20); lt(F, 9, 0, 'b', 'middle', 20); lt(F, 5, 0, 'ξ', 'middle', 20); lt(F, 6.6, 2.5, 'sečna', 'start', 12); }), 'Tečna v ξ je rovnoběžná se sečnou.'],
+    ['Po odečtení přímky', lg('Srovnaný graf s vodorovnou sečnou a tečnou', [0, 10], [-.4, 5.4], F => { const f = x => .8 + 1.3 * Math.sin((x - 1) / 8 * Math.PI); F.line(.4, 0, 9.6, 0, 'ax'); F.path(f, 1, 9, 'cv'); F.line(1, .8, 9, .8, 'cv2'); F.line(3, 2.1, 7, 2.1, 'tg').line(5, 0, 5, 2.1, 'dash'); F.dot(1, .8, 'pt', 5.5).dot(9, .8, 'pt', 5.5).dot(5, 2.1, 'pt2', 6.5); lt(F, 1, 0, 'a', 'middle', 20); lt(F, 9, 0, 'b', 'middle', 20); lt(F, 5, 0, 'ξ', 'middle', 20); lt(F, 7.2, 2.1, 'g', 'start', -6); }), 'Konce jsou stejně vysoko, takže na g jde Rolleova věta.']],
+  parts: [['Pomocná funkce', '', [
+    { q: 'Proč odečítám přímku?', p: 'Funkci, která má v a i b stejnou hodnotu, abych mohl použít Rolleovu větu.', m: 'f mezi a a b změní výšku o f(b) − f(a). Přímka se sklonem sečny změní výšku úplně stejně.', s: 'Rozdíl se tedy nezmění a oba konce vyjdou f(a).',
+      w: [R`Označím sklon sečny \(k=\frac{f(b)-f(a)}{b-a}\) a`, R`$g(x)=f(x)-k\,(x-a)`, R`$g(a)=f(a),\quad g(b)=f(b)-(f(b)-f(a))=f(a)`] },
+    { q: 'Smím na g použít Rolleovu větu?', p: 'Spojitost na ⟨a, b⟩, derivaci uvnitř a stejné hodnoty v krajích.', m: 'f první dvě věci má a přímka je nepokazí. Třetí jsem právě spočítal.', s: 'Smím.',
+      w: [R`\(g\) je spojitá na \(\langle a,b\rangle\), má derivaci \(g'(x)=f'(x)-k\) v \((a,b)\) a \(g(a)=g(b)\).`] }]],
+  ['Závěr', '', [
+    { q: 'Co mi Rolle řekne o f?', p: 'Bod, kde má f sklon sečny.', m: 'Rolle dá bod ξ, kde má g nulovou derivaci. A g′ je f′ minus sklon sečny.', s: 'Nula vyjde jen tehdy, když se f′(ξ) rovná sklonu sečny.',
+      w: [R`Podle Věty 41 existuje \(\xi\in(a,b)\), že`, R`$0=g'(\xi)=f'(\xi)-k`, R`$f'(\xi)=\frac{f(b)-f(a)}{b-a}`] }]]],
+  sim: [['v41', 'Vodorovná verze.'], ['v43', 'Z Lagrange plyne, že znaménko derivace rozhoduje o růstu.'], ['v44', 'Lagrange na krátkém úseku ⟨a, a + h⟩.']] },
+
+v43: { hook: 'Lagrange převede rozdíl hodnot na derivaci krát kladné číslo.',
+  idea: ['Derivace mluví o jednom bodě, ale růst porovnává dva body. Most mezi nimi je Lagrangeova věta: rozdíl hodnot ve dvou bodech je derivace někde mezi nimi krát vzdálenost.',
+    'Vzdálenost je kladná, takže znaménko rozdílu určí jen derivace. Nemusíš vědět, kde bod ξ je. Stačí, že derivace má správné znaménko všude.'],
+  cards: [['Dva body a sklon mezi nimi', lg('Rostoucí funkce, sečna mezi x a y má sklon f′(ξ)', [0, 10], [-.4, 5], F => { const f = x => .7 + .042 * x * x; F.line(.4, 0, 9.6, 0, 'ax'); F.path(f, .8, 9.4, 'cv'); F.line(2.5, f(2.5), 8, f(8), 'cv2'); [[2.5, 'x'], [8, 'y']].forEach(([x, t]) => { F.line(x, 0, x, f(x), 'dash'); F.dot(x, f(x), 'pt', 5.5); lt(F, x, 0, t, 'middle', 20); }); F.line(5.25, 0, 5.25, f(5.25), 'dash').line(4, f(5.25) - .55, 6.5, f(5.25) + .55, 'tg'); F.dot(5.25, f(5.25), 'pt2', 6); lt(F, 5.25, 0, 'ξ', 'middle', 20); }), 'f(y) − f(x) = f′(ξ) · (y − x). Kladný sklon znamená, že y je výš.'],
+    ['Proč na intervalu', lg('Funkce minus jedna lomeno x roste na každé straně nuly, ale přes nulu klesne', [-5, 5], [-3, 3], F => { F.line(-5, 0, 5, 0, 'ax'); F.path(x => -1 / x, -4.8, -.34, 'cv').path(x => -1 / x, .34, 4.8, 'cv'); F.dot(-1, 1, 'pt2', 6).dot(1, -1, 'pt2', 6); lt(F, -1.4, 1, 'f(−1) = 1', 'end', -10); lt(F, 1.4, -1, 'f(1) = −1', 'start', 18); }), 'Funkce −1/x má všude kladnou derivaci, ale přes díru v nule klesne.']],
+  parts: [['Důkaz', '', [
+    { q: 'Proč vezmu dva libovolné body?', p: 'Porovnat f(x) a f(y) pro x < y.', m: 'Růst je definovaný přes dvojice bodů. J je interval, takže celý úsek mezi nimi v něm leží.', s: 'Na ⟨x, y⟩ je f spojitá a uvnitř má derivaci. To chce Lagrange.', j: 'Kdyby mezi x a y byla díra, Lagrange by nešel použít.',
+      w: [R`Nechť \(x\lt y\) jsou z \(J\). \(J\) je interval, takže \(\langle x,y\rangle\subset J\).`, R`\(f\) je na \(\langle x,y\rangle\) spojitá a v \((x,y)\) má derivaci.`] },
+    { q: 'Co mi dá Lagrange?', p: 'Spojit rozdíl hodnot s derivací.', m: 'Lagrange: sklon mezi x a y je f′(ξ) pro nějaké ξ mezi nimi.', s: 'Vynásobím to vzdáleností y − x.',
+      w: [R`Podle Věty 42 existuje \(\xi\in(x,y)\), že`, R`$f(y)-f(x)=f'(\xi)\,(y-x)`] },
+    { q: 'Proč rozhodne jen znaménko derivace?', p: 'Znaménko rozdílu f(y) − f(x).', m: 'y − x je kladné, takže znaménko nezmění.', s: 'Rozdíl má stejné znaménko jako f′(ξ). Body byly libovolné, takže to platí na celém J.',
+      w: [R`\(y-x>0\), a proto:`, R`\(f'>0\Rightarrow f(y)>f(x)\), \(f\) je rostoucí,`, R`\(f'\lt0\Rightarrow f(y)\lt f(x)\), \(f\) je klesající,`, R`\(f'\ge0\Rightarrow f(y)\ge f(x)\), \(f\) je neklesající,`, R`\(f'\le0\Rightarrow f(y)\le f(x)\), \(f\) je nerostoucí.`] }]]],
+  sim: [['v42', 'Celý důkaz je jedno použití téhle věty.'], ['v47', 'Stejně se z druhé derivace pozná konvexita.']] },
+
+v44: { hook: 'Rozdílový podíl je derivace v bodě, který je k a ještě blíž než h.',
+  idea: ['Derivaci zprava v bodě a bys měl počítat z definice, což bývá nepříjemné. Máš ale vzorec pro f′(x) vpravo od a, tak zkusíš poslat x k a. Věta říká, že to smíš, když je f v a spojitá zprava.',
+    'Proč to funguje? Lagrange řekne, že rozdílový podíl na úseku ⟨a, a + h⟩ je derivace v nějakém bodě ξ uvnitř. Když se h zmenší, ξ je zmáčknutý mezi a a a + h, takže jde k a taky.'],
+  cards: [['Bod ξ je zmáčknutý', lg('Bod ksí leží mezi a a a plus h', [0, 10], [-.4, 5], F => { const f = x => .8 + 1.35 * Math.sqrt(Math.max(0, x - 1.2)); F.line(.4, 0, 9.6, 0, 'ax'); F.path(f, 1.2, 9.4, 'cv'); F.line(1.2, .8, 7, f(7), 'cv2'); const xi = 1.2 + 5.8 / 4; F.line(1.2, 0, 1.2, .8, 'dash').line(7, 0, 7, f(7), 'dash').line(xi, 0, xi, f(xi), 'dash'); F.line(xi - 1.1, f(xi) - 1.1 * .56, xi + 1.7, f(xi) + 1.7 * .56, 'tg'); F.dot(1.2, .8, 'pt', 5.5).dot(7, f(7), 'pt', 5.5).dot(xi, f(xi), 'pt2', 6); lt(F, 1.2, 0, 'a', 'middle', 20); lt(F, 7, 0, 'a + h', 'middle', 20); lt(F, xi, 0, 'ξ', 'middle', 20); }), 'Sečna má stejný sklon jako tečna v ξ. Když h jde k nule, jde ξ k a.'],
+    ['Proč spojitost v a', lg('Funkce signum: v nule skok, derivace vpravo je nula', [-4, 4], [-2, 2.4], F => { F.line(-4, 0, 4, 0, 'ax'); F.line(-3.8, -1, 0, -1, 'cv').line(0, 1, 3.8, 1, 'cv'); F.dot(0, -1, 'hole', 5).dot(0, 1, 'hole', 5).dot(0, 0, 'pt2', 6); lt(F, .8, 1, 'f′(x) = 0', 'start', -10); lt(F, .3, 0, 'f′₊(0) = +∞', 'start', 21); }), 'sgn x má vpravo od nuly derivaci 0, ale v nule skočí a f′₊(0) = +∞.']],
+  parts: [['Důkaz', '', [
+    { q: 'Proč použiju Lagrange na ⟨a, a + h⟩?', p: 'Spojit rozdílový podíl v a s derivací vpravo od a.', m: 'Lagrange dělá přesně tohle. Spojitost v a mám z předpokladu, spojitost dál vpravo z toho, že tam existuje vlastní derivace.', s: 'Rozdílový podíl je derivace v nějakém ξ<sub>h</sub> mezi a a a + h.',
+      w: [R`Nechť \(0\lt h\lt\eta\). \(f\) je spojitá na \(\langle a,a+h\rangle\) (v \(a\) z předpokladu, jinde podle Věty 36) a má derivaci v \((a,a+h)\). Podle Věty 42:`, R`$\frac{f(a+h)-f(a)}h=f'(\xi_h),\quad\xi_h\in(a,a+h)`] },
+    { q: 'Proč si zapíšu limitu derivace?', p: 'Vědět, kde je f′(ξ<sub>h</sub>).', m: 'f′(x) jde pro x → a+ k A. To je limita, kterou mám.', s: 'K danému ε dostanu δ, na kterém jsou všechny derivace blízko A.',
+      w: [R`Nechť \(\varepsilon>0\). Z \(\lim_{x\to a+}f'(x)=A\):`, R`$\exists\delta>0:\ x\in(a,a+\delta)\Rightarrow f'(x)\in B(A,\varepsilon)`] },
+    { q: 'Proč stačí malé h?', p: 'Rozdílový podíl v okolí A.', m: 'ξ<sub>h</sub> je k a blíž než h. Když je h menší než δ, je v dosahu i ξ<sub>h</sub>.', s: 'Rozdílový podíl leží v okolí A pro všechna malá h, takže jeho limita je A.',
+      w: [R`Pro \(0\lt h\lt\min\{\delta,\eta\}\) je \(\xi_h\in(a,a+\delta)\), a proto`, R`$\frac{f(a+h)-f(a)}h=f'(\xi_h)\in B(A,\varepsilon)`, R`Tedy \(f'_+(a)=A\), a to i pro \(A=\pm\infty\).`] }]]],
+  sim: [['v42', 'Lagrange na úseku, který se zkracuje.']] },
+
+l46: { hook: 'Konvexní znamená, že sklon sečen zleva doprava roste.',
+  idea: ['Funkce je konvexní, když graf leží pod sečnou. Lemma to říká jinak: vezmi tři body za sebou, a sklon prvního úseku je nejvýš sklon druhého.',
+    'Obojí je tatáž věc. Prostřední bod grafu je pod sečnou, takže k němu jdeš méně strmě a od něj víc strmě. Sečna sama má sklon mezi nimi a poslouží jako rozhodčí.'],
+  cards: [['Tři body a sečna', lg('Graf pod sečnou, první úsek má menší sklon než druhý', [0, 10], [-.4, 5], F => { const f = x => .7 + .075 * (x - 3) ** 2, a = 1, b = 5.4, c = 9, z = f(a) + (f(c) - f(a)) * (b - a) / (c - a); F.line(.3, 0, 9.7, 0, 'ax'); F.path(f, .6, 9.4, 'cv'); F.line(a, f(a), c, f(c), 'dash').line(a, f(a), b, f(b), 'ch1').line(b, f(b), c, f(c), 'ch2').line(b, 0, b, z, 'dash'); [[a, 'x₁'], [b, 'x₂'], [c, 'x₃']].forEach(([x, t]) => { F.dot(x, f(x), 'pt', 5.5); lt(F, x, 0, t, 'middle', 20); }); F.dot(b, z, 'pt2', 6); lt(F, b, z, 'z', 'end', -6, -8); lt(F, 2.6, 2.15, 'menší sklon', 'middle'); lt(F, 7.9, 1.8, 'větší sklon', 'start', 22); }), 'Bod z je na sečně, graf je pod ním. První úsek je proto plošší než druhý.']],
+  parts: [['Z konvexity sklony', '⇒', [
+    { q: 'Proč x₂ zapisuju přes λ?', p: 'Použít definici konvexity.', m: 'Ta mluví o bodech λx₁ + (1 − λ)x₃. Bod x₂ leží mezi x₁ a x₃, takže se tak napsat dá.', s: 'Najdu λ a definice řekne, že graf je v x₂ pod sečnou. Výšku sečny označím z.',
+      w: [R`Nechť \(f\) je konvexní a \(x_1\lt x_2\lt x_3\). Pro \(\lambda=\frac{x_3-x_2}{x_3-x_1}\in(0,1)\) je \(x_2=\lambda x_1+(1-\lambda)x_3\), takže`, R`$f(x_2)\le\lambda f(x_1)+(1-\lambda)f(x_3)=z`] },
+    { q: 'K čemu je bod z na sečně?', p: 'Porovnat sklon od x₁ k x₂ se sklonem od x₂ k x₃.', m: 'Bod [x₂, z] leží na sečně, takže obě její části mají stejný sklon. A f(x₂) je nejvýš z.', s: 'Vlevo se nahrazením f(x₂) za z sklon zvětší, vpravo zmenší. Uprostřed stojí sečna.',
+      w: [R`Bod \([x_2,z]\) leží na sečně z \([x_1,f(x_1)]\) do \([x_3,f(x_3)]\). Proto`, R`$\frac{f(x_2)-f(x_1)}{x_2-x_1}\le\frac{z-f(x_1)}{x_2-x_1}=\frac{f(x_3)-z}{x_3-x_2}\le\frac{f(x_3)-f(x_2)}{x_3-x_2}`] }]],
+  ['Ze sklonů konvexita', '⇐', [
+    { q: 'Jaké tři body vezmu teď?', p: 'Ukázat f(λx + (1 − λ)y) ≤ λf(x) + (1 − λ)f(y).', m: 'Podmínku o sklonech pro libovolnou trojici.', s: 'Prostřední bod je z = λx + (1 − λ)y a krajní x a y. Spočítám si, jak daleko od nich leží.',
+      w: [R`Nechť \(x\lt y\) a \(\lambda\in(0,1)\). (Pro \(x=y\) nebo \(\lambda\in\{0,1\}\) nastane rovnost, pro \(x>y\) body přejmenuju.)`, R`\(z=\lambda x+(1-\lambda)y\), takže \(x\lt z\lt y\) a`, R`$z-x=(1-\lambda)(y-x),\quad y-z=\lambda(y-x)`] },
+    { q: 'Proč se jmenovatele zkrátí?', p: 'Z nerovnosti pro sklony udělat nerovnost pro hodnoty.', m: 'V obou jmenovatelích je kladné y − x.', s: 'Vynásobím kladným číslem λ(1 − λ)(y − x) a všechno s f(z) převedu na jednu stranu.',
+      w: [R`Předpoklad pro \(x\lt z\lt y\):`, R`$\frac{f(z)-f(x)}{(1-\lambda)(y-x)}\le\frac{f(y)-f(z)}{\lambda(y-x)}`, R`Vynásobím kladným \(\lambda(1-\lambda)(y-x)\):`, R`$\lambda(f(z)-f(x))\le(1-\lambda)(f(y)-f(z))`, R`$f(z)\le\lambda f(x)+(1-\lambda)f(y)`] }]]],
+  sim: [['v47', 'Díky lemmatu se konvexita pozná z druhé derivace.']] },
+
+v47: { hook: 'Kladná druhá derivace: sklon pořád roste, a to je konvexita.',
+  idea: ['Druhá derivace říká, jak se mění sklon. Když je kladná, sklon směrem doprava roste a graf se ohýbá nahoru.',
+    'Lemma 46 chce porovnat sklony dvou sousedních sečen. Lagrange z každé udělá derivaci v nějakém bodě, v první v ξ a v druhé v η. Bod ξ je vlevo od η a f′ roste, takže první sklon je menší.'],
+  cards: [['Dva úseky, dva body', lg('Dvě sousední sečny a body ksí a éta mezi nimi', [0, 10], [-.4, 5], F => { const f = x => .7 + .075 * (x - 2.6) ** 2, a = 1, b = 5, c = 9; F.line(.3, 0, 9.7, 0, 'ax'); F.path(f, .6, 9.4, 'cv'); F.line(a, f(a), b, f(b), 'ch1').line(b, f(b), c, f(c), 'ch2'); [[a, 'x₁'], [b, 'x₂'], [c, 'x₃']].forEach(([x, t]) => { F.dot(x, f(x), 'pt', 5.5); lt(F, x, 0, t, 'middle', 20); }); [[3, 'ξ'], [7, 'η']].forEach(([x, t]) => { F.line(x, 0, x, f(x), 'dash'); F.dot(x, f(x), 'pt2', 6); lt(F, x, 0, t, 'middle', 20); }); }), 'První sečna má sklon f′(ξ), druhá f′(η). Protože ξ < η, je druhá strmější.']],
+  parts: [['f″ > 0', 'ryze konvexní', [
+    { q: 'Co mi řekne kladná druhá derivace?', p: 'Porovnávat sklony v různých bodech.', m: 'f″ je derivace funkce f′. Kladná derivace znamená, že funkce roste (Věta 43).', s: 'f′ je rostoucí.',
+      w: [R`\(f'\) má na \((a,b)\) vlastní derivaci \(f''>0\), takže je spojitá (Věta 36) a rostoucí (Věta 43).`] },
+    { q: 'Proč použiju Lagrange dvakrát?', p: 'Sklony dvou sousedních sečen, které porovnává Lemma 46.', m: 'Lagrange dá ke každé sečně bod, kde má derivace stejný sklon. První bod je v prvním úseku, druhý ve druhém.', s: 'Proto ξ < x₂ < η.',
+      w: [R`Nechť \(x_1\lt x_2\lt x_3\) jsou z \((a,b)\). \(f\) má vlastní derivaci, je tedy spojitá. Podle Věty 42 existují \(\xi\in(x_1,x_2)\) a \(\eta\in(x_2,x_3)\):`, R`$\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi),\quad\frac{f(x_3)-f(x_2)}{x_3-x_2}=f'(\eta)`] },
+    { q: 'Proč už je hotovo?', p: 'První sklon menší než druhý.', m: 'ξ < η a f′ roste.', s: 'Vyjde ostrá nerovnost. Důkaz Lemmatu 46 projde i s ní, takže f je ryze konvexní.',
+      w: [R`\(\xi\lt\eta\), takže \(f'(\xi)\lt f'(\eta)\):`, R`$\frac{f(x_2)-f(x_1)}{x_2-x_1}\lt\frac{f(x_3)-f(x_2)}{x_3-x_2}`, R`Důkaz ⇐ v Lemmatu 46 projde i s ostrou nerovností, takže \(f\) je ryze konvexní.`] }]],
+  ['f″ ≥ 0', 'konvexní', [
+    { q: 'Co se změní u neostré nerovnosti?', p: 'Jen konvexitu bez slova ryze.', m: 'f′ teď jen neklesá.', s: 'Místo < vyjde ≤ a použiju přímo Lemma 46.',
+      w: [R`\(f'\) je neklesající (Věta 43), takže \(f'(\xi)\le f'(\eta)\) a`, R`$\frac{f(x_2)-f(x_1)}{x_2-x_1}\le\frac{f(x_3)-f(x_2)}{x_3-x_2}`, R`Podle Lemmatu 46 je \(f\) konvexní.`] }]],
+  ['f″ < 0 a f″ ≤ 0', 'konkávní', [
+    { q: 'Proč přejdu k −f?', p: 'Totéž pro konkávní funkce.', m: 'Když f otočím vzhůru nohama, z konkávní je konvexní a druhá derivace změní znaménko.', s: 'Použiju hotové případy na −f.',
+      w: [R`\(f''\lt0\Rightarrow(-f)''>0\Rightarrow-f\) je ryze konvexní \(\Rightarrow f\) je ryze konkávní.`, R`\(f''\le0\Rightarrow(-f)''\ge0\Rightarrow-f\) je konvexní \(\Rightarrow f\) je konkávní.`] }]]],
+  sim: [['l46', 'Podmínka na sklony, kterou se tu ověřuje.'], ['v43', 'Dává, že f′ roste.'], ['v49', 'Stejná hra s Lagrangem, jen vůči tečně.']] },
+
+v48: { hook: 'Kdyby f″(a) bylo kladné, byl by graf z obou stran nad tečnou. A to inflexe není.',
+  idea: ['V inflexním bodě graf přechází přes tečnu: na jedné straně je nad ní, na druhé pod ní.',
+    'Kdyby byla f″(a) kladná, sklon by v bodě a rostl. Vpravo by byl graf strmější než tečna a odlepil by se od ní nahoru. Vlevo by byl plošší, takže při cestě zpátky by zůstal taky nad ní. Přechod by nenastal. Zbývá f″(a) = 0, nebo že f″(a) neexistuje.'],
+  cards: [['Kladná f″(a)', lg('Graf leží z obou stran nad tečnou v bodě a', [0, 10], [-.2, 5], F => { const f = x => 1.6 + .2 * (x - 5) + .11 * (x - 5) ** 2; F.path(f, .6, 9.4, 'cv'); F.line(.6, 1.6 - .88, 9.4, 1.6 + .88, 'cv2'); F.dot(5, 1.6, 'pt', 6); lt(F, 5, 1.6, 'a', 'middle', 22); lt(F, 8.4, 2.28, 'tečna', 'start', 18); }), 'Graf je z obou stran nad tečnou. Inflexe to není.'],
+    ['Inflexní bod', lg('Graf přechází v bodě a přes tečnu', [0, 10], [-.2, 5], F => { const f = x => 2.4 + .2 * (x - 5) + .028 * (x - 5) ** 3; F.path(f, 1, 9, 'cv'); F.line(.6, 2.4 - .88, 9.4, 2.4 + .88, 'cv2'); F.dot(5, 2.4, 'pt', 6); lt(F, 5, 2.4, 'a', 'middle', 22); lt(F, 8.2, 3, 'tečna', 'start', 20); }), 'Vlevo je graf pod tečnou, vpravo nad ní.']],
+  parts: [['f″(a) > 0 nejde', '', [
+    { q: 'Proč sporem?', p: 'Ukázat, že f″(a) je nula, nebo neexistuje.', m: 'Když existuje a není nula, je kladná nebo záporná. To jsou dvě možnosti, které vyloučím.', s: 'Začnu kladnou. Druhou pak převedu na ni.',
+      w: [R`Sporem: nechť \(a\) je inflexní bod a \(f''(a)>0\) (může být i \(+\infty\)).`, R`Aby \(f''(a)\) existovala, musí mít \(f\) na okolí \(a\) vlastní derivaci. Je tam tedy spojitá.`] },
+    { q: 'Co kladná f″(a) říká o sklonu?', p: 'Porovnat f′(x) s f′(a) na obou stranách.', m: 'f″(a) je limita podílu (f′(x) − f′(a))/(x − a). Má-li kladnou limitu, je blízko a kladný (Věta 24).', s: 'Čitatel má stejné znaménko jako jmenovatel: vpravo je sklon větší, vlevo menší.',
+      w: [R`$f''(a)=\lim_{x\to a}\frac{f'(x)-f'(a)}{x-a}>0`, R`Podle Věty 24 je podíl kladný na nějakém \(P(a,\delta)\), tedy \(f'(x)>f'(a)\) pro \(x\in(a,a+\delta)\) a \(f'(x)\lt f'(a)\) pro \(x\in(a-\delta,a)\).`] },
+    { q: 'Jak z toho poznám výšku nad tečnou?', p: 'Znaménko rozdílu graf minus tečna v bodě y.', m: 'Lagrange: f(y) − f(a) = f′(ξ)(y − a), kde ξ je na stejné straně od a jako y.', s: 'Když odečtu tečnu, zbyde (f′(ξ) − f′(a)) krát (y − a). Vpravo jsou oba činitelé kladní, vlevo oba záporní, takže součin je kladný vždycky.',
+      w: [R`Pro \(y\in P(a,\delta)\) existuje podle Věty 42 \(\xi\) mezi \(a\) a \(y\):`, R`$f(y)-(f(a)+f'(a)(y-a))=(f'(\xi)-f'(a))\,(y-a)`, R`\(y>a\): oba činitelé jsou kladní. \(y\lt a\): oba jsou záporní.`, R`Součin je tedy vždy kladný a graf leží na obou stranách \(a\) nad tečnou. V inflexním bodě má ale přejít z jedné strany na druhou, spor.`] }]],
+  ['f″(a) < 0 nejde', '', [
+    { q: 'Proč stačí −f?', p: 'Vyloučit zápornou f″(a).', m: 'Bod a je inflexní i pro −f, jen se prohodí „nad“ a „pod“. A −f má v a druhou derivaci kladnou.', s: 'To už je vyloučené.',
+      w: [R`Je-li \(f''(a)\lt0\), je \((-f)''(a)>0\) a \(a\) je inflexní bod i pro \(-f\). To už je vyloučené.`, R`Zbývá \(f''(a)=0\), nebo \(f''(a)\) neexistuje.`] }]]],
+  sim: [['v49', 'Opačný směr: kdy inflexe opravdu nastane.'], ['v24', 'Kladná limita znamená kladné hodnoty blízko bodu.']] },
+
+v49: { hook: 'V bodě z je sklon největší. Vlevo i vpravo je tedy graf plošší než tečna.',
+  idea: ['Sklon f′ vlevo od z roste a vpravo klesá, takže v z je největší. Tečna v z je proto strmější než graf na obou stranách.',
+    'Vpravo jde tečna nahoru rychleji a graf zůstane pod ní. Když jdeš od z doleva, klesá tečna rychleji, takže graf zůstane nad ní. Graf tedy v z přejde z jedné strany tečny na druhou, a to je inflexe.'],
+  cards: [['Největší sklon v z', lg('Graf je vlevo od z nad tečnou a vpravo pod tečnou', [0, 10], [0, 5], F => { const f = x => 2.5 + 1.9 * Math.tanh((x - 5) * .42); F.path(f, .6, 9.4, 'cv'); F.line(5 - 2.9, 2.5 - 2.9 * .798, 5 + 2.9, 2.5 + 2.9 * .798, 'cv2'); F.dot(5, 2.5, 'pt', 6); lt(F, 5, 2.5, 'z', 'start', 19, 5); lt(F, .5, 1.45, 'nad tečnou', 'start', -4); lt(F, 9.3, 3.9, 'pod tečnou', 'end', 26); }), 'Tečna v z je nejstrmější, takže ji graf nestačí sledovat.']],
+  parts: [['Sklon je v z největší', '', [
+    { q: 'Co mi říkají znaménka f″?', p: 'Porovnat f′(x) s f′(z).', m: 'f″ je derivace funkce f′. Kde je kladná, f′ roste, a kde je záporná, f′ klesá. Díky spojitosti f′ to platí až do bodu z včetně.', s: 'Sklon v z je ostře větší než všude jinde.',
+      w: [R`\(f'\) je spojitá, takže podle Věty 43 roste na \((a,z\rangle\) a klesá na \(\langle z,b)\). Proto`, R`$f'(x)\lt f'(z)\quad\text{pro }x\in(a,b),\ x\neq z`] }]],
+  ['Vlevo nad tečnou', 'x < z', [
+    { q: 'Jak ze sklonu poznám výšku?', p: 'Ukázat, že f(x) je větší než hodnota tečny v x.', m: 'Lagrange na ⟨x, z⟩: sklon sečny je f′(ξ) a ten je menší než f′(z).', s: 'Vynásobím kladným z − x a vyjádřím f(x).',
+      w: [R`Nechť \(x\in(a,z)\). \(f\) má v \((a,b)\) vlastní derivaci, je tedy spojitá. Podle Věty 42 existuje \(\xi\in(x,z)\):`, R`$\frac{f(z)-f(x)}{z-x}=f'(\xi)\lt f'(z)`, R`Vynásobím kladným \(z-x\) a přeuspořádám:`, R`$f(x)>f(z)+f'(z)(x-z)`] }]],
+  ['Vpravo pod tečnou', 'y > z', [
+    { q: 'Proč vpravo vyjde opačná nerovnost?', p: 'Ukázat, že f(y) je menší než hodnota tečny v y.', m: 'Sklon sečny je zase menší než f′(z). Tentokrát ale od z odcházím doprava, takže graf nastoupá méně než tečna.', s: 'Vynásobím kladným y − z a mám výsledek.',
+      w: [R`Nechť \(y\in(z,b)\). Podle Věty 42 existuje \(\eta\in(z,y)\):`, R`$\frac{f(y)-f(z)}{y-z}=f'(\eta)\lt f'(z)`, R`$f(y)\lt f(z)+f'(z)(y-z)`, R`Vlevo od \(z\) je graf nad tečnou a vpravo pod ní, takže \(z\) je inflexní bod.`] }]]],
+  sim: [['v48', 'Opačný směr: co musí v inflexi platit.'], ['v47', 'Stejně se z f″ pozná konvexita.']] },
+
+t50: { hook: 'Přímka plus zbytek, který zmizí. Sklon dostaneš dělením x, posun odečtením kx.',
+  idea: ['Asymptota znamená, že se graf v nekonečnu od přímky kx + q skoro neliší. Rozdíl si označ r(x) a víš o něm jedinou věc: jde k nule.',
+    'Funkce je tedy kx + q + r(x). Když ji vydělíš x, členy q a r(x) se vedle x ztratí a zbyde k. Když odečteš kx, zbyde q a mizející r(x). Obráceně stačí z limity q odečíst q.'],
+  cards: [['Graf a jeho asymptota', lg('Graf se blíží k šikmé přímce, svislý rozdíl r(x) se zmenšuje', [0, 10], [0, 5], F => { const l = x => .9 + .34 * x, f = x => l(x) + 1.6 / (x + .25); F.path(l, 0, 9.8, 'cv2').path(f, .28, 9.8, 'cv'); [1.3, 3, 5.5].forEach(x => { F.line(x, l(x), x, f(x), 'tg'); F.dot(x, f(x), 'pt', 4); }); lt(F, 1.3, 2.4, 'r(x)', 'start', -4, 8); lt(F, 7.6, 3.4, 'kx + q', 'start', 24); lt(F, 6.4, 3.4, 'f', 'end', -12); }), 'Svislý rozdíl r(x) se scvrkává k nule.']],
+  parts: [['Z asymptoty limity', '⇒', [
+    { q: 'Proč si označím zbytek r(x)?', p: 'Psát f jako rovnost, se kterou jde počítat.', m: 'Asymptota znamená, že rozdíl mezi grafem a přímkou jde k nule.', s: 'Ten rozdíl pojmenuju a f vyjádřím.',
+      w: [R`Nechť \(y=kx+q\) je asymptota. Označím \(r(x)=f(x)-kx-q\). Pak \(r(x)\to0\) a \(f(x)=kx+q+r(x)\).`] },
+    { q: 'Proč vydělím x?', p: 'Dostat ze vzorce samotné k.', m: 'Číslo q i zbytek r(x) jsou pro velká x omezené, takže po vydělení x jdou k nule.', s: 'Zbyde k.',
+      w: [R`Pro \(x\to+\infty\):`, R`$\frac{f(x)}x=k+\frac qx+\frac{r(x)}x\to k+0+0=k`] },
+    { q: 'Proč odečtu kx?', p: 'Dostat samotné q.', m: 'Po odečtení kx zbyde q + r(x).', s: 'r(x) zmizí a zůstane q.',
+      w: [R`$f(x)-kx=q+r(x)\to q`] }]],
+  ['Z limit asymptota', '⇐', [
+    { q: 'Co musím ověřit?', p: 'Že rozdíl mezi grafem a přímkou kx + q jde k nule.', m: 'Druhou limitu: f(x) − kx jde k q.', s: 'Stačí odečíst q.',
+      w: [R`Nechť \(k,q\in\mathbb R\) jsou hodnoty obou limit. Pak`, R`$f(x)-kx-q=(f(x)-kx)-q\to q-q=0`, R`Přímka \(y=kx+q\) je tedy asymptota \(f\) v \(+\infty\).`] }]]],
+  sim: [['v22', 'Všechno je aritmetika limit.']] }
+});
+
+/* ---------- Důkazy lidsky: proč se každý krok dělá (sekce #lidsky, detail #lidsky-<id>) ----------
+   Obsah je v lidsky1.js–lidsky3.js: LID[id] = { hook, idea: [odstavce], cards: [[nadpis, obrázek(), text]],
+     parts: [[nadpis, poznámka, [{ q, p, m, s, j, w }]]], sim: [[id, proč je podobný]] }
+   q = otázka, p = potřebuju, m = mám, s = proto, j = jinak (co by se pokazilo; nepovinné),
+   w = řádky „Na papír“ (řádek začínající $ je vzorec na samostatný řádek a sám se zalomí).
+   Řádky „Na papír“ za sebou dávají celý důkaz. Znění vět se bere z dk*.js. */
+const LID_RE = /^lidsky-([a-z0-9-]+)$/;
+const lidList = () => PROOFS.filter(p => LID[p.id]);
+const lidGo = v => { const m = v.match(LID_RE); return m && LID[m[1]] ? proofById(m[1]) : null; };
+const ldPap = w => `<div class="ld-pap"><span class="lbl">Na papír</span>${w.map(x => x[0] === '$' ? mathBox('ld-m', x.slice(1)) : `<p>${x}</p>`).join('')}</div>`;
+const ldDl = rows => `<dl class="ld-dl">${rows.filter(r => r[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const ldParts = (L, row) => L.parts.map(([t, note, rows]) => `<section class="ld-part"><header><h2 class="h3">${t}</h2>${note ? `<span class="muted">${note}</span>` : ''}</header>${rows.map(row).join('')}</section>`).join('');
+
+const LID_TABS = [['Myšlenka', 'ld-idea'], ['Důkaz', 'ld-proof'], ['Z hlavy', 'ld-test']];
+
+function viewLidList() {
+  const known = knownSet(), all = lidList(), f = state.lidF || 'all';
+  const list = all.filter(p => f === 'all' || (f === 'todo' ? !known[p.id] : reqOf(p) === f));
+  const k = all.filter(p => known[p.id]).length;
+  const chip = (id, l) => `<button class="chip" data-lidf="${id}" aria-pressed="${f === id}">${l}</button>`;
+  const row = p => { const isK = !!known[p.id], [kd, n] = pKind(p); return `<li><button type="button" class="prow ld-row ${isK ? 'is-known' : ''}" data-go="lidsky-${p.id}">
+<span class="prow-no"><small>${kd}</small>${n ? `<b>${n}</b>` : ''}</span><span class="prow-main"><b>${p.name}</b><span>${LID[p.id].hook}</span></span>
+<span class="prow-meta">${reqChip(p)}</span><span class="prow-st" aria-label="${isK ? 'umím' : 'zatím neumím'}">${isK ? '✓' : ''}</span></button></li>`; };
+  return band('dark', R`<span class="eyebrow">Ústní zkouška</span><h1 class="display"><span class="grad">Důkazy lidsky</span></h1>
+<p class="sub">Proč se každý krok dělá. ${all.length} důkazů ke zkoušce, u každého jedna věta k zapamatování.</p>
+<div class="kprog"><div class="meter"><i style="width:${100 * k / all.length}%"></i></div><span class="muted small">Umíš ${k} z ${all.length}</span></div>`, 'center')
+    + band('alt', R`<section class="ld-rules"><h2 class="h3">Co se opakuje skoro všude</h2><ul>
+<li><b>Kdo volí ε</b><span>Když limitu máš, ε si zvolíš, jak se ti hodí. Když ji dokazuješ, ε dostaneš a musí to vyjít pro každé.</span></li>
+<li><b>Víc podmínek naráz</b><span>Každá začne platit od jiného indexu. Počkej na poslední z nich, tedy na max{n₁, n₂}. U funkcí vezmi nejmenší δ.</span></li>
+<li><b>Nekonečno</b><span>Vzdálenost od nekonečna měřit nejde. Místo ε dostaneš číslo K a hledáš, odkdy jsou hodnoty nad ním.</span></li></ul></section>
+<div class="chips">${chip('all', 'Vše')}${chip('todo', 'Ještě neumím')}${chip('L', 'Lehčí důkaz')}${chip('T', 'Těžší důkaz')}</div>
+${Object.keys(PROOF_CH).map(ch => [ch, list.filter(p => p.ch === ch)]).filter(([, l]) => l.length).map(([ch, l]) => `<section class="pch"><header><h2 class="h3">${PROOF_CH[ch]}</h2><span class="muted small">${l.filter(p => known[p.id]).length} / ${l.length} umím</span></header><ol class="prows">${l.map(row).join('')}</ol></section>`).join('') || '<p class="muted">Tady už nic nezbývá. Přepni na „Vše“ a projdi si je znovu.</p>'}
+<p class="muted small">Jsou tu věty, které se u zkoušky dokazují. Ostatní najdeš v <button type="button" class="linkbtn" data-go="dukazy">Důkazech krok za krokem</button>.</p>`, 'narrow');
+}
+
+function viewLid(p) {
+  const L = LID[p.id], all = lidList(), i = all.indexOf(p), prev = all[i - 1], next = all[i + 1], isK = !!knownSet()[p.id];
+  if (state.lidFor !== p.id) { if (state.lidTab !== 2) state.lidTab = 0; state.lidFor = p.id; }
+  const cur = state.lidTab || 0;
+  const cards = L.cards.map(([t, f, x]) => `<figure class="ld-card">${t ? `<h2 class="h3">${t}</h2>` : ''}${f()}<figcaption>${x}</figcaption></figure>`).join('');
+  const idea = `<p class="ld-hook"><span class="lbl">Zapamatuj si</span>${L.hook}</p><div class="ld-txt">${L.idea.map(x => `<p>${x}</p>`).join('')}</div><div class="ld-cards n${L.cards.length}">${cards}</div>
+<div class="ctas"><button type="button" class="pill" data-lidtab="1">Ukázat důkaz</button></div>`;
+  const proof = `${ldParts(L, r => `<div class="ld-row2"><h3>${r.q}</h3><div class="ld-in">${ldDl([['Potřebuju', r.p], ['Mám', r.m], ['Proto', r.s], ['Jinak', r.j]])}${ldPap(r.w)}</div></div>`)}
+${L.sim && L.sim.length ? `<section class="ld-sim"><h2 class="h3">Podobné důkazy</h2><ul>${L.sim.map(([id, x]) => { const q = proofById(id); return `<li><button type="button" class="needref" data-go="${LID[id] ? 'lidsky-' : 'dukaz-'}${id}">${q.no} ${q.name}</button><span>${x}</span></li>`; }).join('')}</ul></section>` : ''}
+<div class="ctas"><button type="button" class="pill" data-lidtab="2">Zkusit z hlavy</button></div>`;
+  let n = -1;
+  const test = `<p class="ld-lead">Napiš důkaz na papír podle otázek. Nápověda ti řekne, co potřebuješ a co máš. Krok z toho odvodíš sám.</p>
+${ldParts(L, r => { n++; return `<div class="ld-row2"><h3>${r.q}</h3><div class="ld-btn"><button type="button" class="pill sm ghost" data-lidshow="h" data-n="${n}">Nápověda</button><button type="button" class="pill sm ghost" data-lidshow="w" data-n="${n}">Ukázat</button></div><div class="ld-in"><div data-slot="h" aria-live="polite"></div><div data-slot="w" aria-live="polite"></div></div></div>`; })}
+<div class="ctas"><button type="button" class="known big" data-known="${p.id}" aria-pressed="${isK}">${isK ? '✓ Umím' : 'Umím tuhle větu'}</button></div>`;
+  const nb = (x, nx) => x ? `<button class="pp-nb${nx ? ' nx' : ''}" data-go="lidsky-${x.id}"><span class="pp-dir">${nx ? 'Další ›' : '‹ Předchozí'}</span><span class="pp-no">${x.no}</span><b>${x.name}</b></button>` : '<span></span>';
+  return `<div class="pbar"><div class="in"><button class="more back" data-go="lidsky">‹ Důkazy lidsky</button>
+<span class="pbar-t"><b>${p.no}</b> ${p.name}</span>
+<span class="pbar-nav"><button class="pbar-a" ${prev ? `data-go="lidsky-${prev.id}"` : 'disabled'} aria-label="Předchozí věta">‹</button><span class="muted small">${i + 1} / ${all.length}</span><button class="pbar-a" ${next ? `data-go="lidsky-${next.id}"` : 'disabled'} aria-label="Další věta">›</button></span>
+<button class="known" data-known="${p.id}" aria-pressed="${isK}">${isK ? '✓ Umím' : 'Umím'}</button></div></div>`
+    + band('pp-head', R`<span class="eyebrow">Důkazy lidsky</span><h1 class="h1"><span class="pno">${p.no}</span> ${p.name}</h1>
+<p class="req-line req-${reqOf(p).toLowerCase()}">${REQ_LONG[reqOf(p)]}</p>
+<div class="stmt ld-stmt">${p.stmt.replace(/\\\[([\s\S]*?)\\\]/g, (_, t) => mathBox('stmt-m', t))}</div>`)
+    + band('alt ld-band', R`<div class="seg ld-tabs" role="tablist" aria-label="Části výkladu">${LID_TABS.map(([t, id], k) => `<button type="button" role="tab" id="${id}-t" aria-controls="${id}" data-lidtab="${k}" aria-selected="${k === cur}" aria-pressed="${k === cur}">${k + 1}. ${t}</button>`).join('')}</div>
+<div class="ld-ps">${[idea, proof, test].map((h, k) => `<div class="ld-p${k === cur ? '' : ' off'}" id="${LID_TABS[k][1]}" role="tabpanel" aria-labelledby="${LID_TABS[k][1]}-t">${h}</div>`).join('')}</div>
+<nav class="pp-next" aria-label="Předchozí a další důkaz">${nb(prev)}${nb(next, true)}</nav>
+<p class="muted small">Stejný důkaz se záznamem z přednášky, poznámkami a otázkami zkoušejícího: <button type="button" class="linkbtn" data-ref="${p.id}">${p.no} krok za krokem</button>.</p>`);
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-lidtab]');
+  if (t) {
+    state.lidTab = +t.dataset.lidtab;
+    document.querySelectorAll('.ld-tabs [data-lidtab]').forEach(b => { const on = +b.dataset.lidtab === state.lidTab; b.setAttribute('aria-selected', on); b.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('.ld-p').forEach((x, k) => x.classList.toggle('off', k !== state.lidTab));
+    if (!t.closest('.ld-tabs')) { const bar = document.querySelector('.ld-tabs'); revealEl(bar); bar.querySelector('[aria-selected="true"]').focus({ preventScroll: true }); }
+    return;
+  }
+  const s = e.target.closest('[data-lidshow]');
+  if (s) {
+    const p = lidGo(state.view); if (!p) return;
+    const r = LID[p.id].parts.flatMap(x => x[2])[+s.dataset.n], box = s.closest('.ld-row2').querySelector(`[data-slot="${s.dataset.lidshow}"]`);
+    box.innerHTML = s.dataset.lidshow === 'h' ? ldDl([['Potřebuju', r.p], ['Mám', r.m]]) : ldPap(r.w);
+    s.remove(); typeset(box); return;
+  }
+  const f = e.target.closest('[data-lidf]');
+  if (f) { state.lidF = f.dataset.lidf; const y = scrollY; render(); scrollTo(0, y); }
+});
+
 /* ---------- Tahák, Skutečné písemky, hledání přes celý web, „Co dál“ na úvodu ---------- */
 
 /* ===== Tahák na písemnou zkoušku (literatura je u písemné části povolená) =====
@@ -7927,6 +8872,7 @@ function searchIndex() {
   if (SEARCH_IDX) return SEARCH_IDX;
   const out = [], strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\\\(|\\\)|\\\[|\\\]/g, ' ').replace(/\s+/g, ' ').trim();
   PROOFS.forEach(p => out.push({ k: 'Důkaz', t: `${p.no} ${p.name}`, d: strip(p.plain), go: 'dukaz-' + p.id }));
+  lidList().forEach(p => out.push({ k: 'Důkaz lidsky', t: `${p.no} ${p.name}`, d: LID[p.id].hook, go: 'lidsky-' + p.id }));
   KEYS.forEach(it => out.push({ k: 'Klíčový pojem', t: it.t, d: it.short, go: 'ustni-pojmy-' + it.id }));
   DEFS.forEach(it => out.push({ k: 'Definice', t: it.t, d: it.short, go: 'ustni-definice-' + it.id }));
   THEORY.forEach(th => {
@@ -7936,7 +8882,7 @@ function searchIndex() {
   Object.entries(PLABEL).forEach(([tk, l]) => { const [g, sl] = topicSec(tk); out.push({ k: 'Příklady', t: l, d: `${g.l} · ${sl}`, go: 'priklady-' + tk }); });
   [['pisemky-zk', 'Písemná zkouška', 'cvičné zkouškové písemky'], ['pisemky-p3', '3. zápočtová písemka', 'cvičné písemky'], ['pisemky-p2', '2. zápočtová písemka', 'cvičné písemky'],
    ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'postupy, známé limity, derivace, goniometrické vzorce, PDF k tisku'], ['pisemky-archiv', 'Skutečné písemky z minulosti', 'archivy a jak se liší'],
-   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto'], ['tisk', 'Dokumenty k vytisknutí', 'PDF ke stažení: definice, věty, klíčové pojmy, důkazy, tahák']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
+   ['terminy', 'Termíny a zkouška', 'písemky, zkouškové termíny, známky'], ['ustni', 'Ústní zkouška', 'jak probíhá, body'], ['lidsky', 'Důkazy lidsky', 'proč se každý krok důkazu dělá'], ['ustni-kolo', 'Losovací kolo', 'náhodný pojem, definice nebo věta, celé zadání nanečisto'], ['tisk', 'Dokumenty k vytisknutí', 'PDF ke stažení: definice, věty, klíčové pojmy, důkazy, tahák']].forEach(([go, t, d]) => out.push({ k: 'Stránka', t, d, go }));
   out.forEach(o => { o.ft = fold(o.t); o.fd = fold(o.d); });
   return SEARCH_IDX = out;
 }
@@ -8150,6 +9096,7 @@ const NAV = [
   { id: 'ustni', l: 'Ústní', sub: () => [
     ['ustni', 'Přehled ústní zkoušky', 'Jak zkouška probíhá, body a ukázka otázky'],
     ['dukazy', 'Důkazy', `${PROOF_TOTAL} důkazů krok za krokem · umíš ${knownCount()} z ${PROOF_TOTAL}`],
+    ['lidsky', 'Důkazy lidsky', `Proč se každý krok dělá · ${lidList().length} důkazů ke zkoušce`],
     ['ustni-pojmy', 'Klíčové pojmy', `14 pojmů, bez nich je F · umíš ${kdCount('pojmy')} z ${KEYS.length}`],
     ['ustni-definice', 'Definice', `45 definic s příklady · umíš ${kdCount('definice')} z ${DEFS.length}`],
     ['ustni-kolo', 'Losovací kolo', 'Náhodný pojem, definice nebo věta a celé zadání nanečisto']] },
@@ -8179,7 +9126,7 @@ const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('cs-CZ', { wee
 const fmtY = iso => new Date(iso + 'T00:00:00').toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' });
 function dayWord(n) { return n === 1 ? 'den' : (n >= 2 && n <= 4) ? 'dny' : 'dní'; }
 
-const navCur = v => TEST_RE.test(v) || v === 'nahodna' ? 'pisemky' : (PROOF_RE.test(v) || v === 'dukazy') ? 'ustni' : v.split('-')[0];
+const navCur = v => TEST_RE.test(v) || v === 'nahodna' ? 'pisemky' : (PROOF_RE.test(v) || v === 'dukazy' || v === 'lidsky' || LID_RE.test(v)) ? 'ustni' : v.split('-')[0];
 const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 function navMenuHTML(n, v) {
   if (n.sub) return `<div class="dd-list">${n.sub().map(([go, t, d]) => { const tk = v.match(TEST_RE), tkind = tk && ({ h2: 'p2', h3: 'p3' }[tk[1]] || tk[1]);
@@ -8212,7 +9159,7 @@ function viewTitle(v) {
   if (v === 'ustni-kolo') return 'Losovací kolo';
   if (v === 'tisk') return 'Dokumenty k vytisknutí';
   if (v.startsWith('priklady')) return 'Příklady · ' + (PLABEL[v.split('-')[1] || state.topic] || '');
-  if (v === 'dukazy') return 'Důkazy';
+  if (v === 'dukazy') return 'Důkazy'; if (v === 'lidsky') return 'Důkazy lidsky'; const lv = lidGo(v); if (lv) return `${lv.no} ${lv.name} · Důkazy lidsky`;
   const pk = v.match(/^pisemky-(p2|p3|zk)$/); if (pk) return 'Písemky · ' + TESTDEF[pk[1]].title;
   if (v === 'pisemky-tahak') return 'Tahák na písemnou zkoušku'; if (v === 'pisemky-archiv') return 'Skutečné písemky';
   const n = NAV.find(x => x.id === navCur(v)); return n ? n.l : null;
@@ -8573,6 +9520,8 @@ function render() {
   else if (v === 'pisemky' || /^pisemky-(p2|p3|zk)$/.test(v)) html = viewTests();
   else if (v === 'dukazy') html = viewProofs();
   else if (PROOF_RE.test(v) && proofById(v.match(PROOF_RE)[1])) html = viewProof(proofById(v.match(PROOF_RE)[1]));
+  else if (v === 'lidsky') html = viewLidList();
+  else if (lidGo(v)) html = viewLid(lidGo(v));
   else if (v === 'ustni') html = viewOral();
   else if (v === 'ustni-kolo') html = viewKolo();
   else if (v === 'tisk') html = viewTisk();
@@ -8597,7 +9546,7 @@ function typeset(el) {
   return Promise.resolve();
 }
 /* posuvník jen tam, kde se obsah opravdu nevejde (desítky trvalých posuvných oblastí zpomalovaly scrollování) */
-const OVX_SEL = 'mjx-container[display="true"], .task, details > div, .stmt, .goal, .tl-m, .thm, .proof ol li, .kp-ex > div, .kp-neg, .kp-say';
+const OVX_SEL = 'mjx-container[display="true"], .task, details > div, .stmt, .goal, .tl-m, .thm, .proof ol li, .kp-ex > div, .kp-neg, .kp-say, .ld-pap p';
 function markOverflow(root = $view) {
   if (!root) return;
   const els = [...root.querySelectorAll(OVX_SEL)];
