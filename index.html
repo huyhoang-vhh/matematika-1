@@ -5299,7 +5299,7 @@ const EVENTS = [
 const LINKS = [
   ['Tomáš Bárta – stránka předmětu (přednášky, písemky, zkouška)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1.html'],
   ['Josef Hlahulek – cvičení, animace, tahák', 'https://josefhlahulek.github.io/cviceni.html'],
-  ['Josef Hlahulek – věty z přednášky s interaktivními animacemi (hodí se k ústní)', 'https://josefhlahulek.github.io/vety.html'],
+  ['Josef Hlahulek – definice a věty z přednášky s interaktivními animacemi (hodí se k ústní)', 'https://josefhlahulek.github.io/vety.html'],
   ['Požadavky k ústní zkoušce (oficiální seznam)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html'],
   ['Podmínky zkoušky a hodnocení', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_podminkyZK.html'],
   ['Vzorová zkoušková písemka s řešením a bodováním (Bárta)', 'https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/zk_0.pdf'],
@@ -6692,7 +6692,7 @@ const VID = {
   v26: [{ l: '2011', s: '41:30', e: '45:00', n: 'znění, první část' }, { l: '2011', s: '51:15', e: '56:15', n: 'znění, dokončení' }],
   v27: [{ l: '2011', s: '5:30', e: '13:30', n: 'obrázek a použití na příkladu, důkaz na záznamu není' }],
   v28: [{ l: '2011', s: '14:45', e: '41:30' }], 'heine-sp': [{ l: '2011', s: '47:00', e: '50:30', n: 'jen znění' }],
-  v29: [{ l: '2011', s: '56:15', e: '80:15' }], v30: [{ l: '2011', s: '80:15', e: '84:00' }],
+  v29: [{ l: '2011', s: '56:15', e: '80:15' }], v30: [{ l: '2011', s: '78:25', e: '83:30' }],
   v31: [{ l: '2311', s: '2:15', e: '41:15' }], d32: [{ l: '2311', s: '43:15', e: '45:15' }], v33: [{ l: '2311', s: '45:15', e: '65:50' }],
   v34: [{ l: '2311', s: '74:15', e: '98:15' }, { l: '2711', s: '2:00', e: '30:15', n: 'pokračování: další vlastnosti a spojitost' }],
   v35: [{ l: '2711', s: '75:45', e: '77:45', n: 'znění' }, { l: '2711', s: '81:45', e: '88:30', n: 'vlastnosti sinu a kosinu' }],
@@ -9625,7 +9625,7 @@ ${written ? '<div class="ctas"><button class="more" data-go="pisemky">Všechny v
 
 /* ---------- Termíny ---------- */
 function viewTerms() {
-  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 26. 12. 2026.</p>`, 'center')
+  return band('', R`<span class="eyebrow">Organizace</span><h1 class="h1">Termíny a zkouška</h1><p class="sub">Podle stránky přednášejícího, zkontrolováno 27. 12. 2026.</p>`, 'center')
   + band('alt', R`
 <div class="tbl"><table><thead><tr><th>Datum</th><th>Co</th><th>Poznámka</th></tr></thead><tbody>
 ${EVENTS.map(e => { const dn = daysTo(e.d); return `<tr class="${dn < 0 ? 'past' : ''}"><td style="white-space:nowrap">${fmtY(e.d)}<br>${dn < 0 ? '<span class="badge ok">proběhlo</span>' : dn <= 7 ? `<span class="badge soon">${dn === 0 ? 'dnes' : `za ${dn} ${dayWord(dn)}`}</span>` : ''}</td><td>${e.key ? '<b>' + e.what + '</b>' : e.what}</td><td>${e.note}</td></tr>`; }).join('')}
