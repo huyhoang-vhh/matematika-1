@@ -6720,7 +6720,7 @@ function vidSec(p) {
 }
 
 /* generuje pdf-src/vyrobit-pdf.sh, needitovat ručně */
-const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 83 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 9 }, tahak: { f: 'matematika-1-tahak.pdf', n: 5 } };
+const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 83 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 9 }, tahak: { f: 'matematika-1-tahak.pdf', n: 5 }, myslenky: { f: 'matematika-1-dukazy-podle-prednasek.pdf', n: 54 } };
 
 /* ---------- PDF ke stažení ---------- */
 /* Soubory vyrábí pdf-src/vyrobit-pdf.sh do pdf/. Na běžném webu je to obyčejný odkaz ke stažení,
@@ -6758,7 +6758,7 @@ function viewTisk() {
 <ul class="tisk-l">${pdf('seznam', 'Definice · jen znění', `Všech ${DEFS.length} definic z požadavků pod sebou.`)}${pdf('vety', 'Věty · jen znění', `Všech ${nV} vět z požadavků, tučně název a pod ním v rámečku znění jako souvislá věta. Na první straně přehled k odškrtání.`)}</ul></section>
 <section class="tisk-g"><h2 class="h3">S vysvětlením</h2>
 <p class="muted">Delší dokumenty na učení: znění, vysvětlení vlastními slovy, příklady a obrázky.</p>
-<ul class="tisk-l">${pdf('pojmy', 'Klíčové pojmy', `${KEYS.length} pojmů k otázce 1. Kdo je neumí, končí s F.`)}${pdf('definice', 'Definice', `${DEFS.length} definic s příkladem a protipříkladem.`)}${pdf('dukazy', 'Důkazy', `${nV} vět: znění, hlavní myšlenka a u ${PROOFS.filter(p => reqOf(p) !== 'X' && !p.nop).length} z nich důkaz krok za krokem.`)}</ul></section>
+<ul class="tisk-l">${pdf('pojmy', 'Klíčové pojmy', `${KEYS.length} pojmů k otázce 1. Kdo je neumí, končí s F.`)}${pdf('definice', 'Definice', `${DEFS.length} definic s příkladem a protipříkladem.`)}${pdf('dukazy', 'Důkazy', `${nV} vět: znění, hlavní myšlenka a u ${PROOFS.filter(p => reqOf(p) !== 'X' && !p.nop).length} z nich důkaz krok za krokem.`)}${pdf('myslenky', 'Důkazy podle přednášek', `Všech ${REQ.L.length + REQ.T.length} důkazů, které se zkouší, s postupem podle nahrávek. Vlevo proč se krok dělá, vpravo co napsat na papír.`)}</ul></section>
 <section class="tisk-g"><h2 class="h3">Písemná zkouška</h2>
 <p class="muted">Černobíle, jeden příklad zkoušky na jedné straně. U písemné části ho smíš mít s sebou.</p>
 <ul class="tisk-l">${pdf('tahak', 'Tahák na písemnou zkoušku', 'Postupy ke všem čtyřem příkladům, známé limity, derivace a goniometrické vzorce.')}</ul></section>`, 'narrow');
@@ -6905,7 +6905,7 @@ function viewProofs() {
 <p class="sub">Všech ${PROOFS.length} vět a příkladů z přednášky, ${PROOF_TOTAL} z nich s důkazem. Každý má stejnou stavbu.</p>
 <div class="progress" style="max-width:520px;width:100%"><div class="meter"><i style="width:${100 * kc / PROOF_TOTAL}%"></i></div><span class="muted small">Umíš ${kc} z ${PROOF_TOTAL} důkazů</span></div>
 <div class="ctas"><button class="pill" data-act="randproof">Zkoušej mě z náhodné věty</button><button class="pill ghost" data-go="ustni-kolo" data-kolopre="L">Losovací kolo</button>${lp ? `<button class="pill ghost" data-ref="${lp.id}">Pokračovat: ${/\d/.test(lp.no) ? lp.no : lp.name}</button>` : ''}</div>
-<div class="ctas pdf-row">${pdfBtn('dukazy', 'Stáhnout důkazy', 'pill sm ghost')}${pdfBtn('vety', 'Jen znění vět na tisk', 'pill sm ghost')}</div>`, 'center')
+<div class="ctas pdf-row">${pdfBtn('dukazy', 'Stáhnout důkazy', 'pill sm ghost')}${pdfBtn('myslenky', 'Důkazy podle přednášek', 'pill sm ghost')}${pdfBtn('vety', 'Jen znění vět na tisk', 'pill sm ghost')}</div>`, 'center')
     + band('alt', R`
 <ol class="plearn" aria-label="Jak se učit důkaz">
  <li><b>Znění</b><span>Co přesně věta tvrdí a za jakých předpokladů.</span></li>
