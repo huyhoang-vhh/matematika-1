@@ -359,6 +359,17 @@ ul.pit { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; 
 details.qa { border-top: 1px solid var(--line); padding: 10px 0 2px; }
 details.qa summary { color: var(--ink); font-weight: 500; font-size: 16px; }
 details.qa p { padding: 6px 0 4px; color: var(--ink-2); font-size: 16px; }
+.qa-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 0 0 10px; font-size: 15px; }
+.qa-l details.qa { padding: 12px 0; }
+.qa-l details.qa summary { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 12px; line-height: 1.5; }
+.qa-l details.qa summary::after { content: "›"; margin: 0; align-self: start; justify-self: center; color: var(--ink-2); }
+.qa-l .qa-q { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 12px; }
+.qa-l .qa-q small { color: var(--ink-2); font-size: 14px; font-weight: 400; line-height: 1.72; }
+.qa-l details.qa p { padding: 8px 0 2px; margin: 0; color: var(--ink); line-height: 1.6; }
+.qa-top .more::after { content: none; }
+@media (min-width: 735px) { .qa-l details.qa p { padding: 8px 28px 2px 116px; } }
+@media (max-width: 734px) { .qa-l .qa-q { grid-template-columns: minmax(0, 1fr); } .qa-l .qa-q small { line-height: 1.4; } }
+.ld-qa { display: flex; flex-direction: column; gap: 10px; }
 .pv-end { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; }
 .howto { background: var(--tile); border-radius: var(--r-card); padding: 16px 20px; font-size: 15px; line-height: 1.6; }
 .filters { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; }
@@ -1309,7 +1320,7 @@ a.tag, a.qlink.tag { display: inline-flex; align-items: center; min-height: 24px
 html { accent-color: var(--blue); caret-color: var(--blue); scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent; }
 a { text-underline-offset: .18em; }
 .stat b, .hp-when, .hp-stat b, .meter + *, .badge, time, .tl-n, .cd, .num { font-variant-numeric: tabular-nums; }
-summary:not(.pf-open)::after { margin-left: .3em; }
+summary:not(.pf-open)::after { margin-left: .3em; } .qa-l summary:not(.pf-open)::after { margin-left: 0; }
 /* mobil: u písemky a důkazu drží nahoře jen jejich lišta, hlavička webu odjede (porota 2026-11-26) */
 @media (max-width: 734px) {
   body:has(.testbar) .gnav, body:has(.pbar) .gnav { position: relative; }
@@ -10979,6 +10990,509 @@ PROOFS.push(
   pit: ['V −∞ platí totéž s limitami pro x → −∞.', 'Při průběhu funkce: nejdřív k = lim f(x)/x, pak q = lim (f(x) − kx). Obě musí být konečné.'] }
 );
 
+/* ---------- Otázky zkoušejícího ke každé větě z požadavků ----------
+   OTZ[id] = [[druh, otázka, odpověď], …]; druh: d pojem, m význam, p předpoklad, k krok důkazu, z zdůvodnění (věty bez důkazu), c co když, u použití.
+   Na konci se z OTZ naplní p.ask = [[otázka, odpověď, druh], …] seřazené podle druhu (bere to web i PDF).
+   Nový důkaz v požadavcích = doplnit sem aspoň 4 otázky, jinak selfTest() hlásí chybu. */
+const OTZ_DRUH = { d: 'Pojem', m: 'Význam', p: 'Předpoklad', k: 'Krok důkazu', z: 'Zdůvodnění', c: 'Co když', u: 'Použití' };
+const OTZ = {
+t1: [
+  ['d', 'Co přesně znamená, že x leží ve sjednocení a že leží v průniku?', R`Ve sjednocení \(\bigcup A_\alpha\): existuje aspoň jedno \(\alpha\in I\) s \(x\in A_\alpha\). V průniku \(\bigcap A_\alpha\): platí \(x\in A_\alpha\) pro každé \(\alpha\in I\).`],
+  ['p', 'Kde se použil předpoklad I ≠ ∅?', R`Při přesunu „\(x\in B\)“ pod kvantifikátor \(\forall\alpha\). Pro \(I=\emptyset\) je výrok „pro každé \(\alpha\) …“ pravdivý vždycky, takže by podmínka \(x\in B\) zmizela a vpravo by leželo i \(x\) mimo \(B\).`],
+  ['k', 'Jak se dokazuje, že se dvě množiny rovnají?', R`Buď dvěma inkluzemi \(\subset\) a \(\supset\), nebo řetězcem ekvivalencí pro libovolné \(x\). Tady je každý krok ekvivalence, takže čtení zleva doprava dá \(\subset\) a zprava doleva \(\supset\).`],
+  ['k', 'Proč se ze sjednocení stane průnik?', R`„Není v žádné \(A_\alpha\)“ je negace výroku „existuje \(\alpha\) s \(x\in A_\alpha\)“. Negace \(\exists\) je \(\forall\) s negací uvnitř, a „pro každé \(\alpha\)“ je definice průniku. U druhé rovnosti obráceně: negace \(\forall\) je \(\exists\), tedy sjednocení.`],
+  ['c', R`Platilo by \(B\setminus\bigcup A_\alpha=\bigcup(B\setminus A_\alpha)\)?`, R`Ne. Pro \(B=\{1,2\}\), \(A_1=\{1\}\), \(A_2=\{2\}\) je vlevo \(\emptyset\), ale vpravo \(\{2\}\cup\{1\}=\{1,2\}\).`],
+  ['c', 'Vadí, když je množin nekonečně mnoho, nebo když neleží v B?', R`Nevadí ani jedno. Důkaz pracuje jen s kvantifikátory, takže na počtu indexů nezáleží, a vztah \(A_\alpha\subset B\) jsme nikde nepoužili.`]
+],
+t3: [
+  ['d', 'Definujte supremum.', R`\(G=\sup M\), když (i) \(x\le G\) pro každé \(x\in M\) a (ii) pro každé \(G'\lt G\) existuje \(x\in M\) s \(x>G'\). Tedy \(G\) je horní závora a nic menšího už horní závora není.`],
+  ['p', 'Proč musí být M neprázdná a shora omezená?', R`Pro \(M=\emptyset\) je horní závorou každé reálné číslo, takže nejmenší neexistuje. Shora neomezená \(M\) nemá horní závoru žádnou.`],
+  ['k', 'Proč přecházíte k množině −M?', R`Protože axiom mluví o infimu, ne o supremu. Překlopením se z horní závory stane dolní, na \(-M\) použiju axiom a infimum překlopím zpátky.`],
+  ['k', R`Proč je \(-M\) zdola omezená?`, R`Je-li \(a\) horní závora \(M\), platí \(x\le a\) pro všechna \(x\in M\). Vynásobením \(-1\) je \(-x\ge-a\), takže \(-a\) je dolní závora \(-M\).`],
+  ['k', 'Nestačí k jednoznačnosti říct, že supremum je nejmenší horní závora?', R`Je to správná myšlenka, ale musím ukázat proč. Kdyby byla dvě suprema \(A\lt B\), podle (ii) pro \(B\) existuje \(x\in M\) s \(x>A\). Pak \(A\) není horní závora, a to je spor s (i) pro \(A\).`],
+  ['c', 'Musí supremum ležet v M?', R`Nemusí: \(\sup(0,1)=1\), ale \(1\notin(0,1)\). Když v \(M\) leží, je to zároveň maximum.`],
+  ['c', 'Platila by věta v racionálních číslech?', R`Ne. Množina \(\{x\in\mathbb Q;\ x^2\lt2\}\) je neprázdná a shora omezená, ale v \(\mathbb Q\) supremum nemá, protože \(\sqrt2\notin\mathbb Q\). Důkaz stojí na axiomu infima, a ten v \(\mathbb Q\) neplatí.`],
+  ['u', 'Kde se existence suprema používá dál?', R`Například v limitě monotónní posloupnosti (Věta 18), v Bolzanově větě (\(\xi=\sup M\)) a v existenci \(n\)-té odmocniny.`]
+],
+l4: [
+  ['d', 'Které množiny počítáte mezi intervaly?', R`\((a,b)\), \(\langle a,b\rangle\), \(\langle a,b)\), \((a,b\rangle\), neomezené intervaly včetně \(\mathbb R\) a podle konvence i prázdnou a jednoprvkovou množinu.`],
+  ['k', R`Proč z \((a,b)\subset M\subset\langle a,b\rangle\) plyne, že \(M\) je interval?`, R`\(M\) se od \((a,b)\) může lišit jen v krajních bodech. Zbývají tak čtyři možnosti, jestli \(a\) a \(b\) do \(M\) patří, nebo ne, a každá z nich je interval.`],
+  ['k', R`Kde se vzal prvek \(x_1\in M\) menší než \(x\)?`, R`\(x>a=\inf M\), takže \(x\) není dolní závora \(M\), a proto v \(M\) existuje něco menšího. Pro \(a=-\infty\) je \(M\) zdola neomezená, takže \(x\) taky není dolní závora.`],
+  ['p', 'Kde se použil předpoklad lemmatu?', R`Až na konci: mám \(x_1\lt x\lt x_2\) a \(x_1,x_2\in M\). Předpoklad říká, že pak v \(M\) leží i \(x\).`],
+  ['p', 'Kde se využila úplnost ℝ?', R`V existenci infima a suprema. V \(\mathbb Q\) lemma neplatí: \(\{x\in\mathbb Q;\ x^2\lt2\}\) podmínku splňuje, ale krajní body v \(\mathbb Q\) nemá.`],
+  ['c', 'Platí i opačná implikace?', R`Ano. Je-li \(M\) interval s krajními body \(a,b\) a \(x\lt z\lt y\), kde \(x,y\in M\), je \(a\le x\lt z\lt y\le b\), tedy \(z\in(a,b)\subset M\).`],
+  ['c', 'Ukažte množinu, která podmínku nesplňuje.', R`\(M=\langle0,1\rangle\cup\langle2,3\rangle\). Pro \(x=1\), \(y=2\) a \(z=\tfrac32\) je \(x\lt z\lt y\), ale \(z\notin M\).`],
+  ['u', 'K čemu lemma potřebujete?', R`K důkazu Věty 30: místo definice intervalu stačí o \(f(J)\) ověřit, že s každými dvěma hodnotami obsahuje i všechno mezi nimi.`]
+],
+v6: [
+  ['d', 'Co říká Archimédova vlastnost jinými slovy?', R`Množina \(\mathbb N\) není shora omezená: žádné reálné číslo není větší nebo rovno všem přirozeným.`],
+  ['d', 'Co je celá část čísla? Kolik je [−2,3]?', R`\([x]\) je jediné celé číslo \(k\) s \(k\le x\lt k+1\). Takže \([-2{,}3]=-3\), protože \(-3\le-2{,}3\lt-2\).`],
+  ['k', 'Proč berete případ x < 1 zvlášť?', R`Pro něj nemusí být \([x]+1\) přirozené číslo. Třeba pro \(x=-3{,}5\) vyjde \([x]+1=-3\). Tam ale stačí \(n=1\).`],
+  ['k', R`Proč je pro \(x\ge1\) číslo \([x]+1\) přirozené a větší než \(x\)?`, R`Číslo 1 je celé a \(1\le x\), takže \([x]\ge1\) a \([x]+1\) je přirozené. Nerovnost \(x\lt[x]+1\) je přímo v definici celé části.`],
+  ['k', 'Není to důkaz kruhem? Nepoužívá existence celé části Archimédovu vlastnost?', R`Záleží na pořadí. Tady se existence celé části dokazuje z axiomu infima a ze suprema, bez Archiméda, takže kruh nevzniká. Kdo celou část dokazuje pomocí Archiméda, musí Archiméda dokázat jinak.`],
+  ['k', 'Umíte to dokázat i bez celé části?', R`Sporem: kdyby \(\mathbb N\) byla shora omezená, měla by supremum \(G\). Číslo \(G-1\) není horní závora, takže existuje \(n\in\mathbb N\) s \(n>G-1\). Pak \(n+1\in\mathbb N\) a \(n+1>G\), spor.`],
+  ['u', 'Kde větu použijete?', R`U \(\lim\frac1n=0\): k \(\varepsilon\) potřebuju \(n_0>\frac1\varepsilon\). A v hustotě \(\mathbb Q\): potřebuju \(n>\frac1{b-a}\).`]
+],
+v7: [
+  ['p', 'Proč se předpokládá x ≥ 0 a hledá se jen y ≥ 0?', R`Pro sudé \(n\) je \(y^n\ge0\), takže pro \(x\lt0\) řešení není. Bez podmínky \(y\ge0\) by neplatila jednoznačnost: \(y^2=4\) má řešení \(2\) i \(-2\).`],
+  ['k', R`Proč má množina \(M=\{z\ge0;\ z^n\le x\}\) supremum?`, R`Je neprázdná, protože \(0\in M\), a shora omezená číslem \(\max\{1,x\}\): pro \(z>\max\{1,x\}\) je \(z^n\ge z>x\), takže \(z\notin M\).`],
+  ['k', R`Odkud je odhad \(v^n-u^n\le(v-u)\,n\,v^{n-1}\)?`, R`Rozdíl \(v^n-u^n\) je součin \(v-u\) a součtu \(v^{n-1}+v^{n-2}u+\dots+u^{n-1}\). Ten má \(n\) sčítanců a každý je nejvýš \(v^{n-1}\), protože \(0\le u\lt v\).`],
+  ['k', R`Jak konkrétně zvolíte \(h\) v případě \(y^n\lt x\)? Proč chcete \(h\lt1\)?`, R`\(0\lt h\lt\min\Big\{1,\ \frac{x-y^n}{n(y+1)^{n-1}}\Big\}\). Podmínka \(h\lt1\) dovolí nahradit \((y+h)^{n-1}\) pevným číslem \((y+1)^{n-1}\), které na \(h\) nezávisí.`],
+  ['k', R`V čem je spor v případě \(y^n>x\)?`, R`Najdu \(h>0\) s \((y-h)^n>x\). Každé \(z\in M\) má \(z^n\le x\lt(y-h)^n\), takže \(z\lt y-h\). Číslo \(y-h\) je tedy horní závora menší než \(y=\sup M\).`],
+  ['k', 'Jak dokážete jednoznačnost?', R`Pro \(0\le y_1\lt y_2\) je \(y_1^n\lt y_2^n\). Dvě různá nezáporná čísla proto nemohou mít stejnou \(n\)-tou mocninu.`],
+  ['k', 'Dá se existence dokázat i jinak?', R`Ano, přes inverzní funkci. Funkce \(t\mapsto t^n\) je na \(\langle0,+\infty)\) spojitá, rostoucí, v nule má hodnotu 0 a není shora omezená, takže její obraz je \(\langle0,+\infty)\) (Věta 30). Podle Věty 33 má inverzní funkci a \(y\) je její hodnota v \(x\).`],
+  ['c', 'Platila by věta v ℚ?', R`Ne. Pro \(x=2\), \(n=2\) žádné racionální \(y\) neexistuje. Důkaz v \(\mathbb Q\) selže hned na začátku: \(M\) tam nemusí mít supremum.`],
+  ['c', R`Čemu se rovná \(\sqrt{x^2}\) pro libovolné \(x\in\mathbb R\)?`, R`\(|x|\), ne \(x\). Odmocnina je podle věty nezáporné číslo, jehož druhá mocnina je \(x^2\), a to je \(|x|\).`]
+],
+v8: [
+  ['d', 'Co znamená, že je ℚ hustá v ℝ?', R`V každém intervalu \((a,b)\), \(a\lt b\), leží aspoň jedno racionální číslo. Jinak řečeno: každé reálné číslo jde racionálními přiblížit s libovolnou přesností.`],
+  ['k', R`Proč volíte \(n>\frac1{b-a}\)?`, R`Zlomky se jmenovatelem \(n\) jsou na ose po krocích \(\frac1n\). Když je krok kratší než délka intervalu, nemůžou ho celý přeskočit.`],
+  ['k', R`Proč čitatel \([na]+1\), a ne \([na]\)?`, R`\([na]\le na\), takže \(\frac{[na]}n\le a\), a to ještě v \((a,b)\) není. Číslo \([na]+1\) je první celé číslo větší než \(na\).`],
+  ['k', 'Kde všude používáte Archimédovu vlastnost?', R`Dvakrát: pro \(n>\frac1{b-a}\) u racionálního čísla a pro \(l>\frac{\sqrt2}{b-r}\) u iracionálního.`],
+  ['k', R`Proč je \(s=r+\frac{\sqrt2}l\) iracionální?`, R`Kdyby \(s\in\mathbb Q\), bylo by i \(\sqrt2=l(s-r)\) racionální, protože rozdíl a součin racionálních čísel je racionální. To je spor.`],
+  ['k', 'Umíte iracionální číslo najít i jinak?', R`První část použiju na interval \((a-\sqrt2,\ b-\sqrt2)\). Najdu v něm \(r\in\mathbb Q\) a vezmu \(s=r+\sqrt2\in(a,b)\).`],
+  ['c', 'Kolik racionálních čísel v (a, b) leží?', R`Nekonečně mnoho. Najdu \(r_1\in(a,b)\), potom \(r_2\in(a,r_1)\), \(r_3\in(a,r_2)\) a tak dál, pokaždé podle stejné věty.`],
+  ['c', 'Je součet nebo součin dvou iracionálních čísel iracionální?', R`Nemusí být: \(\sqrt2+(-\sqrt2)=0\) a \(\sqrt2\cdot\sqrt2=2\).`]
+],
+v9: [
+  ['d', R`Napište definici \(\lim a_n=A\) pro \(A\in\mathbb R\) a pro \(A=+\infty\).`, R`Pro \(A\in\mathbb R\): \(\forall\varepsilon>0\ \exists n_0\ \forall n\ge n_0:\ |a_n-A|\lt\varepsilon\). Pro \(+\infty\): \(\forall L\in\mathbb R\ \exists n_0\ \forall n\ge n_0:\ a_n>L\).`],
+  ['k', R`Proč volíte \(\varepsilon=\frac{B-A}2\)? Šla by i jiná volba?`, R`Aby se pásy kolem \(A\) a \(B\) nepřekrývaly. Funguje každé kladné \(\varepsilon\le\frac{B-A}2\), tohle je největší možné.`],
+  ['k', R`Proč berete \(\max\{n_1,n_2\}\)?`, R`Odhad pro \(A\) platí až od \(n_1\), odhad pro \(B\) až od \(n_2\). Od většího z nich platí oba zároveň, a teprve pak vznikne spor.`],
+  ['k', 'Proč smíte předpokládat A < B?', R`Limity jsou dvě a různé, takže jedna je menší. Jen je pojmenuju tak, aby menší bylo \(A\). Na důkazu se tím nic nemění.`],
+  ['k', R`Proč pro \(B=+\infty\) nejde stejné \(\varepsilon\)?`, R`Výraz \(\frac{B-A}2\) by byl nekonečný. Místo pásu kolem \(B\) vezmu mez \(A+1\): od jistého indexu má být \(a_n\lt A+1\) i \(a_n>A+1\), a to je spor.`],
+  ['c', 'Říká věta, že každá posloupnost limitu má?', R`Ne, jen že nemůže mít dvě. Například \((-1)^n\) nemá žádnou.`],
+  ['u', 'K čemu jednoznačnost potřebujete?', R`Teprve díky ní má smysl psát \(\lim a_n=A\) s rovnítkem. Použije se i v důkazu Věty 31: tatáž posloupnost jde k \(f(x)\) i k \(S\), takže \(f(x)=S\).`]
+],
+v10: [
+  ['d', 'Kdy je posloupnost omezená a kdy konvergentní?', R`Omezená: existuje \(K\) tak, že \(|a_n|\le K\) pro všechna \(n\). Konvergentní: má vlastní limitu, tedy limitu v \(\mathbb R\).`],
+  ['k', R`Proč zrovna \(\varepsilon=1\)?`, R`Definice platí pro každé \(\varepsilon>0\), takže si můžu vybrat. Jakékoli jiné pevné číslo by fungovalo stejně, jen by vyšla jiná mez.`],
+  ['k', R`Proč existuje maximum z \(a_1,\dots,a_{n_0-1}\)?`, R`Je to konečně mnoho čísel a konečná neprázdná množina maximum vždy má. U nekonečně mnoha členů by to pravda být nemusela, proto je potřeba nejdřív odříznout konec posloupnosti.`],
+  ['k', 'Jaká je tedy výsledná mez pro všechny členy?', R`Shora \(\max\{a_1,\dots,a_{n_0-1},\,A+1\}\), zdola \(\min\{a_1,\dots,a_{n_0-1},\,A-1\}\), kde \(A\) je limita.`],
+  ['c', 'Platí věta obráceně?', R`Ne: \((-1)^n\) je omezená a limitu nemá. Když ale k omezenosti přidám monotonii, konverguje (Věta 18).`],
+  ['c', R`Co když je \(\lim a_n=+\infty\)?`, R`Pak posloupnost shora omezená není, protože přeroste každou mez. Zdola omezená je: od jistého indexu je \(a_n>0\) a před ním je jen konečně mnoho členů.`],
+  ['u', 'Kde se věta používá?', R`V důkazu limity součinu (Věta 12), kde nahradí \(|b_n|\) pevným číslem \(M\). A taky obměnou: neomezená posloupnost vlastní limitu mít nemůže.`]
+],
+v11: [
+  ['d', 'Co je vybraná posloupnost?', R`Posloupnost \(b_k=a_{n_k}\), kde \(n_1\lt n_2\lt n_3\lt\dots\) je rostoucí posloupnost přirozených čísel. Vyberu nekonečně mnoho členů a zachovám pořadí.`],
+  ['k', R`Proč platí \(n_k\ge k\)?`, R`Indukcí: \(n_1\ge1\), a z \(n_k\ge k\) plyne \(n_{k+1}>n_k\ge k\). Indexy jsou celá čísla, takže \(n_{k+1}\ge k+1\).`],
+  ['k', R`Jaký index vezmete v definici limity pro \(b_k\)?`, R`Stejné \(n_0\) jako pro \(a_n\). Pro \(k\ge n_0\) je \(n_k\ge k\ge n_0\), takže pro \(a_{n_k}\) odhad platí.`],
+  ['p', R`Proč musí být indexy \(n_k\) rostoucí?`, R`Aby šly do nekonečna. Kdyby šlo brát pořád \(n_k=1\), byla by „vybraná“ posloupnost konstantně \(a_1\) a k limitě by jít nemusela.`],
+  ['c', 'Když má vybraná posloupnost limitu, má ji i původní?', R`Nemusí: z \((-1)^n\) vyberu sudé členy a dostanu konstantní 1, ale původní posloupnost limitu nemá.`],
+  ['c', R`Co když mají sudé i liché členy stejnou limitu \(A\)?`, R`Pak \(a_n\to A\). K \(\varepsilon\) platí odhad pro sudé členy od nějakého indexu a pro liché taky, takže od většího z nich platí pro všechny.`],
+  ['u', 'Jak pomocí věty ukážete, že limita neexistuje?', R`Najdu dvě vybrané posloupnosti s různými limitami. Kdyby limita existovala, musely by obě mít tu samou. Například u \((-1)^n\) jdou sudé členy k 1 a liché k \(-1\).`]
+],
+v12: [
+  ['k', R`Proč berete \(\frac\varepsilon2\)? Co kdybyste použili \(\varepsilon\)?`, R`Aby součet dvou chyb vyšel přesně pod \(\varepsilon\). S \(\varepsilon\) by vyšlo \(2\varepsilon\), a to stačí taky, protože 2 je pevné číslo a \(\varepsilon\) je libovolné.`],
+  ['k', R`Proč v součinu přičítáte a odečítáte \(Ab_n\)?`, R`O rozdílu \(a_nb_n-AB\) nic nevím. Po vložení se rozpadne na \((a_n-A)b_n+A(b_n-B)\) a v obou členech je rozdíl, který umím udělat malý.`],
+  ['k', R`Kde v součinu potřebujete omezenost \(b_n\)?`, R`Ve členu \(|a_n-A|\,|b_n|\). Podle Věty 10 je \(|b_n|\le M\), takže je menší než \(M\varepsilon\). Kdyby \(|b_n|\) mohlo růst, malý rozdíl krát velké číslo malý být nemusí.`],
+  ['p', R`Proč u podílu potřebujete \(B\ne0\)?`, R`Jednak aby měl výraz \(\frac AB\) smysl, jednak aby se \(b_n\) drželo dál od nuly. Pro \(\varepsilon=\frac{|B|}2>0\) vyjde od jistého indexu \(|b_n|>\frac{|B|}2\), takže \(\frac1{|b_n|}\) neroste nad \(\frac2{|B|}\).`],
+  ['k', R`Odkud plyne \(|b_n|>\frac{|B|}2\)?`, R`Z trojúhelníkové nerovnosti: \(|B|\le|b_n|+|B-b_n|\), tedy \(|b_n|\ge|B|-|b_n-B|>|B|-\frac{|B|}2=\frac{|B|}2\).`],
+  ['k', R`Proč u podílu stačí dokázat \(\frac1{b_n}\to\frac1B\)?`, R`Podíl je součin \(a_n\cdot\frac1{b_n}\) a limitu součinu už mám z bodu (ii).`],
+  ['c', R`Když má limitu \(a_n+b_n\), mají ji i \(a_n\) a \(b_n\)?`, R`Nemusí: \(a_n=(-1)^n\), \(b_n=-(-1)^n\). Součet je pořád 0, ale žádná z posloupností limitu nemá.`],
+  ['c', R`Co když \(a_n\) konverguje a \(b_n\) limitu nemá?`, R`Pak limitu nemá ani \(a_n+b_n\). Kdyby ji součet měl, měla by ji i \(b_n=(a_n+b_n)-a_n\) (pro nevlastní limitu součtu podle Věty 12′).`],
+  ['c', R`Funguje důkaz součinu i pro \(A=0\)?`, R`Ano, člen \(|A|\varepsilon\) je pak nula. Pozor jen, když si chyby volím předem: nesmím psát \(\frac{\varepsilon}{2|A|}\), ale třeba \(\frac{\varepsilon}{2(|A|+1)}\).`]
+],
+v13: [
+  ['p', R`Proč nestačí, že \(a_n\to0\)? K čemu je omezenost \(b_n\)?`, R`Bez ní může vyjít cokoli. Pro \(a_n=\frac1n\) a \(b_n=n^2\) je \(a_nb_n=n\to+\infty\), pro \(b_n=n\) vyjde limita 1.`],
+  ['k', 'Proč větu nedostanete rovnou z aritmetiky limit?', R`Aritmetika limit potřebuje limitu obou posloupností. O \(b_n\) vím jen, že je omezená, limitu mít nemusí, například \(b_n=\sin n\).`],
+  ['k', R`Proč berete \(\frac\varepsilon M\) a proč \(M>0\)?`, R`Aby po vynásobení mezí \(M\) vyšlo přesně \(\varepsilon\). Dělit můžu jen kladným \(M\), a zvětšit mez smím vždycky.`],
+  ['k', 'Umíte to dokázat i jinak?', R`Dvěma policajty: \(-M|a_n|\le a_nb_n\le M|a_n|\) a obě krajní posloupnosti jdou k nule.`],
+  ['c', R`Co když \(a_n\to A\ne0\) a \(b_n\) je omezená?`, R`Pak součin limitu mít nemusí: \(a_n=1\), \(b_n=(-1)^n\).`],
+  ['c', R`Stačí, když je \(b_n\) omezená až od nějakého indexu?`, R`Ano. Před ním je jen konečně mnoho členů, takže je pak omezená celá.`],
+  ['u', 'Uveďte typický příklad.', R`\(\lim\frac{\sin n}n=0\): \(\frac1n\to0\) a \(|\sin n|\le1\). Stejně \(\lim\frac{(-1)^n}n=0\).`]
+],
+v14: [
+  ['k', 'Proč dokazujete nejdřív (ii)?', R`Z (ii) plyne (i) sporem na jeden řádek: kdyby \(A\lt B\), bylo by podle (ii) od jistého indexu \(a_n\lt b_n\), ale předpokládám \(a_n\ge b_n\).`],
+  ['k', R`Jak volíte \(\varepsilon\) a proč?`, R`\(\varepsilon=\frac{B-A}2\), takže \(A+\varepsilon=B-\varepsilon\). Pás kolem \(A\) leží celý pod pásem kolem \(B\), a proto \(a_n\lt b_n\).`],
+  ['k', 'Co když je některá limita nekonečná?', R`Vložím mezi ně reálné číslo \(r\), \(A\lt r\lt B\). Od jistého indexu je \(a_n\lt r\) a \(b_n>r\). Například pro \(A\in\mathbb R\) a \(B=+\infty\) vezmu \(r=A+1\).`],
+  ['c', R`Když je \(a_n>b_n\) pro všechna \(n\), je \(A>B\)?`, R`Ne, jen \(A\ge B\). Příklad: \(\frac2n>\frac1n\), ale obě limity jsou 0. Ostrá nerovnost se v limitě může změnit na rovnost.`],
+  ['c', R`Když je \(A\ge B\), je od jistého indexu \(a_n\ge b_n\)?`, R`Ne, pro \(A=B\) to neplatí: \(a_n=\frac{(-1)^n}n\) a \(b_n=0\) mají stejnou limitu, ale \(a_n\) je střídavě nad a pod nulou. Jen z ostré nerovnosti \(A>B\) plyne \(a_n>b_n\) od jistého indexu.`],
+  ['p', R`Plyne z \(a_n\ge b_n\), že limity existují?`, R`Ne, existenci obou limit věta předpokládá. Například \((-1)^n\ge-2\), ale \((-1)^n\) limitu nemá.`],
+  ['u', 'Kde se věta používá?', R`Když je \(a\le x_n\le b\) a \(x_n\to x\), je i \(a\le x\le b\) (Věta 31). Bod (ii) se použije v charakterizaci suprema (Lemma 17).`]
+],
+v15: [
+  ['k', R`Proč \(n_3=\max\{n_0,n_1,n_2\}\)?`, R`Potřebuju tři věci zároveň: nerovnosti \(a_n\le c_n\le b_n\) (od \(n_0\)), \(a_n>A-\varepsilon\) (od \(n_1\)) a \(b_n\lt A+\varepsilon\) (od \(n_2\)).`],
+  ['k', 'Proč nestačí odkázat na větu o limitě a uspořádání?', R`Ta předpokládá, že limita \(c_n\) existuje. Dala by jen \(A\le\lim c_n\le A\) pro případ, že existuje. Tady musím dokázat hlavně existenci, a to jde z definice.`],
+  ['p', 'Proč musí mít oba policajti stejnou limitu?', R`Jinak zbude mezi nimi místo a \(c_n\) v něm může skákat: \(-1\le(-1)^n\le1\), ale \((-1)^n\) limitu nemá.`],
+  ['c', 'Stačí, když nerovnosti platí až od nějakého indexu?', R`Ano, limita na konečně mnoha členech nezávisí. V důkazu je to právě \(n_0\).`],
+  ['c', R`Co když je \(A=+\infty\)?`, R`Stačí jeden policajt, a to dolní: z \(c_n\ge a_n>L\) plyne \(c_n\to+\infty\). Pro \(-\infty\) stačí horní.`],
+  ['c', R`Co víte o \(c_n\), když \(a_n\to A\), \(b_n\to B\) a \(A\lt B\)?`, R`Limitu mít nemusí. Pokud ji má, leží v \(\langle A,B\rangle\) (Věta 14).`],
+  ['u', R`Spočítejte pomocí policajtů \(\lim\sqrt[n]{2^n+3^n}\).`, R`\(3=\sqrt[n]{3^n}\le\sqrt[n]{2^n+3^n}\le\sqrt[n]{2\cdot3^n}=3\sqrt[n]2\to3\). Limita je 3.`]
+],
+v16: [
+  ['p', R`Proč musí být \(b_n>0\)?`, R`Když \(b_n\) střídá znaménko, podíl skáče mezi velkými kladnými a zápornými čísly: \(\frac1{(-1)^n/n}=(-1)^nn\) limitu nemá.`],
+  ['p', R`Proč je v předpokladu \(A>0\)? Co se stane pro \(A=0\)?`, R`Potřebuju, aby čitatel zůstal nad pevným kladným číslem. Pro \(A=0\) jde o neurčitý výraz \(\frac00\): \(\frac{1/n}{1/n}=1\), \(\frac{1/n^2}{1/n}\to0\), \(\frac{1/n}{1/n^2}\to+\infty\).`],
+  ['k', R`Proč volíte \(c=\frac A2\)?`, R`Z definice limity s \(\varepsilon=\frac A2\) je od jistého indexu \(a_n>\frac A2\). Fungovalo by každé \(c\) mezi 0 a \(A\). Pro \(A=+\infty\) stačí \(c=1\).`],
+  ['k', 'Proč stačí uvažovat K > 0?', R`Když podíl přeroste každou kladnou mez, přeroste i každou zápornou a nulu. Kladné \(K\) potřebuju, aby \(\frac cK\) mělo smysl a bylo kladné.`],
+  ['k', R`Kde přesně se v důkazu použije \(b_n>0\)?`, R`Při převrácení: z \(0\lt b_n\lt\frac cK\) plyne \(\frac1{b_n}>\frac Kc\). Pro záporné \(b_n\) by převrácená hodnota byla záporná.`],
+  ['k', 'Proč to neplyne z aritmetiky limit?', R`Výraz \(\frac A0\) není definovaný, takže Věta 12 ani 12′ se použít nedá.`],
+  ['c', R`Co když je \(b_n\lt0\), nebo \(A\lt0\)?`, R`Znaménko podílu určí limitu: \(A>0\) a \(b_n\lt0\) dá \(-\infty\), \(A\lt0\) a \(b_n>0\) taky \(-\infty\), obě záporná dají \(+\infty\). Stačí vytknout \(-1\).`]
+],
+l17: [
+  ['d', R`Kdy je \(\sup M=+\infty\)?`, R`Když \(M\) není shora omezená, tedy pro každé \(K\in\mathbb R\) existuje \(x\in M\) s \(x>K\).`],
+  ['k', R`Odkud se bere prvek \(x_n\) s \(G-\frac1n\lt x_n\le G\)?`, R`\(G-\frac1n\) je menší než supremum, takže už není horní závora. Proto v \(M\) existuje prvek větší. Horní nerovnost platí, protože \(G\) horní závora je.`],
+  ['k', R`Proč nevezmete rovnou \(x_n=G-\frac1n\)?`, R`Ta čísla do \(M\) patřit nemusí, \(M\) může mít mezery. Například pro \(M=\{0,1\}\) je \(G=1\), ale \(1-\frac12\notin M\).`],
+  ['k', R`Proč \(x_n\to G\)?`, R`Dva policajti: \(G-\frac1n\lt x_n\le G\) a obě krajní posloupnosti jdou ke \(G\).`],
+  ['k', 'Jak dokážete opačný směr?', R`\(G\) je horní závora z předpokladu. Pro \(G'\lt G\) je \(x_n\to G>G'\), takže podle Věty 14 (ii) je od jistého indexu \(x_n>G'\). Číslo \(G'\) tedy horní závora není.`],
+  ['c', R`Stačila by jen posloupnost \(x_n\in M\) s limitou \(G\)?`, R`Ne, \(G\) musí být i horní závora. V \(M=(0,2)\) leží čísla \(x_n=1-\frac1{2n}\to1\), ale \(\sup M=2\).`],
+  ['c', R`Může být posloupnost \(x_n\) konstantní?`, R`Ano, když \(G\in M\), tedy když existuje maximum. Pak stačí \(x_n=G\).`],
+  ['u', 'K čemu je lemma dobré?', R`Převádí supremum na limitu. Ve Větě 31 dá body \(x_n\) s \(f(x_n)\to\sup f\), a pak už můžu použít věty o posloupnostech.`]
+],
+v18: [
+  ['k', 'Kde přesně se použila monotonie?', R`Když jeden člen \(a_{n_0}\) překročí mez \(G-\varepsilon\) (nebo \(K\)), všechny další jsou aspoň tak velké, takže už pod ni nespadnou. Bez monotonie by se mohly vracet.`],
+  ['k', R`Proč existuje \(n_0\) s \(a_{n_0}>G-\varepsilon\)?`, R`\(G\) je supremum, tedy nejmenší horní závora. Menší číslo \(G-\varepsilon\) horní závora není, takže ho nějaký člen přesáhne.`],
+  ['k', R`Definice neklesající posloupnosti mluví o sousedních členech. Proč platí \(a_n\ge a_{n_0}\) pro všechna \(n\ge n_0\)?`, R`Indukcí po krocích: \(a_{n_0}\le a_{n_0+1}\le a_{n_0+2}\le\dots\le a_n\).`],
+  ['p', 'Kde se použila úplnost ℝ?', R`V existenci suprema (Tvrzení 3). V \(\mathbb Q\) by neklesající omezená posloupnost desetinných přiblížení čísla \(\sqrt2\) limitu neměla.`],
+  ['c', 'Kdy je limita vlastní?', R`U neklesající posloupnosti právě když je shora omezená, u nerostoucí právě když je zdola omezená. Jinak je \(+\infty\), respektive \(-\infty\).`],
+  ['c', 'Stačí místo monotonie omezenost?', R`Ne, \((-1)^n\) je omezená a limitu nemá. Z omezené posloupnosti jde jen vybrat konvergentní (Věta 19).`],
+  ['c', 'Co když je posloupnost monotónní až od nějakého indexu?', R`Limitu má taky, konečně mnoho členů nerozhoduje. Rovná se ale supremu (infimu) jen těch členů od daného indexu. Příklad: 5, 0, 1/2, 2/3, 3/4, … má limitu 1, ale supremum 5.`],
+  ['k', 'Jak vyřídíte nerostoucí posloupnost?', R`\(b_n=-a_n\) je neklesající, takže \(\lim b_n=\sup\{-a_n\}=-\inf\{a_n\}\), a tedy \(\lim a_n=\inf\{a_n\}\).`],
+  ['u', 'V čem je věta užitečná?', R`Dá existenci limity, i když nevím, kolik vyjde. V Bolzanově–Weierstrassově větě díky ní konvergují krajní body intervalů.`]
+],
+v19: [
+  ['k', 'Kterou polovinu intervalu si necháte a proč taková existuje?', R`Tu, ve které leží \(x_n\) pro nekonečně mnoho indexů \(n\). Kdyby v obou bylo jen konečně mnoho, bylo by jich konečně mnoho i v celém intervalu, a to neplatí.`],
+  ['k', 'Co když jsou nekonečně obsazené obě poloviny?', R`Vezmu kteroukoli, třeba vždycky levou. Vybraná posloupnost pak není určená jednoznačně, ale věta tvrdí jen, že nějaká existuje.`],
+  ['k', R`Proč můžete zvolit \(n_k>n_{k-1}\)?`, R`V \(\langle a_k,b_k\rangle\) leží členy s nekonečně mnoha indexy. Když vyřadím konečně mnoho indexů \(1,\dots,n_{k-1}\), pořád nějaký zbude.`],
+  ['k', R`Proč mají posloupnosti \(a_k\) a \(b_k\) limity a proč jsou stejné?`, R`\(a_k\) neklesá a je shora omezená číslem \(b_0\), \(b_k\) neroste a je zdola omezená číslem \(a_0\), takže obě konvergují (Věta 18). Rozdíl \(b_k-a_k=\frac{b_0-a_0}{2^k}\to0\), takže se limity rovnají.`],
+  ['p', 'Kde se použila omezenost?', R`Na začátku: dává konečný interval \(\langle a_0,b_0\rangle\), který jde půlit.`],
+  ['c', 'Je limita vybrané posloupnosti i limitou té původní?', R`Ne, původní limitu mít nemusí. Z \((-1)^n\) jde vybrat posloupnost s limitou 1 i s limitou \(-1\).`],
+  ['c', 'Platí věta i pro neomezené posloupnosti?', R`Obecně ne: každá posloupnost vybraná z \(a_n=n\) jde k \(+\infty\). Někdy to ale vyjde, třeba z 0, 1, 0, 2, 0, 3, … vyberu samé nuly.`],
+  ['c', 'Co když má posloupnost jen konečně mnoho různých hodnot?', R`Nevadí, počítají se indexy, ne různé hodnoty. Aspoň jedna hodnota se pak opakuje nekonečněkrát.`],
+  ['u', 'Kde se věta používá?', R`V důkazu, že spojitá funkce na \(\langle a,b\rangle\) nabývá maxima (Věta 31): z bodů \(x_n\) vyberu konvergentní posloupnost.`]
+],
+v20: [
+  ['d', R`Jak vypadá okolí bodu \(+\infty\) a co je prstencové okolí?`, R`\(B(+\infty,\varepsilon)=(\frac1\varepsilon,+\infty)\). Prstencové okolí \(P(c,\delta)\) je okolí bez samotného bodu \(c\). U nekonečna jsou obě stejná.`],
+  ['k', R`Proč berete minimum z \(\delta_1,\delta_2\), když u posloupností bylo maximum?`, R`V obou případech chci, aby platily dvě podmínky naráz. U posloupností musím jít dál (větší index), u funkcí blíž k bodu (menší okolí).`],
+  ['k', 'Kde vznikne spor?', R`Vezmu libovolné \(x\in P(c,\delta)\). Hodnota \(f(x)\) by musela ležet v okolí \(A\) i v okolí \(B\), ale ta jsou disjunktní.`],
+  ['k', R`Proč v \(P(c,\delta)\) nějaký bod \(x\) je a proč v něm \(f\) má hodnotu?`, R`Prstencové okolí je vždy neprázdné a definice limity požaduje, aby \(f\) byla na nějakém prstencovém okolí \(c\) definovaná.`],
+  ['k', R`Jak zvolíte \(\varepsilon\) pro \(A\in\mathbb R\) a \(B=+\infty\)?`, R`Chci, aby horní okraj pásu ležel pod \(\frac1\varepsilon\). Stačí \(\varepsilon=\frac1{|A|+1}\): pak \(\varepsilon\le1\) a \(A+\varepsilon\le|A|+1=\frac1\varepsilon\).`],
+  ['c', R`Může se limita v \(c\) lišit od \(f(c)\)?`, R`Ano, limita se na hodnotu v \(c\) nedívá. Když se rovnají, je funkce v \(c\) spojitá.`],
+  ['c', 'Co když má funkce různou limitu zprava a zleva?', R`To s větou v rozporu není: oboustranná limita pak neexistuje. Příklad je \(\operatorname{sgn}x\) v nule, zprava 1 a zleva \(-1\).`]
+],
+v21: [
+  ['d', 'Co znamená, že je funkce omezená na množině?', R`Existuje \(K\) tak, že \(|f(x)|\le K\) pro všechna \(x\) z té množiny.`],
+  ['k', R`Proč smíte zvolit \(\varepsilon=1\)?`, R`Definice limity platí pro každé \(\varepsilon>0\), takže i pro 1. Dostanu okolí, na kterém je \(A-1\lt f(x)\lt A+1\).`],
+  ['c', 'Proč neplatí omezenost všude jako u posloupností?', R`U posloupnosti zbylo mimo okolí nekonečna jen konečně mnoho členů. U funkce zbude mimo okolí nekonečně mnoho bodů. Například \(\frac1x\) má v \(c=1\) limitu 1, ale na \((0,+\infty)\) omezená není.`],
+  ['p', 'Proč musí být limita vlastní?', R`Pro \(f(x)=\frac1{x^2}\) v nule je limita \(+\infty\) a funkce není omezená na žádném prstencovém okolí nuly.`],
+  ['c', 'Platí věta obráceně?', R`Ne: \(\sin\frac1x\) je omezená, ale v nule limitu nemá.`],
+  ['c', R`Je \(f\) omezená i na celém okolí včetně bodu \(c\)?`, R`Ano, pokud je v \(c\in\mathbb R\) definovaná. Přidám jen jednu hodnotu \(f(c)\), takže se mez nanejvýš zvětší.`],
+  ['u', 'Kde se věta používá?', R`V limitě součinu (Věta 22), kde nahradí \(|g(x)|\) pevným číslem \(M\).`]
+],
+v22: [
+  ['d', 'Které výrazy s nekonečnem definované nejsou?', R`\(\infty-\infty\), \(0\cdot(\pm\infty)\), \(\frac{\pm\infty}{\pm\infty}\) a dělení nulou \(\frac A0\). Na ty se věta nevztahuje.`],
+  ['k', R`Jak najdete \(\delta\), na kterém platí odhad pro \(f\) i pro \(g\)?`, R`Každá limita dá své okolí. Vezmu \(\delta=\min\{\delta_1,\delta_2\}\), na menším platí obojí.`],
+  ['k', R`Odkud se vezme mez \(K-B+1\) v případě \(A=+\infty\), \(B\in\mathbb R\)?`, R`Chci \(f+g>K\) a vím, že \(g>B-1\). Zbývá zařídit \(f>K-(B-1)=K-B+1\), a to jde, protože \(f\to+\infty\).`],
+  ['k', R`Co v důkazu součinu uděláte s \(f(x)g(x)-AB\)?`, R`Přičtu a odečtu \(Ag(x)\) a dostanu \((f(x)-A)g(x)+A(g(x)-B)\). Funkce \(g\) je na okolí omezená (Věta 21), takže jsou oba členy malé.`],
+  ['k', R`Proč je ve jmenovateli \(|A|+1\), a ne \(|A|\)?`, R`Aby se nedělilo nulou, když \(A=0\). Přitom pořád platí \(\frac{|A|}{|A|+1}\lt1\).`],
+  ['p', R`Proč u podílu potřebujete \(B\ne0\)?`, R`Pak je na nějakém okolí \(|g(x)|>\frac{|B|}2\), takže \(g\) tam není nulová, podíl je definovaný a \(\frac1{|g(x)|}\) neroste nad \(\frac2{|B|}\).`],
+  ['c', R`Co vyjde pro \(A=+\infty\), \(B=-\infty\) v součtu?`, R`Cokoli. Pro \(x\to+\infty\): \((x+3)-x\to3\), \(x^2-x\to+\infty\), \(x-x^2\to-\infty\). Proto je potřeba výraz nejdřív upravit.`],
+  ['c', R`Když má v bodě limitu \(f+g\), mají ji i \(f\) a \(g\)?`, R`Nemusí: \(\operatorname{sgn}x\) a \(-\operatorname{sgn}x\) v nule. Součet je 0, ale samotné funkce tam limitu nemají.`],
+  ['k', 'Nešlo by větu převést na posloupnosti přes Heineho větu?', R`Šlo, ale jen s Heineho větou v obou směrech. Věta 27 dává jen cestu od limity funkce k posloupnostem, ne zpátky.`]
+],
+d22: [
+  ['d', R`Definujte spojitost funkce v bodě \(c\).`, R`\(f\) je v \(c\) spojitá, když je tam definovaná a \(\lim_{x\to c}f(x)=f(c)\).`],
+  ['k', R`Proč tu nemůže nastat nedefinovaný výraz typu \(\infty-\infty\)?`, R`Obě limity jsou funkční hodnoty \(f(c)\) a \(g(c)\), tedy reálná čísla. Výrazy \(f(c)\pm g(c)\) a \(f(c)g(c)\) jsou definované vždy.`],
+  ['p', R`Proč u podílu chcete \(g(c)\ne0\) a co je s body kolem \(c\)?`, R`Aby měl podíl v \(c\) hodnotu. Ze spojitosti pak plyne, že \(g\) je nenulová na celém nějakém okolí \(c\), takže podíl je definovaný i tam.`],
+  ['c', 'Je součet spojité a nespojité funkce nespojitý?', R`Ano. Kdyby \(f+g\) i \(g\) byly v \(c\) spojité, byla by spojitá i \(f=(f+g)-g\).`],
+  ['c', 'Je součet dvou nespojitých funkcí nespojitý?', R`Nemusí být: \(\operatorname{sgn}x+(-\operatorname{sgn}x)=0\) je spojitá všude.`],
+  ['u', 'Jak z toho plyne spojitost polynomů?', R`Konstanta a funkce \(x\) jsou spojité a každý polynom z nich vznikne konečně mnoha sčítáními a násobeními. Racionální funkce jsou spojité všude, kde jmenovatel není nula.`]
+],
+v23: [
+  ['p', R`Proč musí být \(g>0\) na nějakém prstencovém okolí?`, R`Bez toho limita nemusí existovat: \(\frac1x\) jde v nule zprava k \(+\infty\) a zleva k \(-\infty\).`],
+  ['p', R`Co se stane, když \(A=0\)?`, R`Vznikne neurčitý výraz \(\frac00\) a věta nic neříká. V nule například \(\frac{x^2}{x^2}\to1\), \(\frac{x^4}{x^2}\to0\), \(\frac{x^2}{x^4}\to+\infty\).`],
+  ['k', R`Proč volíte \(q=\frac A2\)?`, R`Potřebuju pevné kladné číslo, nad kterým čitatel na okolí zůstane. S \(\varepsilon=\frac A2\) vyjde \(f(x)>\frac A2\). Pro \(A=+\infty\) stačí \(q=1\).`],
+  ['k', R`Proč \(\delta=\min\{\delta_1,\delta_2,\eta\}\)?`, R`Musí platit tři věci zároveň: \(f(x)>q\), \(|g(x)|\lt\frac qK\) a \(g(x)>0\).`],
+  ['k', 'Kde se použije kladnost g?', R`Při převrácení: z \(0\lt g(x)\lt\frac qK\) plyne \(\frac1{g(x)}>\frac Kq\). Pak vynásobím odhadem \(f(x)>q\) a vyjde \(\frac{f(x)}{g(x)}>K\).`],
+  ['c', R`Co když je \(g\lt0\) na okolí?`, R`Limita je \(-\infty\): podíl napíšu jako \(-\frac{f}{-g}\) a na \(\frac f{-g}\) použiju větu.`],
+  ['u', 'Uveďte příklad.', R`\(\lim_{x\to0}\frac{\cos x}{x^2}=+\infty\): čitatel jde k \(1>0\) a jmenovatel jde k nule a je kladný. Totéž platí jednostranně: \(\lim_{x\to0+}\frac1x=+\infty\).`]
+],
+v24: [
+  ['k', R`Proč v (i) vkládáte mezi limity číslo \(r\)?`, R`Jedno číslo oddělí obě funkce i tehdy, když je některá limita nekonečná: na malém okolí je \(g(x)\lt r\lt f(x)\). Pro konečné limity stačí jejich průměr.`],
+  ['k', 'Jak z (i) plyne (ii)?', R`Sporem. Kdyby \(\lim f>\lim g\), bylo by podle (i) \(f>g\) na nějakém prstencovém okolí. Tam ale platí i \(f\le g\).`],
+  ['k', 'Proč (iii) neplyne rovnou z (ii)?', R`Bod (ii) předpokládá, že limity existují. U \(h\) existenci teprve dokazuju, proto musím z definice sevřít \(A-\varepsilon\lt f\le h\le g\lt A+\varepsilon\).`],
+  ['c', R`Když \(f\lt g\) na okolí, je \(\lim f\lt\lim g\)?`, R`Jen \(\le\). Příklad: \(x^2\lt2x^2\) pro \(x\ne0\), ale obě limity v nule jsou 0.`],
+  ['c', R`Když \(\lim f\ge\lim g\), je \(f\ge g\) na nějakém okolí?`, R`Ne, při rovnosti limit to neplatí: \(f(x)=-x^2\), \(g(x)=0\) v bodě 0. Musí být ostrá nerovnost.`],
+  ['c', 'Co když mají policajti různé limity?', R`Pak nevím nic o existenci: \(-1\le\sin\frac1x\le1\), a \(\sin\frac1x\) v nule limitu nemá.`],
+  ['c', R`Co když je \(A=+\infty\)?`, R`Stačí dolní policajt: \(h(x)\ge f(x)>K\). Pro \(-\infty\) stačí horní.`],
+  ['u', R`Spočítejte \(\lim_{x\to0}x\sin\frac1x\).`, R`\(-|x|\le x\sin\frac1x\le|x|\) a obě krajní funkce jdou k nule, takže limita je 0. Aritmetika limit použít nejde, protože \(\sin\frac1x\) limitu nemá.`]
+],
+v25: [
+  ['d', 'Formulujte podmínky (P) a (S).', R`(P): existuje \(\eta>0\) tak, že \(g(x)\ne A\) pro všechna \(x\in P(c,\eta)\). (S): vnější funkce \(f\) je spojitá v \(A\). Stačí, když platí jedna z nich.`],
+  ['k', R`Jakou roli hraje číslo \(r\)?`, R`Z limity vnější funkce \(f\) dostanu k \(\varepsilon\) číslo \(r\). To pak použiju jako „epsilon“ v limitě vnitřní funkce \(g\) a najdu k němu \(\delta\). Jde se tedy zvenku dovnitř.`],
+  ['k', 'V čem je bez podmínek problém?', R`Limita \(g\) dá jen \(g(x)\in B(A,r)\), takže může nastat i \(g(x)=A\). Limita \(f\) ale o hodnotě \(f(A)\) nic neříká.`],
+  ['p', 'Ukažte příklad, kdy věta bez podmínek neplatí.', R`\(g(x)=0\), \(f(y)=|\operatorname{sgn}y|\), \(c=0\). Pak \(\lim_{y\to0}f(y)=1\), ale \(f(g(x))=f(0)=0\), takže limita složené funkce je 0.`],
+  ['k', 'Jak pomůže spojitost f?', R`Pak je \(B=f(A)\), takže \(f(y)\in B(B,\varepsilon)\) platí i pro \(y=A\). Případ \(g(x)=A\) přestane vadit.`],
+  ['c', R`Co když je \(A=+\infty\)?`, R`Podmínka (P) platí automaticky, protože \(g(x)\) je reálné číslo, a tedy se nekonečnu nerovná.`],
+  ['c', 'Když neplatí ani (P), ani (S), může závěr přesto platit?', R`Nemůže. Bez (P) jsou libovolně blízko \(c\) body, kde \(g(x)=A\). Tam je \(f(g(x))=f(A)\), a bez (S) \(f(A)\) buď neexistuje, nebo se nerovná \(B\). Limita tedy nemůže být \(B\).`],
+  ['u', 'Uveďte příklad na (S) a na (P).', R`(S): \(\lim_{x\to0}e^{\sin x}=e^0=1\), protože \(e^y\) je spojitá. (P): \(\lim_{x\to0}\frac{\sin x^2}{x^2}=1\), kde \(f(y)=\frac{\sin y}y\) není v nule definovaná, ale \(x^2\ne0\) pro \(x\ne0\).`]
+],
+v28: [
+  ['k', R`Proč je limitou v \(b\) zrovna supremum?`, R`Neklesající \(f\) se směrem k \(b\) může jen zvětšovat. Supremum nepřekročí a ke každému \(\varepsilon\) se nad \(S-\varepsilon\) někde dostane, a pak už tam zůstane.`],
+  ['k', 'Kde se použije monotonie?', R`Z jediného bodu \(x_0\) s \(f(x_0)>S-\varepsilon\) plyne \(f(x)\ge f(x_0)>S-\varepsilon\) pro všechna \(x\in(x_0,b)\).`],
+  ['k', R`Jaké \(\delta\) tedy vezmete?`, R`Pro \(b\in\mathbb R\) je to \(\delta=b-x_0\). Pro \(b=+\infty\) potřebuju \((\frac1\delta,+\infty)\subset(x_0,+\infty)\): pro \(x_0>0\) stačí \(\delta=\frac1{x_0}\), pro \(x_0\le0\) stačí \(\delta=1\).`],
+  ['k', R`Může být \(S=-\infty\) nebo \(S=+\infty\)?`, R`\(-\infty\) ne, protože množina hodnot je neprázdná. \(+\infty\) ano, když \(f\) není shora omezená, a pak je i limita \(+\infty\).`],
+  ['k', 'Jak vyřídíte nerostoucí funkci?', R`Přes \(-f\), která je neklesající. Znaménko minus prohodí supremum a infimum, takže v \(b\) vyjde infimum a v \(a\) supremum.`],
+  ['c', 'Má monotónní funkce limitu v každém bodě intervalu?', R`Jednostranné limity ano, stačí použít větu na \((a,c)\) a \((c,b)\). Oboustrannou nemusí: \(\operatorname{sgn}x\) v nule.`],
+  ['c', R`Změní se limita zleva v \(b\), když \(f(b)\) dodefinujete jakkoli?`, R`Ne, limita se na hodnotu v \(b\) nedívá. Proto je ve větě supremum přes otevřený interval \((a,b)\).`],
+  ['c', 'Co když funkce monotónní není?', R`Limita existovat nemusí: \(\sin x\) pro \(x\to+\infty\).`],
+  ['u', 'Kde větu použijete?', R`U logaritmu: roste, takže \(\lim_{x\to+\infty}\log x\) existuje a rovná se supremu hodnot.`]
+],
+v29: [
+  ['k', R`Proč má množina \(M=\{x\in\langle a,b\rangle;\ f(x)\lt c\}\) supremum?`, R`\(a\in M\), protože \(f(a)\lt c\), takže \(M\) není prázdná. Shora ji omezuje \(b\). Navíc proto \(\xi=\sup M\in\langle a,b\rangle\).`],
+  ['k', R`Proč nemůže být \(f(\xi)>c\)?`, R`Ze spojitosti by bylo \(f>c\) i kousek vlevo od \(\xi\), na \((\xi-\delta,\xi\rangle\). Tam by nebyl žádný bod \(M\), takže \(\xi-\delta\) by byla menší horní závora než supremum.`],
+  ['k', R`Proč nemůže být \(f(\xi)\lt c\)?`, R`Pak \(\xi\ne b\), protože \(f(b)>c\). Ze spojitosti je \(f\lt c\) i kousek vpravo od \(\xi\), takže v \(M\) leží bod větší než \(\sup M\).`],
+  ['k', R`Proč \(\xi\) není krajní bod?`, R`\(f(\xi)=c\), ale \(f(a)\lt c\lt f(b)\). Proto \(\xi\ne a\) a \(\xi\ne b\).`],
+  ['k', 'Umíte důkaz vést přes posloupnosti?', R`Ano. Podle Lemmatu 17 existují \(x_n\in M\) s \(x_n\to\xi\). Protože \(f(x_n)\lt c\), dá spojitost a Věta 14 \(f(\xi)\le c\), a tedy \(\xi\lt b\). Body \(\xi+\frac1n\) jsou pro velká \(n\) v \(\langle a,b\rangle\), ale v \(M\) neleží. Proto \(f(\xi+\frac1n)\ge c\) a v limitě \(f(\xi)\ge c\).`],
+  ['p', 'Co se stane bez spojitosti?', R`Funkce může hodnotu přeskočit: \(\operatorname{sgn}x\) na \(\langle-1,1\rangle\) nikde nemá hodnotu \(\frac12\).`],
+  ['p', 'Kde se použila úplnost ℝ?', R`V existenci suprema. Na racionálních číslech věta neplatí: \(x^2-2\) mění na \(\langle0,2\rangle\) znaménko, ale žádný racionální kořen nemá.`],
+  ['c', R`Je bod \(\xi\) jediný?`, R`Nemusí být, graf může hladinu \(c\) protnout vícekrát. Věta dává aspoň jeden bod. Jediný je určitě, když je \(f\) ryze monotónní.`],
+  ['c', R`Co když je \(f(a)>f(b)\)?`, R`Větu použiju na \(-f\) a hodnotu \(-c\).`],
+  ['u', R`Ukažte, že rovnice \(x^3+x-1=0\) má řešení.`, R`\(f(x)=x^3+x-1\) je spojitá, \(f(0)=-1\lt0\) a \(f(1)=1>0\). Podle věty má v \((0,1)\) kořen.`]
+],
+v30: [
+  ['k', R`Co přesně musíte o \(f(J)\) ověřit?`, R`Podle Lemmatu 4 to, že s každými dvěma hodnotami \(u\lt v\) obsahuje i všechna čísla \(z\) mezi nimi.`],
+  ['k', R`Proč je \(\langle s,t\rangle\subset J\)?`, R`Protože \(J\) je interval, a ten s body \(s,t\) obsahuje i všechno mezi nimi. Bez toho by \(f\) na \(\langle s,t\rangle\) nemusela být ani definovaná a Bolzanovu větu by nešlo použít.`],
+  ['k', R`Proč rozlišujete \(s\lt t\) a \(s>t\)?`, R`Z \(f(s)\lt f(t)\) neplyne, který bod leží vlevo, protože \(f\) nemusí být rostoucí. Bolzanova věta chce menší hodnotu v levém krajním bodě, a tak pro \(s>t\) použiju \(-f\).`],
+  ['p', 'Co se stane bez spojitosti?', R`Obraz nemusí být interval: \(\operatorname{sgn}(\mathbb R)=\{-1,0,1\}\).`],
+  ['p', 'A když definiční obor není interval?', R`Taky to selže. \(\operatorname{sgn}x\) je na \((-\infty,0)\cup(0,+\infty)\) spojitá, ale obraz je \(\{-1,1\}\).`],
+  ['c', 'Je obraz otevřeného intervalu otevřený?', R`Nemusí být: \(x^2\) zobrazí \((-1,1)\) na \(\langle0,1)\). Obraz uzavřeného \(\langle a,b\rangle\) uzavřený je, protože funkce tam nabývá minima i maxima (Věta 31).`],
+  ['c', R`Je \(f(\langle a,b\rangle)\) interval s krajními body \(f(a)\) a \(f(b)\)?`, R`Obecně ne: \(\sin\langle0,2\pi\rangle=\langle-1,1\rangle\), ale \(\sin0=\sin2\pi=0\). Platí to pro monotónní funkce.`],
+  ['u', 'Kde větu použijete?', R`Ve Větě 33 (inverzní funkce je definovaná na intervalu) a u logaritmu: jeho obor hodnot je interval neomezený shora i zdola, tedy \(\mathbb R\).`]
+],
+v31: [
+  ['d', 'Jaký je rozdíl mezi supremem a maximem funkce?', R`Maximum je hodnota, které funkce v nějakém bodě nabývá. Supremum nabývat nemusí: \(f(x)=x\) na \((0,1)\) má supremum 1, ale maximum nemá.`],
+  ['k', R`Proč vybíráte podposloupnost z bodů \(x_n\)? Nestačilo by \(x_n\) samotné?`, R`Vím jen, že \(f(x_n)\to S\), ale samotné \(x_n\) limitu mít nemusí. Pro \(f(x)=x^2\) na \(\langle-1,1\rangle\) může být \(x_n=(-1)^n\).`],
+  ['p', 'Kde se použila uzavřenost intervalu?', R`Při kroku \(a\le x_{n_k}\le b\Rightarrow a\le x\le b\): limita zůstane v definičním oboru. Na \((0,1)\) může utéct do krajního bodu, kde \(f\) definovaná není, jako u \(\frac1x\).`],
+  ['p', 'Kde se použila omezenost intervalu?', R`V Bolzanově–Weierstrassově větě, která chce omezenou posloupnost. Na \(\langle0,+\infty)\) věta neplatí: \(f(x)=x\) maximum nemá.`],
+  ['p', 'Uveďte protipříklad bez spojitosti.', R`\(f(x)=x\) pro \(x\in(0,1)\) a \(f(0)=f(1)=\frac12\). Na \(\langle0,1\rangle\) nemá maximum ani minimum.`],
+  ['k', R`Odkud víte, že \(S\) není \(+\infty\)?`, R`Na začátku to nevím. Až na konci vyjde \(S=f(x)\) z jednoznačnosti limity a \(f(x)\) je reálné číslo.`],
+  ['k', R`Proč \(f(x_{n_k})\to S\) a zároveň \(\to f(x)\)?`, R`K \(S\) jde, protože je vybraná z \(f(x_n)\to S\) (Věta 11). K \(f(x)\) jde díky spojitosti v bodě \(x\) (Heineho věta).`],
+  ['k', 'Jak získáte minimum?', R`Funkce \(-f\) je taky spojitá a má v nějakém bodě \(z\) maximum. Z \(-f(x)\le-f(z)\) plyne \(f(x)\ge f(z)\), takže v \(z\) má \(f\) minimum.`],
+  ['u', 'Kde větu použijete?', R`V Rolleově větě a při hledání globálních extrémů na \(\langle a,b\rangle\): vím, že extrémy existují, a stačí porovnat hodnoty v kandidátech.`]
+],
+d32: [
+  ['d', 'Kdy je funkce na intervalu omezená?', R`Když existují čísla \(m,M\) s \(m\le f(x)\le M\) pro všechna \(x\) z intervalu.`],
+  ['k', 'Jak omezenost plyne z Věty 31?', R`Maximum a minimum jsou funkční hodnoty, tedy reálná čísla, a všechny ostatní hodnoty leží mezi nimi. To jsou hledané meze.`],
+  ['k', 'Dokažte to přímo, bez věty o extrémech.', R`Sporem: kdyby \(f\) omezená nebyla, existují \(x_n\in\langle a,b\rangle\) s \(|f(x_n)|>n\). Vyberu \(x_{n_k}\to x\in\langle a,b\rangle\). Ze spojitosti \(f(x_{n_k})\to f(x)\in\mathbb R\), takže tahle posloupnost je omezená. To je spor s \(|f(x_{n_k})|>n_k\).`],
+  ['p', 'Proč nestačí otevřený interval?', R`\(\frac1x\) je na \((0,1)\) spojitá a shora omezená není.`],
+  ['p', 'Proč potřebujete spojitost ve všech bodech?', R`Stačí jeden špatný bod: \(f(x)=\frac1x\) pro \(x\in(0,1\rangle\), \(f(0)=0\) je na \(\langle0,1\rangle\) nespojitá jen v nule a omezená není.`],
+  ['c', 'Je každá omezená funkce spojitá?', R`Ne, například \(\operatorname{sgn}x\) je omezená a v nule nespojitá.`],
+  ['c', R`Co by na \(\langle a,+\infty)\) stačilo, aby spojitá funkce byla omezená?`, R`Například vlastní limita v \(+\infty\). Podle Věty 21 je \(f\) omezená na nějakém \((K,+\infty)\) a na \(\langle a,K\rangle\) podle tohoto důsledku.`]
+],
+v33: [
+  ['d', 'Co je inverzní funkce a kdy existuje?', R`Existuje, když je \(f\) prostá. \(f^{-1}\) je definovaná na oboru hodnot \(f\) a \(f^{-1}(y)=x\) právě když \(f(x)=y\).`],
+  ['k', R`Proč je \(f\) prostá?`, R`Je rostoucí: pro \(x\lt y\) je \(f(x)\lt f(y)\), takže různé body mají různé hodnoty.`],
+  ['k', R`Dokažte, že \(f^{-1}\) roste.`, R`Sporem: ať \(u\lt v\) a \(f^{-1}(u)\ge f^{-1}(v)\). Na obě strany použiju rostoucí \(f\) a dostanu \(u\ge v\), spor.`],
+  ['k', 'Kde se v důkazu použila spojitost f?', R`Jen v tom, že \(f(J)\) je interval (Věta 30). Samotný odhad s \(\delta\) stojí na monotonii a na tom, že \(J\) je interval.`],
+  ['k', R`Jak zvolíte \(\delta\)?`, R`Vezmu \(s,t\in J\) s \(x_0-\varepsilon\lt s\lt x_0\lt t\lt x_0+\varepsilon\) a \(\delta=\min\{y_0-f(s),\ f(t)-y_0\}\). Pro \(|y-y_0|\lt\delta\) je pak \(f(s)\lt y\lt f(t)\), takže \(s\lt f^{-1}(y)\lt t\).`],
+  ['k', R`Co když je \(x_0\) krajní bod \(J\)?`, R`Pak je \(y_0\) krajní bod \(f(J)\) a stačí jednostranná spojitost, tedy jen jeden z bodů \(s,t\).`],
+  ['p', 'Proč musí být J interval?', R`Jinak může mít inverze skok. \(f(x)=x\) na \(\langle0,1)\) a \(f(x)=x-1\) na \(\langle2,3\rangle\) je spojitá a rostoucí. Pro \(y\to1-\) jde ale \(f^{-1}(y)\to1\), zatímco \(f^{-1}(1)=2\).`],
+  ['c', 'Jak se vyřídí klesající funkce?', R`\(h=-f\) je rostoucí a spojitá a \(f^{-1}(y)=h^{-1}(-y)\). To je složení spojitých funkcí a klesá.`],
+  ['u', 'Které funkce díky větě máte?', R`\(\sqrt[n]x\) jako inverzi k \(x^n\), exponenciálu jako inverzi k logaritmu a arcsin, arccos, arctg, arccotg jako inverze ke zúženým goniometrickým funkcím.`]
+],
+v34: [
+  ['d', 'Kterými vlastnostmi je logaritmus zavedený?', R`(L1) \(D=(0,+\infty)\), (L2) je rostoucí, (L3) \(\log(xy)=\log x+\log y\), (L4) \(\lim_{x\to1}\frac{\log x}{x-1}=1\). Taková funkce existuje právě jedna. To se bere bez důkazu, dokazují se až další vlastnosti.`],
+  ['k', R`Proč je \(\log1=0\)?`, R`(L3) pro \(x=y=1\): \(\log1=\log1+\log1\). Odečtu \(\log1\).`],
+  ['k', R`Jak dokážete \(\log x^n=n\log x\) pro záporné \(n\)?`, R`Pro \(n\in\mathbb N\) indukcí z (L3), pro \(n=0\) je to \(\log1=0\). Pro \(n\lt0\) je \(x^n=\frac1{x^{-n}}\), takže \(\log x^n=-\log x^{-n}=-(-n)\log x=n\log x\).`],
+  ['k', R`Proč je \(\lim_{x\to+\infty}\log x=+\infty\)?`, R`Logaritmus roste, takže limita existuje a rovná se supremu hodnot (Věta 28). Hodnoty \(\log2^n=n\log2\) přerostou každou mez, protože \(\log2>\log1=0\).`],
+  ['k', R`Jak ukážete spojitost v bodě 1 a pak v libovolném \(x_0\)?`, R`V bodě 1: \(\log x=\frac{\log x}{x-1}\cdot(x-1)\to1\cdot0=0=\log1\). V \(x_0\): \(\log x=\log x_0+\log\frac x{x_0}\), a protože \(\frac x{x_0}\to1\), jde druhý člen k nule.`],
+  ['k', 'Proč je oborem hodnot celé ℝ?', R`Log je spojitý na intervalu, takže obor hodnot je interval (Věta 30). Limity \(\pm\infty\) říkají, že není omezený shora ani zdola. Takový interval je jen \(\mathbb R\).`],
+  ['k', R`Proč existuje právě jedno číslo \(e\)?`, R`Existence: \(1\in\mathbb R=H_{\log}\), takže 1 je hodnotou logaritmu. Jednoznačnost: log roste, je tedy prostý.`],
+  ['c', R`Platí \(\log x^2=2\log x\) pro všechna \(x\ne0\)?`, R`Jen pro \(x>0\). Pro záporné \(x\) pravá strana není definovaná, správně je \(\log x^2=2\log|x|\).`],
+  ['u', 'Co se z logaritmu dál zavádí?', R`Exponenciála jako inverzní funkce a obecná mocnina \(a^b=e^{b\log a}\) pro \(a>0\).`]
+],
+v36: [
+  ['d', R`Definujte derivaci v bodě \(a\). Co znamená vlastní?`, R`\(f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\), pokud limita existuje. Vlastní znamená, že je to reálné číslo, ne \(\pm\infty\).`],
+  ['k', 'Proč počítáte limitu rozdílu f(a + h) − f(a)?', R`Spojitost v \(a\) znamená \(f(a+h)\to f(a)\), a to je totéž jako \(f(a+h)-f(a)\to0\).`],
+  ['k', R`Proč smíte rozšířit číslem \(h\)?`, R`Limita pro \(h\to0\) bere jen \(h\ne0\), takže nulou nedělím.`],
+  ['p', 'Kde se použilo, že je derivace vlastní?', R`V aritmetice limit: \(f'(a)\cdot0=0\) platí jen pro reálné \(f'(a)\). Pro \(\pm\infty\) by vznikl nedefinovaný výraz \(\infty\cdot0\).`],
+  ['c', 'Co když je derivace nevlastní?', R`Může to dopadnout obojím způsobem. \(\operatorname{sgn}x\) má v nule derivaci \(+\infty\) a spojitá není, \(\sqrt[3]x\) má v nule taky \(+\infty\) a spojitá je.`],
+  ['c', 'Platí věta obráceně?', R`Ne: \(|x|\) je v nule spojitá, ale derivaci tam nemá (zprava 1, zleva \(-1\)).`],
+  ['c', R`Je \(f\) spojitá i na nějakém okolí \(a\)?`, R`Nemusí být. \(f(x)=x^2\) pro \(x\in\mathbb Q\) a \(f(x)=0\) jinak má \(f'(0)=0\), ale spojitá je jen v nule.`],
+  ['u', 'Kde se věta používá?', R`V derivaci součinu, podílu a složené funkce, kde potřebuju \(g(a+h)\to g(a)\). A obměnou: kde funkce není spojitá, tam nemá vlastní derivaci.`]
+],
+v37: [
+  ['k', R`Proč v součinu přičítáte a odečítáte \(f(a)g(a+h)\)?`, R`Aby se čitatel rozpadl na \((f(a+h)-f(a))g(a+h)\) a \(f(a)(g(a+h)-g(a))\). Po vydělení \(h\) z toho jsou rozdílové podíly \(f\) a \(g\).`],
+  ['k', R`Proč \(g(a+h)\to g(a)\)?`, R`\(g\) má v \(a\) vlastní derivaci, takže je tam podle Věty 36 spojitá. Tohle je místo, kde se na zdůvodnění nejčastěji zapomíná.`],
+  ['k', R`Proč je podíl \(\frac fg\) definovaný na okolí \(a\)?`, R`\(g\) je v \(a\) spojitá a \(g(a)\ne0\), takže je nenulová i na nějakém okolí \(a\).`],
+  ['p', 'Proč musí být derivace vlastní?', R`Kvůli aritmetice limit, jinak by mohly vzniknout výrazy \(\infty-\infty\) nebo \(0\cdot\infty\). A taky kvůli spojitosti \(g\).`],
+  ['c', R`Proč neplatí \((fg)'=f'g'\)?`, R`Pro \(f(x)=g(x)=x\) je \((x^2)'=2x\), ale \(f'g'=1\).`],
+  ['c', R`Když má v \(a\) derivaci \(f+g\) nebo \(fg\), mají ji i \(f\) a \(g\)?`, R`Nemusí. V nule: \(|x|+(-|x|)=0\) i \(|x|\cdot|x|=x^2\) derivaci mají, ale \(|x|\) ne.`],
+  ['k', 'Nešel by vzorec pro podíl odvodit z derivace součinu?', R`Z \(f=\frac fg\cdot g\) vyjde \(f'=(\frac fg)'g+\frac fgg'\) a odtud správný vzorec. Předpokládám tím ale, že derivace podílu existuje, a to je potřeba dokázat z definice.`],
+  ['k', R`Jak z derivace součinu dostanete \((\alpha f)'=\alpha f'\)?`, R`Konstanta \(\alpha\) má derivaci 0, takže \((\alpha f)'=0\cdot f+\alpha f'\).`]
+],
+v38: [
+  ['k', R`Proč nestačí rozšířit zlomek výrazem \(g(x_0+h)-g(x_0)\)?`, R`Může být nulový pro \(h\) libovolně blízko nule, a pak by se dělilo nulou. Příklad: konstantní \(g\), nebo \(g(x)=x^2\sin\frac1x\), \(g(0)=0\) v bodě 0.`],
+  ['k', R`Proč definujete \(\varphi(y_0)=f'(y_0)\)?`, R`Aby byla \(\varphi\) v \(y_0\) spojitá. Pro \(y\to y_0\) jde \(\varphi(y)\) k \(f'(y_0)\), takže jiná hodnota spojitost dát nemůže.`],
+  ['k', R`Ověřte rovnost \(f(y)-f(y_0)=\varphi(y)(y-y_0)\).`, R`Pro \(y\ne y_0\) je to jen definice \(\varphi\) vynásobená \((y-y_0)\). Pro \(y=y_0\) jsou obě strany nula. Díky tomu platí i tam, kde \(g(x_0+h)=g(x_0)\).`],
+  ['k', R`Podle čeho je \(\varphi(g(x_0+h))\to f'(y_0)\)?`, R`Podle věty o limitě složené funkce s podmínkou (S): \(\varphi\) je spojitá v \(y_0\) a \(g(x_0+h)\to y_0\). Podmínku (P) nemám, protože \(g\) může hodnoty \(y_0\) nabývat opakovaně.`],
+  ['k', R`Kde se použila spojitost \(g\)?`, R`V tom, že \(g(x_0+h)\to g(x_0)=y_0\). Plyne z Věty 36, protože \(g\) má v \(x_0\) vlastní derivaci.`],
+  ['p', 'Proč musí být obě derivace vlastní?', R`\(f'(y_0)\) musí být reálné číslo, aby mohlo být hodnotou \(\varphi\). \(g'(x_0)\) vlastní dá spojitost \(g\), a součin dvou reálných čísel je vždy definovaný.`],
+  ['c', R`Co když je \(g'(x_0)=0\)?`, R`Nic se nemění, vyjde \((f\circ g)'(x_0)=f'(y_0)\cdot0=0\). Jen v tomhle případě se ale může stát, že \(g(x_0+h)=g(x_0)\) blízko \(x_0\).`],
+  ['u', R`Zderivujte \(\sin(x^2)\) a řekněte, v jakém bodě se bere \(f'\).`, R`\((\sin x^2)'=\cos(x^2)\cdot2x\). Derivace vnější funkce se bere v bodě \(g(x)=x^2\), ne v \(x\).`]
+],
+v39: [
+  ['k', R`Proč je \(f^{-1}\) definovaná na celém okolí \(y_0\)?`, R`\(f((a,b))\) je interval (Věta 30). Bod \(x_0\) má vlevo i vpravo další body intervalu a \(f\) je ryze monotónní, takže hodnoty leží na obou stranách \(y_0\). Bod \(y_0\) je proto vnitřní.`],
+  ['k', R`Kde využijete, že je \(f^{-1}\) spojitá?`, R`V tom, že pro \(y\to y_0\) jde \(x=f^{-1}(y)\to x_0\). Plyne to z Věty 33.`],
+  ['k', 'Kterou podmínku věty o limitě složené funkce ověřujete?', R`(P): pro \(y\ne y_0\) je \(f^{-1}(y)\ne x_0\), protože \(f^{-1}\) je prostá. (S) použít nejde, vnější funkce \(\frac{x-x_0}{f(x)-f(x_0)}\) v \(x_0\) není definovaná.`],
+  ['p', R`Proč předpokládáte \(f'(x_0)\ne0\)?`, R`Protože dělím. Pro \(f(x)=x^3\) a \(x_0=0\) je \(f'(0)=0\) a inverze \(\sqrt[3]y\) má v nule derivaci \(+\infty\), tedy ne vlastní.`],
+  ['k', R`Proč nestačí zderivovat rovnost \(f^{-1}(f(x))=x\)?`, R`Vyjde \((f^{-1})'(y_0)\cdot f'(x_0)=1\), což dává správný vzorec. Větu o derivaci složené funkce ale smím použít, jen když už vím, že \(f^{-1}\) derivaci má, a to se právě dokazuje.`],
+  ['m', 'Co věta říká geometricky?', R`Graf inverze je graf \(f\) překlopený podle přímky \(y=x\). Tečna se překlopí s ním, takže ze směrnice \(k\) se stane \(\frac1k\).`],
+  ['u', R`Odvoďte derivaci \(\arcsin x\).`, R`Pro \(x\in(-1,1)\) je \((\arcsin x)'=\frac1{\cos(\arcsin x)}=\frac1{\sqrt{1-x^2}}\). Kladná odmocnina je tam proto, že \(\arcsin x\in(-\frac\pi2,\frac\pi2)\), kde je kosinus kladný.`],
+  ['u', R`A derivaci \(\operatorname{arctg}x\)?`, R`\((\operatorname{tg}t)'=\frac1{\cos^2t}=1+\operatorname{tg}^2t\), takže \((\operatorname{arctg}x)'=\frac1{1+\operatorname{tg}^2(\operatorname{arctg}x)}=\frac1{1+x^2}\).`]
+],
+v40: [
+  ['d', 'Definujte lokální maximum.', R`\(f\) má v \(x_0\) lokální maximum, když existuje \(\delta>0\) tak, že \(f(x)\le f(x_0)\) pro všechna \(x\in B(x_0,\delta)\).`],
+  ['k', 'Proč mají rozdílové podíly zprava a zleva opačné znaménko?', R`U maxima je čitatel \(f(x_0+h)-f(x_0)\le0\) na obou stranách. Jmenovatel \(h\) je vpravo kladný a vlevo záporný.`],
+  ['k', 'Proč z podílu ≤ 0 plyne, že i limita je ≤ 0?', R`Neostrá nerovnost se do limity přenáší (Věta 24 (ii)). Tady: \(f'(x_0)\le0\) zprava a \(\ge0\) zleva, takže zbývá 0.`],
+  ['p', 'Proč musí být x₀ vnitřní bod?', R`Potřebuju hodnoty na obou stranách. \(f(x)=x\) má na \(\langle0,1\rangle\) maximum v bodě 1, ale derivace zleva je tam 1.`],
+  ['k', 'Dokažte větu sporem.', R`Ať \(f'(x_0)>0\) (i \(+\infty\)). Pak je rozdílový podíl kladný na nějakém prstencovém okolí (Věta 24 (i)). Vpravo je tedy \(f(x)>f(x_0)\) a vlevo \(f(x)\lt f(x_0)\), takže tam extrém není. Pro \(f'(x_0)\lt0\) obráceně.`],
+  ['c', R`Když je \(f'(x_0)=0\), je v \(x_0\) extrém?`, R`Nemusí být: \(x^3\) má v nule nulovou derivaci, ale roste. Podmínka je nutná, ne postačující.`],
+  ['c', 'Může být extrém tam, kde derivace neexistuje?', R`Ano: \(|x|\) má v nule minimum a derivaci tam nemá. Věta mluví jen o bodech, kde derivace existuje.`],
+  ['u', 'Jak podle věty hledáte extrémy na ⟨a, b⟩?', R`Kandidáti jsou nulové body derivace, body, kde derivace neexistuje, a krajní body. Spojitá funkce maximum i minimum má (Věta 31), takže stačí porovnat hodnoty v kandidátech.`]
+],
+v41: [
+  ['k', 'Kde se použije věta o nabývání extrémů?', R`Dá maximum \(M\) a minimum \(m\) na \(\langle a,b\rangle\). Proto potřebuju spojitost na celém uzavřeném intervalu.`],
+  ['k', 'Proč je aspoň jeden extrém uvnitř intervalu?', R`Není-li \(f\) konstantní, existuje \(x\) s \(f(x)\ne f(a)=f(b)\). Je-li \(f(x)>f(a)\), je maximum větší než obě krajní hodnoty, takže se nabývá uvnitř. Je-li menší, platí totéž pro minimum.`],
+  ['k', 'Proč berete konstantní funkci zvlášť?', R`Tam se maximum i minimum nabývá i v krajních bodech a předchozí úvaha nic nedá. Derivace je ale nulová všude, takže stačí libovolné \(\xi\in(a,b)\).`],
+  ['p', 'Ukažte, že bez spojitosti v krajním bodě věta neplatí.', R`\(f(x)=x\) na \(\langle0,1)\), \(f(1)=0\). Platí \(f(0)=f(1)\), ale uvnitř je \(f'=1\).`],
+  ['p', 'A bez derivace v jediném bodě?', R`\(|x|\) na \(\langle-1,1\rangle\): krajní hodnoty se rovnají, ale derivace je jen \(\pm1\) a v nule neexistuje.`],
+  ['p', R`Musí mít \(f\) derivaci i v bodech \(a,b\)?`, R`Nemusí, stačí tam spojitost. Například \(\sqrt{1-x^2}\) na \(\langle-1,1\rangle\) nemá v krajních bodech vlastní derivaci a \(\xi=0\) vyjde.`],
+  ['c', R`Je \(\xi\) jediné?`, R`Nemusí být: \(\sin x\) na \(\langle0,2\pi\rangle\) má nulovou derivaci v \(\frac\pi2\) i v \(\frac{3\pi}2\).`],
+  ['m', 'Co věta říká geometricky?', R`Když graf začíná a končí ve stejné výšce, má někde uvnitř vodorovnou tečnu.`],
+  ['u', 'Kde větu použijete?', R`V důkazu Lagrangeovy věty. A k počtu kořenů: mezi dvěma kořeny \(f\) leží kořen \(f'\), takže když je \(f'\ne0\) na intervalu, má tam \(f\) nejvýš jeden kořen.`]
+],
+v42: [
+  ['k', R`Jak jste přišli na funkci \(g\)?`, R`Chci použít Rolleovu větu, takže potřebuju stejné hodnoty v krajních bodech. Proto od \(f\) odečtu přímku se směrnicí sečny. Tím zmizí rozdíl \(f(b)-f(a)\).`],
+  ['k', R`Ověřte, že \(g(a)=g(b)\).`, R`V bodě \(a\) se odečítá nula, takže \(g(a)=f(a)\). V bodě \(b\) se \(b-a\) zkrátí, takže \(g(b)=f(b)-(f(b)-f(a))=f(a)\).`],
+  ['k', R`Proč má \(g\) derivaci a proč je spojitá?`, R`Lineární funkce je spojitá a má všude vlastní derivaci. Rozdíl s \(f\) si proto spojitost na \(\langle a,b\rangle\) i derivaci v \((a,b)\) zachová.`],
+  ['m', 'Co věta říká geometricky?', R`Někde uvnitř je tečna rovnoběžná se sečnou spojující krajní body grafu.`],
+  ['p', 'Ukažte, že bez derivace v jednom bodě věta neplatí.', R`\(|x|\) na \(\langle-1,2\rangle\): směrnice sečny je \(\frac{2-1}3=\frac13\), ale derivace je jen \(\pm1\).`],
+  ['p', 'A bez spojitosti v krajním bodě?', R`\(f(0)=1\) a \(f(x)=0\) pro \(x\in(0,1\rangle\). Směrnice sečny je \(-1\), ale uvnitř je \(f'=0\).`],
+  ['c', R`Víte, kde bod \(\xi\) leží?`, R`Obecně jen to, že leží uvnitř \((a,b)\), a nemusí být jediný. Pro \(f(x)=x^2\) vyjde přesně střed \(\xi=\frac{a+b}2\).`],
+  ['m', 'Jak souvisí s Rolleovou větou?', R`Rolleova věta je její zvláštní případ pro \(f(a)=f(b)\), kdy je sečna vodorovná. Důkaz jde opačně: Lagrange se převádí na Rolleho.`],
+  ['u', 'Kde větu použijete?', R`U znaménka derivace a monotonie, jednostranné derivace, konvexity a inflexe. A v odhadech: \(|\sin x-\sin y|=|\cos\xi|\,|x-y|\le|x-y|\).`]
+],
+v43: [
+  ['k', R`Proč používáte Lagrangeovu větu, a ne definici derivace v bodě \(x\)?`, R`Z definice jde porovnat hodnoty jen s jedním pevným bodem, a to jen blízko něj. Rostoucí funkce ale vyžaduje \(f(x)\lt f(y)\) pro každou dvojici \(x\lt y\). Lagrange dá rovnost pro libovolné dva body.`],
+  ['k', 'Ověřte předpoklady Lagrangeovy věty.', R`\(\langle x,y\rangle\subset J\), protože \(J\) je interval. \(f\) je tam spojitá a body \((x,y)\) jsou vnitřní body \(J\), takže v nich derivace existuje.`],
+  ['k', R`O čem rozhodne znaménko \(f'(\xi)\), když \(\xi\) neznáte?`, R`Na poloze \(\xi\) nezáleží, \(f'\) má stejné znaménko všude uvnitř \(J\). Protože \(y-x>0\), má \(f(y)-f(x)\) stejné znaménko jako \(f'(\xi)\).`],
+  ['p', 'Proč musí být J interval?', R`\(f(x)=-\frac1x\) má na \((-\infty,0)\cup(0,+\infty)\) kladnou derivaci \(\frac1{x^2}\), ale \(f(-1)=1>f(1)=-1\).`],
+  ['c', 'Platí opačná implikace?', R`U neostrých ano: neklesající funkce s derivací má \(f'\ge0\). U ostrých ne: \(x^3\) je rostoucí a \(f'(0)=0\).`],
+  ['c', R`Co plyne z \(f'=0\) na intervalu?`, R`\(f\) je konstantní. Podle věty je zároveň neklesající i nerostoucí.`],
+  ['p', 'Potřebujete derivaci v krajních bodech J?', R`Ne, stačí spojitost. \(\sqrt x\) je na \(\langle0,+\infty)\) rostoucí, i když v nule vlastní derivaci nemá.`],
+  ['c', R`Stačí \(f'(x_0)>0\) v jednom bodě, aby \(f\) rostla na okolí \(x_0\)?`, R`Nestačí. \(f(x)=x+2x^2\sin\frac1x\), \(f(0)=0\) má \(f'(0)=1\), ale \(f'(x)=1+4x\sin\frac1x-2\cos\frac1x\) mění znaménko libovolně blízko nuly.`]
+],
+v44: [
+  ['d', R`Jaký je rozdíl mezi \(f'_+(a)\) a \(\lim_{x\to a+}f'(x)\)?`, R`\(f'_+(a)\) je limita rozdílového podílu v bodě \(a\). Druhý výraz je limita hodnot derivace v bodech vedle \(a\). Věta říká, kdy se rovnají.`],
+  ['k', R`Proč smíte použít Lagrangeovu větu na \(\langle a,a+h\rangle\)?`, R`V bodě \(a\) je \(f\) spojitá zprava z předpokladu, v ostatních bodech je spojitá díky vlastní derivaci (Věta 36). Uvnitř derivaci má.`],
+  ['k', R`Proč je \(f'(\xi_h)\) blízko \(A\)?`, R`\(\xi_h\) leží mezi \(a\) a \(a+h\), takže je k bodu \(a\) ještě blíž než \(a+h\). Pro \(h\lt\delta\) je \(\xi_h\in(a,a+\delta)\), kde platí \(f'(x)\in B(A,\varepsilon)\).`],
+  ['p', R`Proč musí být \(f\) v \(a\) spojitá zprava?`, R`Pro \(\operatorname{sgn}x\) je \(\lim_{x\to0+}f'(x)=0\), ale \(f'_+(0)=\lim_{h\to0+}\frac1h=+\infty\). Spojitost v nule chybí a závěr neplatí.`],
+  ['c', R`Co když \(\lim_{x\to a+}f'(x)\) neexistuje?`, R`Věta nic neříká a derivace může existovat. \(f(x)=x^2\sin\frac1x\), \(f(0)=0\) má \(f'(0)=0\), ale \(f'(x)=2x\sin\frac1x-\cos\frac1x\) v nule limitu nemá. Pak se počítá z definice.`],
+  ['c', R`Smí být \(A\) nekonečné?`, R`Ano, důkaz je zapsaný přes okolí \(B(A,\varepsilon)\). Příklad: pro \(\sqrt x\) je \(\lim_{x\to0+}\frac1{2\sqrt x}=+\infty=f'_+(0)\).`],
+  ['u', 'Kdy větu v příkladech použijete?', R`U funkcí s absolutní hodnotou nebo zadaných po částech a u krajních bodů, třeba arcsin v \(\pm1\): zderivuju vedle bodu, ověřím spojitost a spočítám limitu derivace.`]
+],
+l46: [
+  ['d', 'Definujte konvexní funkci.', R`\(f\) je konvexní na \(I\), když \(f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)\) pro všechna \(x,y\in I\) a \(\lambda\in\langle0,1\rangle\). Graf leží pod sečnou nebo na ní.`],
+  ['m', 'Co lemma říká geometricky?', R`Směrnice sečen zleva doprava neklesají: sečna přes \(x_1,x_2\) má menší nebo stejnou směrnici jako sečna přes \(x_2,x_3\).`],
+  ['k', R`Jak vyjádříte \(x_2\) pomocí \(x_1\) a \(x_3\)?`, R`\(x_2=\lambda x_1+(1-\lambda)x_3\), kde \(\lambda=\frac{x_3-x_2}{x_3-x_1}\). Protože \(x_1\lt x_2\lt x_3\), je \(\lambda\in(0,1)\).`],
+  ['k', R`Co je číslo \(z\) a proč platí prostřední rovnost?`, R`\(z=\lambda f(x_1)+(1-\lambda)f(x_3)\) je výška sečny nad \(x_2\). Body \([x_1,f(x_1)]\), \([x_2,z]\), \([x_3,f(x_3)]\) leží na jedné přímce, takže směrnice obou částí je stejná.`],
+  ['k', R`Jak z \(f(x_2)\le z\) plynou obě krajní nerovnosti?`, R`Vlevo je \(f(x_2)\) v čitateli s plusem, takže nahrazením větším \(z\) zlomek vzroste. Vpravo je s minusem, takže nahrazením \(z\) menším \(f(x_2)\) zlomek taky vzroste. Jmenovatele jsou kladné.`],
+  ['k', R`Proč v opačném směru smíte násobit \(\lambda(1-\lambda)(y-x)\)?`, R`Je to kladné číslo, protože \(\lambda\in(0,1)\) a \(x\lt y\). Směr nerovnosti se nezmění. Pro \(\lambda=0\), \(\lambda=1\) nebo \(x=y\) nerovnost platí triviálně.`],
+  ['m', 'Jak vypadá lemma pro ryze konvexní a pro konkávní funkci?', R`Pro ryze konvexní s ostrou nerovností \(\lt\), pro konkávní s \(\ge\), pro ryze konkávní s \(>\).`],
+  ['c', 'Musí mít konvexní funkce derivaci?', R`Nemusí: \(|x|\) je konvexní a v nule derivaci nemá.`],
+  ['u', 'Proč lemma dokazujete?', R`Ve Větě 47 mám informace o derivaci, tedy o směrnicích. Lemma převádí konvexitu z polohy grafu právě na směrnice, a na ty se dá použít Lagrangeova věta.`]
+],
+v47: [
+  ['k', R`Proč je \(f'\) rostoucí?`, R`Její derivace \(f''\) je na \((a,b)\) vlastní a kladná. \(f'\) je proto spojitá (Věta 36) a podle Věty 43 roste.`],
+  ['k', 'Kde a proč používáte Lagrangeovu větu?', R`Na \(\langle x_1,x_2\rangle\) a \(\langle x_2,x_3\rangle\). Převede směrnice sečen na hodnoty \(f'(\xi)\) a \(f'(\eta)\), a o \(f'\) vím, že roste.`],
+  ['k', R`Proč \(\xi\lt\eta\)?`, R`\(\xi\in(x_1,x_2)\) a \(\eta\in(x_2,x_3)\), takže \(\xi\lt x_2\lt\eta\).`],
+  ['k', R`Proč je \(f\) spojitá, když předpokládáte jen \(f''\)?`, R`Vlastní \(f''\) existuje, takže \(f'\) je na \((a,b)\) vlastní, a podle Věty 36 je \(f\) spojitá.`],
+  ['k', R`Jak vyřídíte \(f''\lt0\)?`, R`\((-f)''>0\), takže \(-f\) je ryze konvexní. Vynásobením \(-1\) se nerovnost otočí a \(f\) je ryze konkávní.`],
+  ['c', R`Musí mít ryze konvexní funkce \(f''>0\) všude?`, R`Nemusí: \(x^4\) je ryze konvexní na \(\mathbb R\), ale \(f''(0)=0\).`],
+  ['p', 'Proč je důležité, že jde o jeden interval?', R`\(f(x)=x^2-|x|\) má \(f''=2>0\) na \((-1,0)\) i na \((0,1)\), ale na \((-1,1)\) konvexní není: \(f(0)=0\), přitom \(f(\pm\frac12)=-\frac14\), takže graf leží v nule nad sečnou.`],
+  ['u', 'Uveďte příklady.', R`\((e^x)''=e^x>0\), takže exponenciála je ryze konvexní na \(\mathbb R\). \((\log x)''=-\frac1{x^2}\lt0\), takže logaritmus je ryze konkávní na \((0,+\infty)\).`]
+],
+v48: [
+  ['d', 'Definujte inflexní bod.', R`\(f\) má v \(a\) vlastní derivaci, tedy tečnu, a existuje \(\Delta>0\) tak, že na jedné straně, na \((a-\Delta,a)\), leží graf pod tečnou a na druhé, na \((a,a+\Delta)\), nad ní, nebo naopak.`],
+  ['k', R`Co plyne z \(f''(a)>0\)?`, R`\(\lim_{x\to a}\frac{f'(x)-f'(a)}{x-a}>0\), takže podíl je kladný na nějakém prstencovém okolí (Věta 24 (i)). Vpravo je \(f'(x)>f'(a)\), vlevo \(f'(x)\lt f'(a)\).`],
+  ['k', 'Jak zjistíte polohu grafu vůči tečně?', R`Podle Lagrange je \(f(y)-f(a)=f'(\xi)(y-a)\). Výška grafu nad tečnou je \((f'(\xi)-f'(a))(y-a)\), a oba činitelé mají na každé straně stejné znaménko. Graf je tedy z obou stran nad tečnou.`],
+  ['k', R`Proč smíte použít Lagrangeovu větu, když mluvíte jen o \(f''(a)\)?`, R`Aby \(f''(a)\) existovala, musí mít \(f\) vlastní derivaci na nějakém okolí \(a\). Tam je pak i spojitá (Věta 36).`],
+  ['k', R`Co s případem \(f''(a)\lt0\)?`, R`Bod \(a\) je inflexní i pro \(-f\) a \((-f)''(a)>0\). To už je vyloučené.`],
+  ['c', R`Když je \(f''(a)=0\), je v \(a\) inflexe?`, R`Nemusí být: \(x^4\) má \(f''(0)=0\), ale graf je z obou stran nad tečnou \(y=0\). Podmínka je jen nutná.`],
+  ['c', R`Ukažte inflexi v bodě, kde \(f''\) neexistuje.`, R`\(f(x)=x|x|\) v nule. \(f'(x)=2|x|\), takže \(f''(0)\) neexistuje. Tečna je \(y=0\), vlevo je graf pod ní a vpravo nad ní.`],
+  ['u', 'S čím větu srovnáte?', R`S nutnou podmínkou extrému (Věta 40), jen o derivaci výš. Obě dávají kandidáty: extrém hledám mezi nulovými body \(f'\), inflexi mezi nulovými body \(f''\) a body, kde \(f''\) neexistuje.`]
+],
+v49: [
+  ['k', R`Proč má \(f'\) v bodě \(z\) ostré maximum?`, R`Na \((a,z)\) je \(f''>0\), takže \(f'\) roste na \((a,z\rangle\). Na \((z,b)\) je \(f''\lt0\), takže klesá na \(\langle z,b)\). Všude mimo \(z\) je proto \(f'(x)\lt f'(z)\).`],
+  ['p', R`K čemu je spojitost \(f'\) v bodě \(z\)?`, R`Věta 43 chce spojitost na celém intervalu a derivaci jen uvnitř. Díky ní dostanu monotonii \(f'\) i včetně bodu \(z\), na \((a,z\rangle\) a \(\langle z,b)\), i když o \(f''(z)\) nic nevím.`],
+  ['k', R`Proč je graf vpravo od \(z\) pod tečnou?`, R`Lagrange: \(\frac{f(y)-f(z)}{y-z}=f'(\eta)\lt f'(z)\). Vynásobím kladným \(y-z\) a dostanu \(f(y)\lt f(z)+f'(z)(y-z)\).`],
+  ['k', 'A proč je vlevo nad tečnou, když je nerovnost pro f′ stejná?', R`Pro \(x\lt z\) je \(\frac{f(z)-f(x)}{z-x}=f'(\xi)\lt f'(z)\). Po vynásobení kladným \(z-x\) je \(f(z)-f(x)\lt f'(z)(z-x)\), tedy \(f(x)>f(z)+f'(z)(x-z)\).`],
+  ['c', R`Potřebujete, aby existovala \(f''(z)\)?`, R`Ne, předpoklady o ní nemluví. Když existuje, je podle Věty 48 nulová.`],
+  ['c', R`Stačí \(f''(z)=0\) bez změny znaménka?`, R`Nestačí: \(x^4\) má \(f''(0)=0\), ale \(f''\ge0\) všude a inflexe tam není.`],
+  ['c', 'Co když jsou znaménka obráceně?', R`Platí totéž, větu použiju na \(-f\). Příklad: \(x^3\) v nule, \(f''(x)=6x\).`],
+  ['c', R`Je nula inflexní bod \(\sqrt[3]x\)?`, R`Podle naší definice ne. \(f''\) v nule sice mění znaménko, ale \(f'(0)=+\infty\) není vlastní, takže \(f'\) není v nule spojitá a předpoklady neplatí.`],
+  ['u', 'Uveďte příklad.', R`\(\sin x\) v nule: \(f''(x)=-\sin x\) je na \((-\pi,0)\) kladná a na \((0,\pi)\) záporná. Tečna je \(y=x\).`]
+],
+t50: [
+  ['d', R`Definujte asymptotu v \(+\infty\).`, R`Přímka \(y=kx+q\), \(k,q\in\mathbb R\), pro kterou \(\lim_{x\to+\infty}(f(x)-kx-q)=0\). Svislý rozdíl mezi grafem a přímkou jde k nule.`],
+  ['k', R`Proč je \(k=\lim\frac{f(x)}x\)?`, R`Napíšu \(f(x)=kx+q+r(x)\), kde \(r(x)\to0\). Po vydělení \(x\) je \(\frac{f(x)}x=k+\frac qx+\frac{r(x)}x\to k\).`],
+  ['k', 'Proč v opačném směru stačí druhá limita?', R`Z \(f(x)-kx\to q\) plyne \(f(x)-kx-q\to0\), a to je definice asymptoty. Z první limity se \(k\) teprve zjistí.`],
+  ['c', R`Stačí k existenci asymptoty, že \(\lim\frac{f(x)}x\) je konečná?`, R`Nestačí. Pro \(\log x\) je \(\lim\frac{\log x}x=0\), ale \(\log x-0\cdot x\to+\infty\), takže \(q\) neexistuje a asymptota taky ne.`],
+  ['c', 'Může graf asymptotu protínat?', R`Ano, i nekonečněkrát: \(\frac{\sin x}x\) má v \(+\infty\) asymptotu \(y=0\) a protíná ji v každém násobku \(\pi\).`],
+  ['c', R`Může mít funkce v \(+\infty\) dvě různé asymptoty?`, R`Nemůže. Čísla \(k\) a \(q\) jsou limity a limita je jen jedna (Věta 20).`],
+  ['c', R`Jsou asymptoty v \(+\infty\) a \(-\infty\) stejné?`, R`Nemusí být: \(\sqrt{x^2+1}\) má v \(+\infty\) asymptotu \(y=x\) a v \(-\infty\) asymptotu \(y=-x\). Proto se počítají zvlášť.`],
+  ['u', R`Najděte asymptotu funkce \(\frac{x^2+1}{x-1}\) v \(+\infty\).`, R`\(k=\lim\frac{x^2+1}{x^2-x}=1\), \(q=\lim\Big(\frac{x^2+1}{x-1}-x\Big)=\lim\frac{x+1}{x-1}=1\). Asymptota je \(y=x+1\).`]
+],
+/* věty jen se zněním: ptá se na předpoklady a použití, ne na důkaz */
+v5: [
+  ['d', R`Kolik je \([2{,}7]\), \([-2{,}7]\) a \([5]\)?`, R`\(2\), \(-3\) a \(5\). U záporných čísel pozor: hledám celé číslo pod \(r\), ne uříznutí desetin.`],
+  ['z', R`Proč je jedna nerovnost ostrá a druhá neostrá?`, R`Aby bylo \(k\) jediné. S \(k\le r\le k+1\) by pro \(r=5\) vyhovovalo \(k=5\) i \(k=4\). S \(k\lt r\lt k+1\) by pro \(r=5\) nevyhovovalo žádné.`],
+  ['m', 'Jak vypadá graf celé části a kde je nespojitá?', R`Schody výšky 1. V každém celém čísle má skok: limita zleva je o 1 menší než hodnota, zprava je spojitá.`],
+  ['u', 'Kde celou část použijete?', R`V Archimédově vlastnosti (\(n=[x]+1\)) a v hustotě \(\mathbb Q\) (\(m=[na]+1\)).`]
+],
+v12p: [
+  ['d', 'Které výrazy definované nejsou?', R`\(\infty-\infty\), \(0\cdot(\pm\infty)\), \(\frac{\pm\infty}{\pm\infty}\) a \(\frac A0\).`],
+  ['c', 'Znamená nedefinovaný výraz, že limita neexistuje?', R`Ne, jen že ji věta nedá. \((n+2)-n\to2\), \(2n-n\to+\infty\), \(n-2n\to-\infty\). Limitu musím najít úpravou.`],
+  ['c', R`Kolik je \(\lim\frac{b_n}{a_n}\), když \(b_n\to5\) a \(a_n\to-\infty\)?`, R`\(\frac5{-\infty}=0\), to definované je.`],
+  ['c', R`Co s výrazem typu \(\frac10\)?`, R`Věta 12′ nic neřekne. Je-li jmenovatel od jistého indexu kladný, pomůže Věta 16 (vyjde \(+\infty\)). Když znaménko nekonečněkrát střídá, limita neexistuje.`]
+],
+v27: [
+  ['p', R`Proč musí být \(x_n\ne c\)?`, R`Limita se na hodnotu v \(c\) nedívá. Pro \(f(x)=0\) mimo nulu a \(f(0)=1\) je \(\lim_{x\to0}f=0\), ale pro \(x_n=0\) je \(f(x_n)=1\).`],
+  ['c', R`Kdy se podmínka \(x_n\ne c\) dá vynechat?`, R`Když je \(f\) v \(c\) spojitá. Pak \(f(x_n)\to f(c)\) platí i pro posloupnosti, které hodnoty \(c\) nabývají.`],
+  ['u', R`Ukažte, že \(\lim_{x\to0}\sin\frac1x\) neexistuje.`, R`Pro \(x_n=\frac1{2\pi n}\) je \(\sin\frac1{x_n}=0\), pro \(y_n=\frac1{2\pi n+\pi/2}\) je \(\sin\frac1{y_n}=1\). Obě jdou k nule a jsou nenulové. Kdyby limita existovala, musely by obě posloupnosti hodnot mít tu samou limitu.`],
+  ['c', R`Stačí k důkazu \(\lim f=A\) ověřit jednu posloupnost?`, R`Nestačí. Pro \(\sin\frac1x\) a \(x_n=\frac1{2\pi n}\) vyjde 0, a přesto limita neexistuje.`]
+],
+d25: [
+  ['p', R`K čemu je předpoklad \(g(I)\subset J\)?`, R`Aby šlo do \(f\) dosadit. Bez něj složená funkce nemusí být definovaná: \(\sqrt{x-1}\) na \(\langle0,2\rangle\).`],
+  ['z', R`Proč se nemusí ověřovat podmínka (P)?`, R`\(f\) je spojitá, takže platí podmínka (S) a limitu lze „přenést dovnitř“.`],
+  ['d', 'Co znamená spojitost v krajním bodě intervalu?', R`Jen jednostranná: v levém krajním bodě spojitost zprava, v pravém zleva.`],
+  ['u', 'Uveďte příklad.', R`\(e^{\sin x}\) je spojitá na \(\mathbb R\): sinus je spojitý na \(\mathbb R\), jeho hodnoty leží v \(\mathbb R\) a exponenciála je tam spojitá.`]
+],
+exp: [
+  ['d', 'Jak je exponenciála zavedená?', R`Jako inverzní funkce k logaritmu: \(\exp x=y\) právě když \(\log y=x\).`],
+  ['z', R`Proč je obor hodnot \((0,+\infty)\)?`, R`Obor hodnot inverzní funkce je definiční obor té původní, a logaritmus je definovaný na \((0,+\infty)\).`],
+  ['z', R`Jak zdůvodníte \(e^{x+y}=e^xe^y\)?`, R`Podle (L3) je \(\log(e^xe^y)=\log e^x+\log e^y=x+y\). Číslo \(e^xe^y\) má tedy logaritmus \(x+y\), a to je právě \(e^{x+y}\).`],
+  ['z', 'Proč je exponenciála spojitá a rostoucí?', R`Podle Věty 33 je inverzní funkce ke spojité rostoucí funkci na intervalu taky spojitá a rostoucí.`],
+  ['u', R`Jak se definuje \(a^b\) a pro která \(a\)?`, R`\(a^b=e^{b\log a}\) pro \(a>0\) a \(b\in\mathbb R\). Pro \(a\le0\) není \(\log a\) definovaný.`]
+],
+v35: [
+  ['d', R`Jak se zavede kosinus a tangens?`, R`\(\cos x=\sin(\frac\pi2-x)\) a \(\operatorname{tg}x=\frac{\sin x}{\cos x}\) tam, kde \(\cos x\ne0\).`],
+  ['z', R`Odvoďte z vlastností, že \(\sin\frac\pi2=1\).`, R`(S4) pro \(x=\frac\pi2\), \(y=0\): \(\sin\frac\pi2=\sin^2\frac\pi2+\sin^20=\sin^2\frac\pi2\). Podle (S2) a (S3) je \(\sin\frac\pi2>\sin0=0\), takže můžu krátit a vyjde 1.`],
+  ['z', R`Proč se arcsin zavádí jen z intervalu \(\langle-\frac\pi2,\frac\pi2\rangle\)?`, R`Na celém \(\mathbb R\) sinus prostý není, na tomhle intervalu roste (S2), takže inverzi má. Proto \(\arcsin(\sin\pi)=0\), a ne \(\pi\).`],
+  ['u', R`K čemu je limita \(\lim_{x\to0}\frac{\sin x}x=1\)?`, R`Plyne z ní derivace sinu. V nule je to přímo \(\sin'(0)=\cos0=1\).`]
+],
+v45: [
+  ['p', 'Co musíte ověřit, než pravidlo použijete?', R`Že jde o typ \(\frac00\), nebo \(|g|\to\infty\), že na prstencovém okolí existují vlastní \(f',g'\) a \(g'\ne0\), a že existuje \(\lim\frac{f'}{g'}\).`],
+  ['c', R`Co se stane, když typ \(\frac00\) nebo \(\frac{\cdot}{\infty}\) nenastane?`, R`Vyjde nesmysl: \(\lim_{x\to0}\frac{x+1}{x+2}=\frac12\), ale podíl derivací je 1.`],
+  ['c', R`Když \(\lim\frac{f'}{g'}\) neexistuje, neexistuje ani \(\lim\frac fg\)?`, R`To z pravidla neplyne. Pro \(x\to+\infty\) je \(\frac{x+\sin x}x\to1\), ale podíl derivací \(1+\cos x\) limitu nemá.`],
+  ['c', R`Musí v případě (ii) jít k nekonečnu i \(f\)?`, R`Nemusí, stačí \(|g|\to\infty\).`],
+  ['c', R`Smí se pravidlem počítat \(\lim_{x\to0}\frac{\sin x}x\)?`, R`Výsledek vyjde, ale je to kruh: derivace sinu se odvozuje právě z téhle limity.`],
+  ['z', R`Derivuje se podíl \(\frac fg\)?`, R`Ne, zvlášť čitatel a zvlášť jmenovatel. Vzorec pro derivaci podílu se nepoužívá.`]
+]
+};
+for (const p of PROOFS) if (OTZ[p.id]) p.ask = Object.keys(OTZ_DRUH).flatMap(t => OTZ[p.id].filter(x => x[0] === t)).map(([t, q, a]) => [q, a, t]);
+
 /* ---------- obrázky a animace k důkazům ---------- */
 const figScale = () => (window.innerWidth || 1000) < 560 ? .62 : 1;
 function mkFig(w, h, xr, yr, pad = { l: 34, r: 14, t: 14, b: 26 }) {
@@ -11345,7 +11859,7 @@ function vidSec(p) {
 }
 
 /* generuje pdf-src/vyrobit-pdf.sh, needitovat ručně */
-const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 83 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 9 }, tahak: { f: 'matematika-1-tahak.pdf', n: 21 }, myslenky: { f: 'matematika-1-dukazy-podle-prednasek.pdf', n: 54 } };
+const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 108 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 9 }, tahak: { f: 'matematika-1-tahak.pdf', n: 21 }, myslenky: { f: 'matematika-1-dukazy-podle-prednasek.pdf', n: 54 } };
 
 /* ---------- PDF ke stažení ---------- */
 /* Soubory vyrábí pdf-src/vyrobit-pdf.sh do pdf/. Na běžném webu je to obyčejný odkaz ke stažení,
@@ -11392,7 +11906,7 @@ function viewTisk() {
 /* ---------- Důkazy: osnova + samostatná stránka každého důkazu ----------
    Data (dk1–dk4.js): stmt, plain, method [..], idea, need [{t, ref}], goal,
    steps [{ g (část důkazu), h (co dělám), p (text), m (display TeX), why (proč to platí), use [id] }],
-   end, say (jak to říct u zkoušky), pit [..], ask [[otázka, odpověď]] */
+   end, say (jak to říct u zkoušky), pit [..], ask [[otázka, odpověď, druh]] (plní otazky.js) */
 const PROOF_RE = /^dukaz-([a-z0-9-]+)$/;
 const proofById = id => PROOFS.find(p => p.id === id);
 const plural = (n, a, b, c) => n === 1 ? a : n > 1 && n < 5 ? b : c;
@@ -11552,6 +12066,17 @@ function proofParts(p) {
   return parts;
 }
 
+/* otázky zkoušejícího: otázka je vidět, odpověď se odkryje (stránka důkazu i Důkazy lidsky) */
+const qaAll = open => open ? 'Skrýt odpovědi' : 'Ukázat všechny odpovědi';
+const askList = p => `<div class="qa-l"><p class="qa-top"><span class="muted">Nejdřív si odpověz nahlas, pak odkryj.</span><button type="button" class="more" data-qaall aria-expanded="false">${qaAll(false)}</button></p>
+${p.ask.map(([q, a, t]) => `<details class="qa"><summary><span class="qa-q">${t ? `<small>${OTZ_DRUH[t]}</small>` : ''}<span>${q}</span></span></summary><p>${a}</p></details>`).join('')}</div>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-qaall]'); if (!b) return;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.closest('.qa-l').querySelectorAll('details.qa').forEach(d => { d.open = open; });
+  b.setAttribute('aria-expanded', open); b.textContent = qaAll(open);
+});
+
 function viewProof(p) {
   const known = knownSet(), isK = !!known[p.id];
   const idx = PROOFS.indexOf(p), prev = PROOFS[idx - 1], next = PROOFS[idx + 1];
@@ -11569,7 +12094,7 @@ ${quiz ? '<button class="pill sm ghost reveal" data-act="reveal">Odkrýt krok</b
   const rail = `<nav class="pp-rail" aria-label="Obsah důkazu"><span class="lbl">Obsah</span><ol>
 <li><a href="#s-veta" data-sec="s-veta">Věta</a></li><li><a href="#s-kostra" data-sec="s-kostra">Kostra</a></li>
 ${n ? `<li><a href="#s-dukaz" data-sec="s-dukaz">Důkaz · ${n} ${plural(n, 'krok', 'kroky', 'kroků')}</a></li>` : ''}
-${p.say ? '<li><a href="#s-say" data-sec="s-say">Nahlas u zkoušky</a></li>' : ''}${p.pit && p.pit.length ? '<li><a href="#s-pit" data-sec="s-pit">Pozor</a></li>' : ''}${p.ask && p.ask.length ? '<li><a href="#s-ask" data-sec="s-ask">Otázky</a></li>' : ''}${VID[p.id] ? '<li><a href="#s-vid" data-sec="s-vid">Přednáška</a></li>' : ''}</ol>
+${p.say ? '<li><a href="#s-say" data-sec="s-say">Nahlas u zkoušky</a></li>' : ''}${p.pit && p.pit.length ? '<li><a href="#s-pit" data-sec="s-pit">Pozor</a></li>' : ''}${p.ask && p.ask.length ? '<li><a href="#s-ask" data-sec="s-ask">Otázky · ' + p.ask.length + '</a></li>' : ''}${VID[p.id] ? '<li><a href="#s-vid" data-sec="s-vid">Přednáška</a></li>' : ''}</ol>
 ${n > 1 ? `<div class="seg" role="group" aria-label="Režim"><button data-act="pmode" data-q="0" aria-pressed="${!quiz}">Čtení</button><button data-act="pmode" data-q="1" aria-pressed="${quiz}">Zkoušení</button></div>` : ''}</nav>`;
 
   const sec = (id, lbl, body, cls = '') => `<section class="pp-sec ${cls}" id="${id}"><h2 class="pp-h">${lbl}</h2>${body}</section>`;
@@ -11586,7 +12111,7 @@ ${steps}${p.end ? `<p class="qed"><span aria-hidden="true">∎</span> ${p.end}</
     ? `<details class="qa"><summary>Nejdřív to zkus říct sám, pak odkryj</summary><blockquote class="say">${p.say}</blockquote></details>`
     : `<blockquote class="say">${p.say}</blockquote><p class="muted small">Tohle je důkaz v kostce. Řekni ho nahlas vlastními slovy a pak si ho napiš.</p>`, 'pp-say');
   if (p.pit && p.pit.length) main += sec('s-pit', 'Pozor u zkoušky', `<ul class="pit">${p.pit.map(t => `<li>${t}</li>`).join('')}</ul>`, 'pv-pit');
-  if (p.ask && p.ask.length) main += sec('s-ask', 'Na co se může zkoušející zeptat', p.ask.map(([q, a]) => `<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join(''));
+  if (p.ask && p.ask.length) main += sec('s-ask', 'Na co se může zkoušející zeptat', askList(p));
   if (VID[p.id] || RUK[p.id]) main += `<div id="s-vid" class="pp-sec">${vidSec(p)}${RUK[p.id] ? `<div>${rukBtn(p, 'pill sm ghost')}</div>` : ''}</div>`;
   main += `<div class="pp-done">${p.nop ? '' : `<button class="known big" data-known="${p.id}" aria-pressed="${isK}">${isK ? '✓ Umím' : 'Umím tuhle větu'}</button>`}</div>`;
 
@@ -13864,7 +14389,7 @@ const ldParts = (L, row) => L.parts.map(([t, note, rows]) => `<section class="ld
 const ldVid = p => (VID[p.id] || []).map(c => vLink(c, 'pill sm ghost vid-open', `<span aria-hidden="true">▶</span><span>Na přednášce · ${c.ap ? 'asi ' : ''}od ${vFmt(c.s)}${c.n ? ` (${c.n})` : ''}</span>`)).join('');
 const ldMat = p => VID[p.id] || RUK[p.id] ? `<section class="ld-mat"><h2 class="h3">${VID[p.id] && RUK[p.id] ? 'Přednáška a rukopis' : VID[p.id] ? 'Přednáška' : 'Rukopis'}</h2>${vidSec(p)}${RUK[p.id] ? `<div>${rukBtn(p)}</div>` : ''}</section>` : '';
 
-const LID_TABS = [['Myšlenka', 'ld-idea'], ['Důkaz', 'ld-proof'], ['Z hlavy', 'ld-test']];
+const LID_TABS = [['Myšlenka', 'ld-idea'], ['Důkaz', 'ld-proof'], ['Z hlavy', 'ld-test'], ['Otázky', 'ld-ask']];
 
 function viewLidList() {
   const known = knownSet(), all = lidList(), f = state.lidF || 'all';
@@ -13901,6 +14426,7 @@ ${ldMat(p)}
   const test = `<p class="ld-lead">Napiš důkaz na papír podle otázek. Nápověda ti řekne, co potřebuješ a co máš. Krok z toho odvodíš sám.</p>
 ${ldParts(L, r => { n++; return `<div class="ld-row2"><h3>${r.q}</h3><div class="ld-btn"><button type="button" class="pill sm ghost" data-lidshow="h" data-n="${n}">Nápověda</button><button type="button" class="pill sm ghost" data-lidshow="w" data-n="${n}">Ukázat</button></div><div class="ld-in"><div data-slot="h" aria-live="polite"></div><div data-slot="w" aria-live="polite"></div></div></div>`; })}
 <div class="ctas"><button type="button" class="known big" data-known="${p.id}" aria-pressed="${isK}">${isK ? '✓ Umím' : 'Umím tuhle větu'}</button></div>`;
+  const ask = `<section class="ld-part ld-qa"><h2 class="h3">Na co se může zkoušející zeptat</h2>${askList(p)}</section>`;
   const nb = (x, nx) => x ? `<button class="pp-nb${nx ? ' nx' : ''}" data-go="lidsky-${x.id}"><span class="pp-dir">${nx ? 'Další ›' : '‹ Předchozí'}</span><span class="pp-no">${x.no}</span><b>${x.name}</b></button>` : '<span></span>';
   return `<div class="pbar"><div class="in"><button class="more back" data-go="lidsky">‹ Důkazy lidsky</button>
 <span class="pbar-t"><b>${p.no}</b> ${p.name}</span>
@@ -13911,9 +14437,9 @@ ${ldParts(L, r => { n++; return `<div class="ld-row2"><h3>${r.q}</h3><div class=
 <div class="stmt ld-stmt">${p.stmt.replace(/\\\[([\s\S]*?)\\\]/g, (_, t) => mathBox('stmt-m', t))}</div>
 <div class="pf-alt ld-alt">${ldVid(p)}${rukBtn(p)}</div>`)
     + band('alt ld-band', R`<div class="seg ld-tabs" role="tablist" aria-label="Části výkladu">${LID_TABS.map(([t, id], k) => `<button type="button" role="tab" id="${id}-t" aria-controls="${id}" data-lidtab="${k}" aria-selected="${k === cur}" aria-pressed="${k === cur}">${k + 1}. ${t}</button>`).join('')}</div>
-<div class="ld-ps">${[idea, proof, test].map((h, k) => `<div class="ld-p${k === cur ? '' : ' off'}" id="${LID_TABS[k][1]}" role="tabpanel" aria-labelledby="${LID_TABS[k][1]}-t">${h}</div>`).join('')}</div>
+<div class="ld-ps">${[idea, proof, test, ask].map((h, k) => `<div class="ld-p${k === cur ? '' : ' off'}" id="${LID_TABS[k][1]}" role="tabpanel" aria-labelledby="${LID_TABS[k][1]}-t">${h}</div>`).join('')}</div>
 <nav class="pp-next" aria-label="Předchozí a další důkaz">${nb(prev)}${nb(next, true)}</nav>
-<p class="muted small">Stejný důkaz s poznámkami a otázkami zkoušejícího: <button type="button" class="linkbtn" data-ref="${p.id}">${p.no} krok za krokem</button>.</p>`);
+<p class="muted small">Stejný důkaz s poznámkami a podrobným zdůvodněním: <button type="button" class="linkbtn" data-ref="${p.id}">${p.no} krok za krokem</button>.</p>`);
 }
 
 document.addEventListener('click', e => {
@@ -15246,6 +15772,7 @@ window.selfTest = function (seeds = 60) {
     else ok = Math.abs(got - exp) <= 2e-2 * Math.max(1, Math.abs(exp));
     if (!ok || !p.sol) bad.push({ id, s, exp, got, sol: !!p.sol });
   }
+  for (const p of PROOFS) { const r = reqOf(p), n = (p.ask || []).length; if (r !== 'X' && n < 4 || (p.ask || []).some(x => !OTZ_DRUH[x[2]])) bad.push({ id: 'otazky', p: p.id, n }); }
   for (const k of koloSelfTest()) bad.push({ id: 'kolo', k });
   return { checked: Object.keys(FAM).length * seeds, bad: bad.slice(0, 20), nBad: bad.length };
 };
