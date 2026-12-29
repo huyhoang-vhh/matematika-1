@@ -575,15 +575,23 @@ details.sol.flash { animation: solflash 2s ease-out; border-radius: 10px; }
 .prow-main span { font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .prow-meta { display: flex; gap: 6px; align-items: center; }
 .prow-ic { font-size: 11px; color: var(--ink-2); }
-.prow-st { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; }
-.prow.is-known .prow-st { background: var(--ok); box-shadow: none; }
+.prow-st { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 45%, transparent); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; }
+.prow-st { transition: background-color .15s, box-shadow .15s, transform .15s; }
+/* tečka „umím“ leží přes pravý okraj řádku jako vlastní tlačítko na celou výšku */
+.prows > li { position: relative; }
+.prow-chk { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; right: 0; bottom: 0; width: 56px; display: grid; place-items: center; border-radius: 0 14px 14px 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (hover: hover) { .prow-chk:hover .prow-st { box-shadow: inset 0 0 0 2px var(--ok); } }
+.prow-chk[aria-pressed="true"] .prow-st { background: var(--ok); box-shadow: none; color: var(--tile); }
+.prow-chk[aria-pressed="true"] .prow-st::before { content: "✓"; }
+.prow-chk:active .prow-st { transform: scale(.88); }
+.prow-chk:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .mchips { display: flex; flex-wrap: wrap; gap: 6px; }
 .mchip { font-size: 12px; font-weight: 600; letter-spacing: .02em; padding: 3px 9px; border-radius: 99px; background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--link); white-space: nowrap; }
 .mchip.hot { background: color-mix(in srgb, var(--new) 14%, transparent); color: var(--new); }
 @media (max-width: 700px) {
   .plearn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prow { grid-template-columns: 58px minmax(0, 1fr) 22px; gap: 10px; padding: 10px 12px 10px 10px; } .prow-no small { font-size: 9px; }
-  .prow-meta { display: none; }
+  .prow-meta { display: none; } .prow-chk { width: 44px; }
 }
 
 /* lišta stránky důkazu */
@@ -982,7 +990,7 @@ button.step3:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 
 .kc-chk { all: unset; box-sizing: border-box; cursor: pointer; flex: none; width: 54px; display: grid; place-items: center; border-left: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius: 0 16px 16px 0; }
 .kc-chk svg { width: 28px; height: 28px; padding: 4px; box-sizing: border-box; border-radius: 50%; fill: none; stroke: transparent; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 28%, transparent); transition: background-color .2s, box-shadow .2s, stroke .2s; }
 .kc-chk:hover svg { box-shadow: inset 0 0 0 1.5px var(--ok); stroke: color-mix(in srgb, var(--ok) 55%, transparent); }
-.kc-chk[aria-pressed="true"] svg { background: var(--ok); stroke: #fff; box-shadow: none; }
+.kc-chk[aria-pressed="true"] svg { background: var(--ok); stroke: var(--tile); box-shadow: none; }
 .kc-chk:focus-visible { outline: 2px solid var(--blue); }
 .kc.is-known .kc-n { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
 .kfoot { margin-top: 8px; }
@@ -12025,13 +12033,16 @@ async function fitMath(root, fresh = false) {
   }
 }
 
+/* tečka vpravo v řádku: samostatné tlačítko vedle řádku, takže jen označí „umím“ a důkaz neotevře */
+const knownDot = (p, isK) => `<button type="button" class="prow-chk" data-known="${p.id}" aria-pressed="${isK}" aria-label="${esc(((/\d/.test(p.no) ? p.no + ' ' : '') + p.name).replace(/<[^>]*>/g, ''))}: umím" title="${isK ? 'Umím (klikni pro zrušení)' : 'Označit, že umím'}"><span class="prow-st" aria-hidden="true"></span></button>`;
+
 function proofRow(p, known) {
   const isK = !!known[p.id];
   return `<li><button type="button" class="prow ${isK ? 'is-known' : ''}" data-ref="${p.id}">
 <span class="prow-no">${(([k, n]) => `<small>${k}</small>${n ? `<b>${n}</b>` : ''}`)(pKind(p))}</span>
 <span class="prow-main"><b>${p.name}</b><span>${p.plain || ''}</span></span>
 <span class="prow-meta">${reqChip(p)}${VID[p.id] ? '<span class="prow-ic" title="Záznam z přednášky" aria-label="má záznam z přednášky">▶</span>' : ''}</span>
-<span class="prow-st" aria-label="${isK ? 'umím' : 'zatím neumím'}">${isK ? '✓' : ''}</span></button></li>`;
+</button>${knownDot(p, isK)}</li>`;
 }
 
 function viewProofs() {
@@ -14398,10 +14409,10 @@ function viewLidList() {
   const chip = (id, l) => `<button class="chip" data-lidf="${id}" aria-pressed="${f === id}">${l}</button>`;
   const row = p => { const isK = !!known[p.id], [kd, n] = pKind(p); return `<li><button type="button" class="prow ld-row ${isK ? 'is-known' : ''}" data-go="lidsky-${p.id}">
 <span class="prow-no"><small>${kd}</small>${n ? `<b>${n}</b>` : ''}</span><span class="prow-main"><b>${p.name}</b><span>${LID[p.id].hook}</span></span>
-<span class="prow-meta">${reqChip(p)}</span><span class="prow-st" aria-label="${isK ? 'umím' : 'zatím neumím'}">${isK ? '✓' : ''}</span></button></li>`; };
+<span class="prow-meta">${reqChip(p)}</span></button>${knownDot(p, isK)}</li>`; };
   return band('dark', R`<span class="eyebrow">Ústní zkouška</span><h1 class="display"><span class="grad">Důkazy lidsky</span></h1>
 <p class="sub">Proč se každý krok dělá. ${all.length} důkazů ke zkoušce, u každého jedna věta k zapamatování.</p>
-<div class="kprog"><div class="meter"><i style="width:${100 * k / all.length}%"></i></div><span class="muted small">Umíš ${k} z ${all.length}</span></div>`, 'center')
+<div class="kprog"><div class="meter"><i id="ldMeter" style="width:${100 * k / all.length}%"></i></div><span class="muted small" id="ldCount">Umíš ${k} z ${all.length}</span></div>`, 'center')
     + band('alt', R`<section class="ld-rules"><h2 class="h3">Co se opakuje skoro všude</h2><ul>
 <li><b>Kdo volí ε</b><span>Když limitu máš, ε si zvolíš, jak se ti hodí. Když ji dokazuješ, ε dostaneš a musí to vyjít pro každé.</span></li>
 <li><b>Víc podmínek naráz</b><span>Každá začne platit od jiného indexu. Počkej na poslední z nich, tedy na max{n₁, n₂}. U funkcí vezmi nejmenší δ.</span></li>
@@ -14900,7 +14911,7 @@ document.documentElement.classList.toggle('fx', FX_ON());
 /* co se při příchodu do obrazovky jemně vynoří (vnořené prvky se neanimují dvakrát) */
 const RV_SEL = [
   '#view > section.band:first-of-type .inner > *',
-  '.tile', '.step3', '.stat', '.tcard', '.list > .card', '.prow', '.pch > .row-h', '.plearn li',
+  '.tile', '.step3', '.stat', '.tcard', '.list > .card', '.prows > li', '.pch > .row-h', '.plearn li',
   '.thm', '.topic > h2', '.note', '.rcard', '.tbl', '.hardsub', '.pp-nb', '.endpanel', '.score',
   '.pp-h', '.stmt', '.kostra', '.pv-idea', '.tl-i', '.tl-g', '.say', '.pp-done', 'figure', '.hp', '.otile', '.kc', '.ptopic'
 ].join(', ');
@@ -15602,11 +15613,21 @@ document.addEventListener('click', e => {
   if (ps) { e.preventDefault(); const el = document.getElementById(ps.dataset.sec); if (el) revealEl(el); return; }
   const kn = e.target.closest('[data-known]');
   if (kn) {
-    const id = kn.dataset.known, k = knownSet(), val = kn.dataset.close ? true : !k[id]; k[id] = val; store.set('known', k); srsMark('dukazy', id, val);
+    const id = kn.dataset.known, k = knownSet(), val = kn.dataset.close ? true : !k[id]; k[id] = val; store.set('known', k); if (!proofById(id).nop) srsMark('dukazy', id, val);
     document.querySelectorAll(`.known[data-known="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', val); b.textContent = val ? '✓ Umím' : b.classList.contains('big') ? 'Umím tuhle větu' : 'Umím'; });
     const pm = document.querySelector('.progress .meter i'), pl = document.querySelector('.progress span'); const kc = knownCount();
     if (pm) pm.style.width = (100 * kc / PROOF_TOTAL) + '%'; if (pl) pl.textContent = `Umíš ${kc} z ${PROOF_TOTAL} důkazů`;
-    toast(val ? `✓ ${proofById(id).name}: umím (${kc}/${PROOF_TOTAL})` : `${proofById(id).name}: vráceno mezi neumím`);
+    /* seznamy důkazů: tečka v řádku, počty u kapitol a ukazatel v Důkazech lidsky */
+    document.querySelectorAll(`.prow-chk[data-known="${id}"]`).forEach(b => {
+      b.setAttribute('aria-pressed', val); b.title = val ? 'Umím (klikni pro zrušení)' : 'Označit, že umím';
+      b.closest('li').querySelector('.prow').classList.toggle('is-known', val);
+      const g = b.closest('.pch'), sp = g && g.querySelector('header .muted');
+      if (sp) sp.textContent = `${g.querySelectorAll('.prow.is-known').length} / ${g.querySelectorAll('.prow').length} umím`;
+    });
+    const lm = document.getElementById('ldMeter'), lc = document.getElementById('ldCount');
+    if (lm && lc) { const all = lidList(), n = all.filter(p => k[p.id]).length; lm.style.width = (100 * n / all.length) + '%'; lc.textContent = `Umíš ${n} z ${all.length}`; }
+    /* tečka v seznamu se zabarví sama, hláška by jen překrývala další řádky */
+    if (!kn.classList.contains('prow-chk')) toast(val ? `✓ ${proofById(id).name}: umím (${kc}/${PROOF_TOTAL})` : `${proofById(id).name}: vráceno mezi neumím`);
     return;
   }
   const kk = e.target.closest('[data-kdknown]');
