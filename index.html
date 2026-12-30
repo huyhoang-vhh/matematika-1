@@ -1254,6 +1254,24 @@ kbd { font: 600 11px var(--font); padding: 2px 6px; border-radius: 6px; backgrou
   .tk-zt td { font-size: 13px; padding-inline: 2px; }
   .tk-zt mjx-container { font-size: 92% !important; }
 }
+/* tabulka derivací (list 5A): na mobilu má každá funkce dvě patra, nahoře vzorce, dole platnost a příklad */
+.tk-der .tk-t { table-layout: fixed; }
+.tk-der thead .a { width: 15%; } .tk-der thead .b { width: 17%; } .tk-der thead .c { width: 13%; } .tk-der thead .d { width: 20%; }
+.tk-der .tk-t:not(.tk-zt) td.e { color: var(--ink); font-size: 16px; }
+.tk-der .tk-t .g th { font-size: 17px; font-weight: 600; padding-top: 22px; border-top: 0; }
+.tk-der .tk-t tr:last-child > * { border-bottom: 0; }
+.tk-prav dd { overflow-x: auto; overflow-y: hidden; }
+@media screen and (max-width: 760px) {
+  .tk-der .tk-t, .tk-der thead, .tk-der tbody { display: block; }
+  .tk-der tr { display: grid; grid-template-columns: 27% 33% minmax(0, 1fr); gap: 8px 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .tk-der tr.g { display: block; padding: 22px 0 8px; border-top: 0; }
+  .tk-der thead tr { border-top: 0; }
+  .tk-der .tk-t :is(th, td) { padding: 0; border: 0; min-width: 0; }
+  .tk-der thead :is(.a, .b, .c, .d) { width: auto; }
+  .tk-der .c { order: 1; } .tk-der .e { order: 2; grid-column: 2 / -1; }
+  .tk-der .tk-t .g th { padding: 0; }
+  .tk-prav .tk-rows dd { font-size: 16px; }
+}
 .ar { display: flex; flex-direction: column; gap: 10px; }
 .ar-row { background: var(--tile); border-radius: 16px; padding: 16px 18px; box-shadow: var(--card-edge), var(--card-sh); }
 .ar-row h3 { margin-bottom: 6px; }
@@ -1711,6 +1729,15 @@ dd > .tk-f:not(:only-child) { margin: calc(1.5pt * var(--z, 1)) 0; }
 .tk-sec { --z: var(--z0, 1); }
 .tk-hd { --z: 1; }
 .tk-g { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(2pt * var(--z, 1)) calc(3pt * var(--z, 1)); }
+
+/* tabulka derivací (5A) a pravidla (5B) */
+.tk-der .tk-t { table-layout: fixed; }
+.tk-der thead .a { width: 15%; } .tk-der thead .b { width: 16%; } .tk-der thead .c { width: 13%; } .tk-der thead .d { width: 20%; }
+.tk-der .tk-t :is(th, td) { padding-top: calc(1.7pt * var(--z, 1)); padding-bottom: calc(1.7pt * var(--z, 1)); }
+.tk-der .tk-t:not(.tk-zt) td.e { font-size: calc(9.6pt * var(--z, 1)); }
+.tk-der .tk-t .g th { font-size: calc(9.6pt * var(--z, 1)); font-weight: 700; padding-top: calc(5pt * var(--z, 1)); border-top: 0; }
+.tk-der .tk-t .g + tr > * { border-top: .8pt solid #000; }
+.tk-prav .tk-rows > div.r3 { grid-template-columns: 34mm 66mm minmax(0, 1fr); align-items: center; }
 }
 
 </style>
@@ -11867,7 +11894,7 @@ function vidSec(p) {
 }
 
 /* generuje pdf-src/vyrobit-pdf.sh, needitovat ručně */
-const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 108 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 9 }, tahak: { f: 'matematika-1-tahak.pdf', n: 21 }, myslenky: { f: 'matematika-1-dukazy-podle-prednasek.pdf', n: 54 } };
+const PDF_INFO = { definice: { f: 'matematika-1-definice.pdf', n: 40 }, pojmy: { f: 'matematika-1-klicove-pojmy.pdf', n: 33 }, dukazy: { f: 'matematika-1-dukazy.pdf', n: 108 }, seznam: { f: 'matematika-1-definice-jen-zneni.pdf', n: 5 }, vety: { f: 'matematika-1-vety-jen-zneni.pdf', n: 9 }, tahak: { f: 'matematika-1-tahak.pdf', n: 22 }, myslenky: { f: 'matematika-1-dukazy-podle-prednasek.pdf', n: 54 } };
 
 /* ---------- PDF ke stažení ---------- */
 /* Soubory vyrábí pdf-src/vyrobit-pdf.sh do pdf/. Na běžném webu je to obyčejný odkaz ke stažení,
@@ -13001,13 +13028,49 @@ function tkGraf4() {
   const t = (x, y, s, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
   return `<svg class="tk-graf" viewBox="0 0 520 184" role="img" aria-label="Graf funkce x lomeno 4 plus arkustangens 2 lomeno x: lichá funkce se skokem v nule, lokální maximum v bodě minus 2, lokální minimum v bodě 2 a asymptota y rovná se x lomeno 4."><line class="tk-ga" x1="14" y1="${Y(0)}" x2="508" y2="${Y(0)}"/><line class="tk-ga" x1="${X(0)}" y1="4" x2="${X(0)}" y2="180"/><line class="tk-gd" x1="${X(-10)}" y1="${Y(-2.5)}" x2="${X(10)}" y2="${Y(2.5)}"/>${cast(-10, -.001)}${cast(.001, 10)}${o(0, P)}${o(0, -P)}${b(2, f(2))}${b(-2, f(-2))}<line class="tk-gd" x1="${X(2)}" y1="${Y(0)}" x2="${X(2)}" y2="${Y(f(2))}"/><line class="tk-gd" x1="${X(-2)}" y1="${Y(0)}" x2="${X(-2)}" y2="${Y(f(-2))}"/>${t(X(2), Y(0) + 15, '2')}${t(X(-2), Y(0) - 7, '−2')}${t(X(2) + 4, Y(f(2)) - 10, 'minimum', 'start')}${t(X(-2) - 4, Y(f(-2)) + 18, 'maximum', 'end')}${t(X(0) - 9, Y(P) + 4, 'π/2', 'end')}${t(X(0) + 9, Y(-P) + 5, '−π/2', 'start')}${t(X(8.4), Y(2.1) + 24, 'y = x/4')}</svg>`;
 }
-/* malé grafy základních funkcí (list 5D): [název, definiční obor, obor hodnot, poznámka, kousky [f, od, do], rozsah x, rozsah y, asymptoty, body] */
+/* malé grafy základních funkcí (list 5E): [název, definiční obor, obor hodnot, poznámka, kousky [f, od, do], rozsah x, rozsah y, asymptoty, body] */
 function tkMini(nazev, D, H, pozn, kusy, [x0, x1], [y0, y1], as = [], body = []) {
   const W = 150, V = 96, X = x => +((x - x0) / (x1 - x0) * W).toFixed(1), Y = y => +(V - (y - y0) / (y1 - y0) * V).toFixed(1);
   const cesta = ([f, a, b]) => { let d = '', pen = 0; for (let i = 0; i <= 160; i++) { const x = a + (b - a) * i / 160, y = f(x); if (!isFinite(y) || y > y1 + .02 || y < y0 - .02) { pen = 0; continue; } d += (pen ? 'L' : 'M') + X(x) + ' ' + Y(y); pen = 1; } return `<path class="tk-gc" d="${d}"/>`; };
   const cara = ([o, c]) => o === 'x' ? `<line class="tk-gd" x1="${X(c)}" y1="0" x2="${X(c)}" y2="${V}"/>` : `<line class="tk-gd" x1="0" y1="${Y(c)}" x2="${W}" y2="${Y(c)}"/>`;
   const bod = ([x, y, t, pos, plny]) => `${plny === 2 ? '' : `<circle${plny ? '' : ' class="tk-go"'} cx="${X(x)}" cy="${Y(y)}" r="2.8"/>`}${t ? `<text x="${X(x) + (pos === 'l' ? -5 : 5)}" y="${Y(y) + (pos === 'd' ? 12 : pos === 'u' ? -5 : 4)}" text-anchor="${pos === 'l' ? 'end' : 'start'}">${t}</text>` : ''}`;
   return `<li><b>${nazev}</b><svg viewBox="-3 -3 156 102" aria-hidden="true"><line class="tk-ga" x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}"/><line class="tk-ga" x1="${X(0)}" y1="0" x2="${X(0)}" y2="${V}"/>${as.map(cara).join('')}${kusy.map(cesta).join('')}${body.map(bod).join('')}</svg><span>${R`\(D_f=${D}\)`}, ${R`\(H_f=${H}\)`}</span><small>${pozn}</small></li>`;
+}
+
+/* tabulka derivací (list 5A): [f, f', platí pro, (f(u))', příklad]; na mobilu má řádek dvě patra (style.css, .tk-der)
+   Vzorce kontroluje skript, který je čte přímo odsud a porovnává s číselnou derivací. */
+const TK_DER = [
+  ['Konstanta a mocniny', [
+    [R`c`, R`0`, R`\mathbb R`, '', R`(\pi^2)'=0`],
+    [R`x^n,\ n\in\mathbb N`, R`n\,x^{n-1}`, R`\mathbb R`, R`n\,u^{n-1}u'`, R`\big((x^2+1)^3\big)'=6x(x^2+1)^2`],
+    [R`x^a,\ a\in\mathbb R`, R`a\,x^{a-1}`, R`x>0`, R`a\,u^{a-1}u'`, R`\big(x^{\frac52}\big)'=\tfrac52\,x^{\frac32}`],
+    [R`\tfrac1x`, R`-\frac1{x^2}`, R`x\neq0`, R`-\frac{u'}{u^2}`, R`\left(\frac1{x^2+1}\right)'=-\frac{2x}{(x^2+1)^2}`],
+    [R`\tfrac1{x^n}`, R`-\frac n{x^{n+1}}`, R`x\neq0`, R`-\frac{n\,u'}{u^{n+1}}`, R`\left(\frac1{x^3}\right)'=-\frac3{x^4}`],
+    [R`\sqrt x`, R`\frac1{2\sqrt x}`, R`x>0`, R`\frac{u'}{2\sqrt u}`, R`\left(\sqrt{x^2+1}\right)'=\frac x{\sqrt{x^2+1}}`],
+    [R`\sqrt[3]x`, R`\frac1{3\sqrt[3]{x^2}}`, R`x\neq0`, R`\frac{u'}{3\sqrt[3]{u^2}}`, R`\left(\sqrt[3]{x^2-1}\right)'=\frac{2x}{3\sqrt[3]{(x^2-1)^2}}`]]],
+  ['Exponenciály a logaritmy', [
+    [R`e^x`, R`e^x`, R`\mathbb R`, R`u'\,e^u`, R`\big(e^{-x^2}\big)'=-2x\,e^{-x^2}`],
+    [R`a^x,\ a>0`, R`a^x\ln a`, R`\mathbb R`, R`u'\,a^u\ln a`, R`\big(2^{3x}\big)'=3\cdot2^{3x}\ln2`],
+    [R`\ln x,\ \ln|x|`, R`\frac1x`, R`x\in D_f`, R`\frac{u'}u`, R`\big(\ln(x^2+1)\big)'=\frac{2x}{x^2+1}`],
+    [R`\log_ax`, R`\frac1{x\ln a}`, R`x>0`, R`\frac{u'}{u\ln a}`, R`\big(\log_2(5x)\big)'=\frac1{x\ln2}`]]],
+  ['Goniometrické', [
+    [R`\sin x`, R`\cos x`, R`\mathbb R`, R`u'\cos u`, R`(\sin3x)'=3\cos3x`],
+    [R`\cos x`, R`-\sin x`, R`\mathbb R`, R`-u'\sin u`, R`(\cos x^2)'=-2x\sin x^2`],
+    [R`\mathrm{tg}\,x`, R`\frac1{\cos^2x}`, R`\cos x\neq0`, R`\frac{u'}{\cos^2u}`, R`(\mathrm{tg}\,2x)'=\frac2{\cos^22x}`],
+    [R`\mathrm{cotg}\,x`, R`-\frac1{\sin^2x}`, R`\sin x\neq0`, R`-\frac{u'}{\sin^2u}`, R`(\mathrm{cotg}\,5x)'=-\frac5{\sin^25x}`]]],
+  ['Cyklometrické', [
+    [R`\arcsin x`, R`\frac1{\sqrt{1-x^2}}`, R`|x|\lt1`, R`\frac{u'}{\sqrt{1-u^2}}`, R`\left(\arcsin\frac x2\right)'=\frac1{\sqrt{4-x^2}}`],
+    [R`\arccos x`, R`-\frac1{\sqrt{1-x^2}}`, R`|x|\lt1`, R`-\frac{u'}{\sqrt{1-u^2}}`, R`(\arccos2x)'=-\frac2{\sqrt{1-4x^2}}`],
+    [R`\mathrm{arctg}\,x`, R`\frac1{1+x^2}`, R`\mathbb R`, R`\frac{u'}{1+u^2}`, R`\left(\mathrm{arctg}\,\frac1x\right)'=-\frac1{x^2+1}`],
+    [R`\mathrm{arccotg}\,x`, R`-\frac1{1+x^2}`, R`\mathbb R`, R`-\frac{u'}{1+u^2}`, R`(\mathrm{arccotg}\,x^2)'=-\frac{2x}{1+x^4}`]]],
+  ['Absolutní hodnota, signum, celá část', [
+    [R`|x|`, R`\mathrm{sgn}\,x`, R`x\neq0`, R`u'\,\mathrm{sgn}\,u`, R`|x^2-1|'=2x\,\mathrm{sgn}(x^2-1)`],
+    [R`\mathrm{sgn}\,x`, R`0`, R`x\neq0`, R`0`, R`\big(\mathrm{sgn}(x-2)\big)'=0`],
+    [R`[x]`, R`0`, R`x\notin\mathbb Z`, R`0`, R`[2x]'=0`]]]
+];
+function tkDer() {
+  const c = (x, k) => `<td class="${k}">${x ? tkM(x) : '–'}</td>`;
+  return `<section class="tk-b tk-der"><table class="tk-t"><thead><tr>${[['Funkce', 'a'], ['Derivace', 'b'], ['Platí pro', 'c'], [R`Uvnitř je \(u(x)\)`, 'd'], ['Příklad', 'e']].map(([h, k]) => `<th scope="col" class="${k}">${h}</th>`).join('')}</tr></thead>${TK_DER.map(([g, r]) => `<tbody><tr class="g"><th scope="rowgroup" colspan="5">${g}</th></tr>${r.map(([f, d, p, u, e]) => `<tr><th scope="row" class="a">${tkM(f)}</th>${c(d, 'b')}${c(p, 'c')}${c(u, 'd')}${c(e, 'e')}</tr>`).join('')}</tbody>`).join('')}</table></section>`;
 }
 
 const TAHAK = [
@@ -13034,12 +13097,14 @@ const TAHAK = [
           [R`funkce po částech, dodaná hodnota`, ['3A', '3B']],
           [R`parametry \(a\), \(b\)`, ['3B', '3C']],
           [R`odmocnina z výrazu, který je někde 0`, ['3B', '3C']],
-          [R`\(\arcsin\), \(\arccos\), obor derivace`, ['3B', '5A']]]],
+          [R`\(\arcsin\), \(\arccos\), obor derivace`, ['3B', '5A']],
+          [R`tabulka derivací, pravidla`, ['5A', '5B']]]],
         ['4. příklad · průběh funkce', [
           [R`co všechno udělat a v jakém pořadí`, ['4A']],
           [R`co čekat od funkce tohoto tvaru`, ['4B']],
-          [R`znaménko \(f'\), \(f''\), nerovnice`, ['4B', '5C']],
-          [R`celý příklad od začátku do konce`, ['4C']]]]
+          [R`znaménko \(f'\), \(f''\), nerovnice`, ['4B', '5D']],
+          [R`celý příklad od začátku do konce`, ['4C']],
+          [R`tabulka derivací, pravidla`, ['5A', '5B']]]]
       ].map(([h, r]) => `<section class="tk-b"><h3>${h}</h3><ul class="tk-kam">${r.map(([a, k]) => `<li><span>${a}</span><span class="tk-rs">${k.map(tkR).join('')}</span></li>`).join('')}</ul></section>`).join('')}</div>`,
       `<section class="tk-b"><h3>Co je na kterém listu</h3>${tkObsah()}</section>`,
       `<div class="tk-2">${tkPit([
@@ -13354,7 +13419,7 @@ const TAHAK = [
         [R`Součin a podíl`, R`Najdi kořeny všech činitelů, seřaď je na osu a na každém intervalu dosaď jedno číslo. Čtverce a exponenciály znaménko nemění.`],
         [R`\((P/Q^n)'\)`, R`Zkrať jedno \(Q^{n-1}\), ať zůstane malý stupeň.`, tkF(R`\left(\frac P{Q^n}\right)'=\frac{P'Q-nPQ'}{Q^{n+1}}`)],
         [R`\(\sqrt A>B\)`, R`Když \(B\lt0\), platí všude, kde \(A\ge0\). Když \(B\ge0\), umocni: \(A>B^2\).`],
-        [R`Rovnice v \(x^3\) nebo \(x^2\)`, R`Substituce \(t=x^3\), resp. \(t=x^2\), pak kvadratická rovnice (${tkR('5C')}).`],
+        [R`Rovnice v \(x^3\) nebo \(x^2\)`, R`Substituce \(t=x^3\), resp. \(t=x^2\), pak kvadratická rovnice (${tkR('5D')}).`],
         [R`Kořen nejde spočítat`, R`Dokaž monotonii pomocné funkce a kořen odhadni dosazením (Věta 29).`]], 'tk-dense'),
       tkRows('Drobnosti, na kterých se ztrácejí body', [
         [R`Symetrie`, R`U sudé a liché funkce stačí \(x\ge0\) a zbytek zrcadli. \(f\) sudá: \(f'\) lichá, \(f''\) sudá. \(f\) lichá: \(f'\) sudá, \(f''\) lichá.`],
@@ -13388,49 +13453,45 @@ const TAHAK = [
         R`Směrnice, pod kterou graf dojde k nule: \(\lim_{x\to0^+}f'(x)=-\frac14\).`], 'Kontrola grafu')] }] },
 
   /* ==================== 5 VZORCE ==================== */
-  { id: 'vzorce', n: '5', chip: 'Vzorce', nazev: 'Vzorce', pts: 'ke všem příkladům', listy: [
-    { t: 'Derivace', z: 1.08, html: () => [
-      `<div class="tk-2">${tkTable('Základní derivace', [R`\(f(x)\)`, R`\(f'(x)\)`, 'platí pro'], [
-        [R`\(c\)`, tkM('0'), R`\(\mathbb R\)`],
-        [R`\(x^a\)`, tkM(R`a\,x^{a-1}`), R`\(x>0\), pro \(a\in\mathbb N\) všude`],
-        [R`\(\frac1x\)`, tkM(R`-\frac1{x^2}`), R`\(x\neq0\)`],
-        [R`\(\sqrt x\)`, tkM(R`\frac1{2\sqrt x}`), R`\(x>0\)`],
-        [R`\(\sqrt[3]x\)`, tkM(R`\frac1{3\sqrt[3]{x^2}}`), R`\(x\neq0\)`],
-        [R`\(e^x\)`, tkM(R`e^x`), R`\(\mathbb R\)`],
-        [R`\(a^x\)`, tkM(R`a^x\ln a`), R`\(\mathbb R\), \(a>0\)`],
-        [R`\(\ln x\), \(\ln|x|\)`, tkM(R`\frac1x`), R`\(x>0\), resp. \(x\neq0\)`],
-        [R`\(\log_ax\)`, tkM(R`\frac1{x\ln a}`), R`\(x>0\), \(a>0\), \(a\neq1\)`],
-        [R`\(\sin x\)`, tkM(R`\cos x`), R`\(\mathbb R\)`],
-        [R`\(\cos x\)`, tkM(R`-\sin x`), R`\(\mathbb R\)`],
-        [R`\(\mathrm{tg}\,x\)`, tkM(R`\frac1{\cos^2x}`), R`\(\cos x\neq0\)`],
-        [R`\(\mathrm{cotg}\,x\)`, tkM(R`-\frac1{\sin^2x}`), R`\(\sin x\neq0\)`],
-        [R`\(\arcsin x\)`, tkM(R`\frac1{\sqrt{1-x^2}}`), R`\((-1,1)\)`],
-        [R`\(\arccos x\)`, tkM(R`-\frac1{\sqrt{1-x^2}}`), R`\((-1,1)\)`],
-        [R`\(\mathrm{arctg}\,x\)`, tkM(R`\frac1{1+x^2}`), R`\(\mathbb R\)`],
-        [R`\(\mathrm{arccotg}\,x\)`, tkM(R`-\frac1{1+x^2}`), R`\(\mathbb R\)`],
-        [R`\(|x|\)`, tkM(R`\mathrm{sgn}\,x`), R`\(x\neq0\)`],
-        [R`\(\mathrm{sgn}\,x\), \([x]\)`, tkM('0'), R`\(x\neq0\), resp. \(x\notin\mathbb Z\)`]], 'tk-der')}<div>${
-      tkKv('Pravidla', [
-        ['Součet', R`(\alpha f+\beta g)'=\alpha f'+\beta g'`],
-        ['Součin', R`(fg)'=f'g+fg'`],
-        ['Tři činitelé', R`(fgh)'=f'gh+fg'h+fgh'`],
-        ['Podíl', R`\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}`],
-        ['Složená', R`\big(f(g)\big)'=f'(g)\cdot g'`],
-        ['Inverzní', R`(f^{-1})'(y)=\frac1{f'(x)},\ \ y=f(x)`],
-        [R`\(f^g\), \(f>0\)`, R`(f^g)'=f^g\left(g'\ln f+g\,\frac{f'}f\right)`]])}${
-      tkKv(R`Hotové složené derivace (\(u=u(x)\))`, [
-        [R`\(\frac1u\)`, R`-\frac{u'}{u^2}`],
-        [R`\(u^a\)`, R`a\,u^{a-1}u'`],
-        [R`\(\sqrt u\), \(\sqrt[3]u\)`, R`\frac{u'}{2\sqrt u},\qquad\frac{u'}{3\sqrt[3]{u^2}}`],
-        [R`\(e^u\), \(\ln|u|\)`, R`u'e^u,\qquad\frac{u'}u`],
+  { id: 'vzorce', n: '5', chip: 'Derivace a vzorce', nazev: 'Vzorce', pts: 'ke všem příkladům', listy: [
+    { t: 'Tabulka derivací', z: 0.94, html: () => [
+      tkDer(),
+      tkPit([
+        R`Složená derivace platí tam, kde má \(u\) vlastní derivaci a \(u(x)\) splňuje podmínku ze třetího sloupce.`,
+        R`Kde vzorec neplatí, počítej jednostranné derivace (${tkR('3A')}). Často vyjde nekonečno: \(\sqrt x\) v \(0^+\) a \(\sqrt[3]x\) v 0 mají \(+\infty\), \(\arcsin x\) v \(\pm1\) má \(+\infty\), \(\arccos x\) v \(\pm1\) má \(-\infty\).`,
+        R`Druhý tvar: \(\frac1{\cos^2x}=1+\mathrm{tg}^2x\), \(\ \frac1{\sin^2x}=1+\mathrm{cotg}^2x\).`], 'K tabulce')] },
+    { t: 'Pravidla derivování', z: 0.94, html: () => [
+      tkRows('Pravidla', [
+        [R`Součet a násobek`, tkM(R`(\alpha f+\beta g)'=\alpha f'+\beta g'`), tkM(R`(3x^2-5\sin x)'=6x-5\cos x`)],
+        [R`Součin`, tkM(R`(fg)'=f'g+fg'`), tkM(R`(x\ln x)'=\ln x+1`)],
+        [R`Tři činitelé`, tkM(R`(fgh)'=f'gh+fg'h+fgh'`), tkM(R`(x\,e^x\sin x)'=e^x(\sin x+x\sin x+x\cos x)`)],
+        [R`Podíl, \(g\neq0\)`, tkM(R`\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}`), tkM(R`\left(\frac{\ln x}x\right)'=\frac{1-\ln x}{x^2}`)],
+        [R`Složená funkce`, tkM(R`\big(f(g)\big)'=f'(g)\cdot g'`), tkM(R`(\sin^2x)'=2\sin x\cos x`)],
+        [R`Složená ze tří`, tkM(R`\big(f(g(h))\big)'=f'(g(h))\cdot g'(h)\cdot h'`), tkM(R`(e^{\sin2x})'=e^{\sin2x}\cdot2\cos2x`)],
+        [R`\(f^g=e^{g\ln f}\), \(f>0\)`, tkM(R`(f^g)'=f^g\left(g'\ln f+g\,\frac{f'}f\right)`), tkM(R`(x^x)'=x^x(\ln x+1)`)],
+        [R`Inverzní, \(f'(x)\neq0\)`, tkM(R`(f^{-1})'(y)=\frac1{f'(x)},\ \ y=f(x)`), tkM(R`y=e^x:\ \ (\ln y)'=\frac1{e^x}=\frac1y`)]], 'tk-prav'),
+      `<div class="tk-2">${tkSteps('Jak derivovat složenou funkci', [
+        R`Najdi operaci, která se počítá jako <b>poslední</b>. To je vnější funkce.`,
+        R`Zderivuj ji podle tabulky (${tkR('5A')}), vnitřek opiš beze změny.`,
+        R`Vynásob derivací vnitřku. Je-li i vnitřek složený, postup opakuj.`])}${
+      tkKv('Zkratky, které šetří čas', [
         [R`\(v\,e^u\)`, R`(v'+v\,u')\,e^u`],
-        [R`\(\mathrm{arctg}\,u\)`, R`\frac{u'}{1+u^2}`],
-        [R`\(\arcsin u\)`, R`\frac{u'}{\sqrt{1-u^2}}`],
-        [R`\(|u|\), \(u\neq0\)`, R`u'\,\mathrm{sgn}\,u`],
-        [R`\(\frac P{Q^n}\)`, R`\frac{P'Q-nPQ'}{Q^{n+1}}`]])}</div></div>`,
+        [R`\(\frac P{Q^n}\)`, R`\frac{P'Q-nPQ'}{Q^{n+1}}`],
+        [R`\(\ln\left|\frac uv\right|\)`, R`\frac{u'}u-\frac{v'}v`]])}</div>`,
+      tkRows('Vyřešené ukázky', [
+        [R`\(x^2e^{-x}\)<small>součin</small>`, tkF(R`2x\,e^{-x}+x^2\cdot(-e^{-x})`, R`{}=x(2-x)\,e^{-x}`)],
+        [R`\(\frac x{(x^2+1)^2}\)<small>zkratka \(\frac P{Q^n}\)</small>`, tkF(R`\frac{1\cdot(x^2+1)-2\cdot x\cdot2x}{(x^2+1)^3}`, R`{}=\frac{1-3x^2}{(x^2+1)^3}`)],
+        [R`\(\ln\left(x+\sqrt{x^2+1}\right)\)<small>složená dvakrát</small>`, tkF(R`\frac1{x+\sqrt{x^2+1}}\cdot\left(1+\frac x{\sqrt{x^2+1}}\right)`, R`{}=\frac1{\sqrt{x^2+1}}`)],
+        [R`\(x^{\frac1x}\), \(x>0\)<small>přepis přes \(e\)</small>`, tkF(R`\left(e^{\frac{\ln x}x}\right)'=e^{\frac{\ln x}x}\cdot\left(\frac{\ln x}x\right)'`, R`{}=x^{\frac1x}\cdot\frac{1-\ln x}{x^2}`)],
+        [R`\(\sqrt[3]{x^3-3x^2}\)<small>\(x\neq0\), \(x\neq3\)</small>`, tkF(R`\frac{3x^2-6x}{3\sqrt[3]{(x^3-3x^2)^2}}`, R`{}=\frac{x-2}{\sqrt[3]{x(x-3)^2}}`)]], 'tk-veta'),
       tkRows('Definice derivace', [
         [R`V bodě \(a\)`, tkF(R`f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}`, R`{}=\lim_{h\to0}\frac{f(a+h)-f(a)}h`)],
-        [R`Tečna v bodě \(a\)`, tkFs(R`y=f(a)+f'(a)(x-a)`) + R`Jen pro vlastní \(f'(a)\).`]])] },
+        [R`Tečna v bodě \(a\)`, tkFs(R`y=f(a)+f'(a)(x-a)`) + R`Jen pro vlastní \(f'(a)\).`],
+        [R`Druhá derivace`, tkFs(R`f''=(f')'`) + R`Nejdřív uprav \(f'\) na součin nebo podíl, potom derivuj znovu.`]]),
+      tkPit([
+        R`\((fg)'\) není \(f'g'\) a \(\left(\frac fg\right)'\) není \(\frac{f'}{g'}\).`,
+        R`V \(x^a\) je proměnná v základu, v \(a^x\) v exponentu. Když je v obou (\(x^x\)), nejde použít ani jeden vzorec.`,
+        R`Nezapomeň na derivaci vnitřku: \((\cos3x)'=-3\sin3x\).`])] },
     { t: 'Goniometrické a cyklometrické funkce', z: 1.04, html: () => [
       tkTable('Hodnoty', ['', R`\(0\)`, R`\(\frac\pi6\)`, R`\(\frac\pi4\)`, R`\(\frac\pi3\)`, R`\(\frac\pi2\)`, R`\(\frac{2\pi}3\)`, R`\(\frac{3\pi}4\)`, R`\(\frac{5\pi}6\)`, R`\(\pi\)`, R`\(\frac{3\pi}2\)`], [
         [R`\(\sin\)`, R`\(0\)`, R`\(\frac12\)`, R`\(\frac{\sqrt2}2\)`, R`\(\frac{\sqrt3}2\)`, R`\(1\)`, R`\(\frac{\sqrt3}2\)`, R`\(\frac{\sqrt2}2\)`, R`\(\frac12\)`, R`\(0\)`, R`\(-1\)`],
@@ -14867,7 +14928,7 @@ function searchIndex() {
   thParts().forEach(th => {
     for (const m of th.html.matchAll(/<span class="lbl">(.*?)<\/span>/g)) if (!/\\[a-z]/.test(m[1])) out.push({ k: 'Teorie', t: strip(m[1]).replace(/\$\{[^}]*\}/g, ''), d: th.ch.title, go: th.go });
   });
-  tkListy().forEach(x => out.push({ k: 'Tahák', t: `${x.kod === '0' ? '' : x.kod + ' '}${x.l.t}`, d: `${x.c.nazev || 'co máš v zadání a kde to najdeš'} · tahák na písemnou zkoušku`, go: 'pisemky-tahak' }));
+  tkListy().forEach(x => out.push({ k: 'Tahák', t: `${x.kod === '0' ? '' : x.kod + ' '}${x.l.t}`, d: `${x.c.nazev || 'co máš v zadání a kde to najdeš'} · tahák na písemnou zkoušku`, go: 'pisemky-tahak', el: 'tk-' + x.kod.toLowerCase() }));
   Object.entries(PLABEL).forEach(([tk, l]) => { const [g, sl] = topicSec(tk); out.push({ k: 'Trénink', t: l, d: `${g.l} · ${sl} · po jednom`, go: 'trenink-' + tk }); out.push({ k: 'Příklady', t: l, d: `${g.l} · ${sl}`, go: 'priklady-' + tk }); });
   [['pisemky-zk', 'Písemná zkouška', 'cvičné zkouškové písemky'], ['pisemky-p3', '3. zápočtová písemka', 'cvičné písemky'], ['pisemky-p2', '2. zápočtová písemka', 'cvičné písemky'],
    ['pisemky-tahak', 'Tahák na písemnou zkoušku', 'rozcestník, postupy, vzorová řešení, známé limity, derivace, vzorce, grafy, věty, PDF k tisku'], ['pisemky-archiv', 'Skutečné písemky z minulosti', 'archivy a jak se liší'],
@@ -14899,7 +14960,7 @@ function renderSearch(q) {
   const box = document.getElementById('srchRes'); if (!box) return;
   const res = searchRun(q);
   box.innerHTML = !q.trim() ? '<p class="srch-hint">Například: <b>supremum</b>, <b>Rolle</b>, <b>bijekce</b>, <b>průběh</b>, <b>tahák</b>.</p>'
-    : res.length ? res.map((o, i) => `<button type="button" class="srch-i${i ? '' : ' on'}" role="option" data-go="${o.go}"><span class="srch-k">${o.k}</span><b>${esc(o.t)}</b><span>${esc(o.d)}</span></button>`).join('') : '<p class="srch-hint">Nic nenalezeno.</p>';
+    : res.length ? res.map((o, i) => `<button type="button" class="srch-i${i ? '' : ' on'}" role="option" data-go="${o.go}"${o.el ? ` data-el="${o.el}"` : ''}><span class="srch-k">${o.k}</span><b>${esc(o.t)}</b><span>${esc(o.d)}</span></button>`).join('') : '<p class="srch-hint">Nic nenalezeno.</p>';
 }
 
 
@@ -15598,7 +15659,7 @@ function showSolutions(btn) {
 /* ---------- události ---------- */
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]');
-  if (g) { e.preventDefault(); if (g.dataset.topic) { state.topic = g.dataset.topic; store.set('topic', state.topic); } if (g.dataset.pchset) state.pch = g.dataset.pchset; go(g.dataset.go); return; }
+  if (g) { e.preventDefault(); if (g.dataset.topic) { state.topic = g.dataset.topic; store.set('topic', state.topic); } if (g.dataset.pchset) state.pch = g.dataset.pchset; go(g.dataset.go); if (g.dataset.el) { const id = g.dataset.el; setTimeout(() => { const el = document.getElementById(id); if (el) revealEl(el); }, 350); } return; }
   const j = e.target.closest('[data-jump]');
   if (j) { e.preventDefault(); const el = document.getElementById(j.dataset.jump); if (el) revealEl(el); return; }
   const tp = e.target.closest('[data-topic]');
